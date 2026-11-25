@@ -1,14 +1,13 @@
 /* 톡송장 3초 — GA4 퍼널 계측 (개인정보 전송 금지)
  *
- * 허용 이벤트는 4종뿐입니다.
- *   page_view    — gtag config 로 자동 전송 (이 파일에서 직접 보내지 않음)
- *   convert_run  — 변환 실행. 파라미터 { orders: 건수(숫자) } 만
- *   paywall_hit  — 6번째 행부터 Pro 잠금에 닿음. 파라미터 { locked: 건수(숫자) } 만
- *   cta_click    — 결제 동선 클릭. 파라미터 { cta_type: 'latpeed' | 'bank_transfer' } 만
+ * 허용 이벤트는 3종뿐입니다.
+ *   page_view                       — gtag config 로 자동 전송 (이 파일에서 직접 보내지 않음)
+ *   convert_run                     — 변환 실행. 파라미터 { orders: 건수(숫자) } 만
+ *   custom_automation_inquiry_click — 맞춤 자동화 문의 배너·버튼 클릭. 파라미터 { placement: 'nav' | 'result' } 만
  *
- * 호출하는 쪽이 실수로 이름·전화번호·주소·주문 원문을 파라미터에 넣어도
- * buildPayload 가 화이트리스트에 없는 키를 전부 버립니다. 값도 숫자 또는 정해진
- * 문자열만 통과하므로, 주문 개인정보가 GA로 나가는 경로는 없습니다.
+ * 호출하는 쪽이 실수로 개인정보를 파라미터에 넣어도 buildPayload 가 화이트리스트에
+ * 없는 키를 전부 버립니다. 값도 숫자 또는 정해진 문자열만 통과하므로, 주문
+ * 개인정보가 GA로 나가는 경로는 없습니다.
  */
 (function (root, factory) {
   var api = factory();
@@ -20,13 +19,12 @@
   var G = (typeof globalThis !== 'undefined') ? globalThis : (typeof window !== 'undefined' ? window : {});
 
   var MEASUREMENT_ID = 'G-37PP2BP7Z6';
-  var EVENTS = ['page_view', 'convert_run', 'paywall_hit', 'cta_click'];
+  var EVENTS = ['page_view', 'convert_run', 'custom_automation_inquiry_click'];
   var NUMERIC_PARAMS = {
-    convert_run: ['orders'],
-    paywall_hit: ['locked']
+    convert_run: ['orders']
   };
   var ENUM_PARAMS = {
-    cta_click: { cta_type: ['latpeed', 'bank_transfer'] }
+    custom_automation_inquiry_click: { placement: ['nav', 'result'] }
   };
   var CONVERT_GAP_MS = 15000; /* 같은 방문에서 변환 실행 이벤트는 15초에 한 번 */
 
@@ -76,12 +74,9 @@
     return ok;
   }
 
-  function paywallHit(locked, sender) {
-    return send('paywall_hit', { locked: locked }, sender);
-  }
-
-  function ctaClick(type, sender) {
-    return send('cta_click', { cta_type: type }, sender);
+  /* 맞춤 자동화 문의 배너·버튼 클릭. placement 는 nav(상단) / result(변환 결과 아래). */
+  function inquiryClick(placement, sender) {
+    return send('custom_automation_inquiry_click', { placement: placement }, sender);
   }
 
   function resetConvertThrottle() { lastConvertAt = 0; }
@@ -93,8 +88,7 @@
     buildPayload: buildPayload,
     send: send,
     convertRun: convertRun,
-    paywallHit: paywallHit,
-    ctaClick: ctaClick,
+    inquiryClick: inquiryClick,
     resetConvertThrottle: resetConvertThrottle
   };
 });

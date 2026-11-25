@@ -1,7 +1,7 @@
-# 톡송장 3초 — 카톡 주문 → 택배 송장 CSV
+# 톡송장 3초 — 카톡 주문 → 택배 송장 CSV (전부 무료)
 
 > A Korean browser tool that turns pasted KakaoTalk order messages into a
-> courier-ready spreadsheet (free for up to 5 orders per conversion): recipient, phone, postal code, base address, detail
+> courier-ready spreadsheet — recipient, phone, postal code, base address, detail
 > address, product, quantity, delivery memo and special flags are split out
 > automatically, then exported as the fixed 9-column thermal-label sheet
 > (감열식 4B-2054N) or for CJ대한통운, 로젠, 한진, 롯데, 우체국, SmartStore.
@@ -9,6 +9,8 @@
 > regulars, odd notation, nicknames, island shipping, photo orders) and gates each
 > row red / yellow / green before export.
 > No account, no server: the text is parsed in the browser only.
+> **Every feature and every export is free with no order limit** since 2026-11-26;
+> the paid Pro licence and the 5-order cap were removed.
 > Live: https://doggonug-cpu.github.io/kakao-invoice/
 
 ## What it does
@@ -60,55 +62,29 @@ no attention.
 
 - No network request is made with order data. Parsing, editing, CSV building and
   clipboard copy all run in the page. Orders are never stored.
-- localStorage holds two things only, neither of them order data: the Pro licence key
-  (`ts3.license.v1`, a signed text token) and — for Pro users — the chosen courier and
-  column options (`ts3.format.v1`).
-- The only form that sends anything is the account-transfer order form (email,
-  depositor name, plan), posted through FormSubmit to the operator's mailbox. No bank
-  account or phone number is ever printed on the page; it is sent in the reply.
+- localStorage holds one thing only, and it is not order data: the chosen courier and
+  column options (`ts3.format.v1`), so the next visit opens with the same format.
+- The only form that sends anything is the custom-automation inquiry (shop name, contact
+  email, optional phone, note), posted through FormSubmit to the operator's mailbox.
+  The page prints no personal email address; the FormSubmit endpoint is the hashed one.
 
-## Free vs Pro
+## Free — all of it
 
-- Free: one conversion of up to **5 orders** with every feature — eight field shapes,
-  the red/yellow/green gate, standard 9-column sheet, five couriers + SmartStore, CSV
-  and TSV. Conversions themselves are unlimited.
-- Pro (₩29,000 / month, ₩79,000 / 3 months, ₩149,000 / 6 months): converting 6+ orders at once, unlimited
-  CSV/TSV export, and remembering the courier/column choice in that browser.
-- Pro opens with a licence key issued by email and pasted into the page (no account, no
-  PG). The key is an ECDSA P-256 signature over its own payload; the page carries only
-  the public key and checks it locally, so there is no server and no master secret in
-  the source. Paying by card goes to the Latpeed product page
-  (`https://www.latpeed.com/products/cRz3X`, 1 month ₩29,000 / 3 months ₩79,000); the
-  URL lives in `PAY.cardUrl` in `app.js`. Until a URL is filled the button shows the
-  "card link not connected yet" note and points at the account-transfer form.
+- Unlimited orders per conversion and unlimited conversions: the old 5-order free limit,
+  the Pro paywall, the licence-key box and the bank-transfer/card checkout were removed
+  on 2026-11-26.
+- All eight field shapes, the red/yellow/green gate, standard 9-column sheet, five
+  couriers + SmartStore, CSV and TSV — available to everyone without signing up.
+- Keys issued before 2026-11-26 still verify if someone has one, but nothing requires
+  them any more. `license.js` keeps that legacy verifier and the free-mode helpers; the
+  page itself no longer loads that file.
 
-## Issuing a Pro key (operator, ~10 seconds)
+## The one paid thing (not on this page's checkout)
 
-The signing key is **not** in this repository. It lives at
-`<workspace>/projects/toksongjang-license/license_private_key.pem` (0600, outside the
-public GitHub Pages checkout); `.gitignore` also blocks `*.pem` in case one is ever
-copied in.
-
-```
-# once
-python3 scripts/generate_license_key.py --init     # writes the key outside the repo
-python3 scripts/generate_license_key.py --check    # public key in license.js matches
-
-# per order (after the transfer is confirmed)
-python3 scripts/generate_license_key.py --plan month   --email buyer@example.com
-python3 scripts/generate_license_key.py --plan quarter --email buyer@example.com
-python3 scripts/generate_license_key.py --verify "TS3.…"
-
-# emergency: rotate the key pair
-python3 scripts/generate_license_key.py --pub       # paste into license.js PUBLIC_KEY
-```
-
-Key format: `TS3.<base64url payload>.<base64url r||s>`, payload
-`{"v":1,"id":"…","plan":"month|quarter|half","exp":"YYYY-MM-DD","iat":"YYYY-MM-DD","sub":"…"}`.
-`exp` is the last valid day (Korea time). Each issued key is appended to
-`issued_keys.csv` next to the private key. A key is not device-locked: it works in any
-browser where it is pasted, so it can be shared — treat it as a 29,000원 honour-system
-licence for the 14-day test.
+Custom automation for a shop is separate work, offered through the inquiry modal:
+cafe24 · Godomall · SmartStore · 우체국쇼핑 bundling sheet + waybill-triggered Kakao
+alimtalk, set up in 3 days, from ₩250,000, diagnosis free. The inquiry form posts to
+FormSubmit and the operator replies by email; there is no payment form on the page.
 
 ## Limits (stated on the page)
 
@@ -119,19 +95,20 @@ licence for the 14-day test.
   standard shape, not a guarantee of the courier's current upload template.
 - SmartStore export is the four-column waybill registration format
   (`상품주문번호, 배송방법, 택배사, 송장번호`), so order numbers must be filled in.
-- Pro is sold as a licence key by email; a card checkout via Kmong is added once that
-  listing is approved.
 
 ## Files
 
-- `index.html` — page, SEO metadata, JSON-LD (SoftwareApplication, FAQPage)
+- `index.html` — page, SEO metadata, JSON-LD (SoftwareApplication, FAQPage), inquiry modal
 - `styles.css` — all styling, CSS variables, no external fonts
 - `parser.js` — dependency-free parser + CSV/TSV builders (browser global and CommonJS)
-- `license.js` — ECDSA P-256 public-key licence check + the 5-order free limit
-- `app.js` — table rendering, in-place editing, exports, paywall, order form, key entry
-- `scripts/generate_license_key.py` — local key issuer (private key lives outside the repo)
-- `tests/runner.html`, `tests/cases.js`, `tests/parser.test.js` — 244 assertions
-- `tests/run-local.py` — same cases headless through QuickJS (`python3 tests/run-local.py`)
+- `app.js` — table rendering, in-place editing, exports, format memory, free-mode wiring
+- `inquiry.js` — custom-automation inquiry modal (validation, FormSubmit, GA click event)
+- `analytics.js` — GA4 event whitelist (`page_view`, `convert_run`,
+  `custom_automation_inquiry_click`); order fields are stripped
+- `license.js` — legacy TS3 key verifier + free-mode helpers (not loaded by the page)
+- `scripts/generate_license_key.py` — legacy local key issuer (private key lives outside the repo)
+- `tests/runner.html`, `tests/cases.js`, `tests/parser.test.js` — unit cases
+- `tests/run-local.py` — same cases headless through QuickJS + HTML wiring checks
 - `sitemap.xml`, `robots.txt`, `llms.txt`, `icons/favicon.svg`, `og-image.png`
 
 ## Running the tests
@@ -141,5 +118,6 @@ python3 -m http.server 8080      # 저장소 루트에서
 open http://localhost:8080/kakao-invoice/tests/runner.html
 ```
 
-The page prints `ALL PASS — 244/244` and exposes `window.__TEST_RESULTS`.
-Headless: `python3 tests/run-local.py` (needs `pip install quickjs`).
+The page prints `ALL PASS` and exposes `window.__TEST_RESULTS`.
+Headless: `python3 tests/run-local.py` (needs `pip install quickjs`) — currently
+**357/357 통과** (344 parser/licence/analytics/share cases + 13 HTML wiring checks).

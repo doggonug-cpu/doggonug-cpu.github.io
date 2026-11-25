@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ctx = quickjs.Context()
 ctx.eval("var window = this; var globalThis = this; var module = undefined;")
 
-for name in ("parser.js", "license.js", "analytics.js", "share.js", "tests/cases.js"):
+for name in ("parser.js", "license.js", "analytics.js", "share.js", "inquiry.js", "tests/cases.js"):
     source = (ROOT / name).read_text(encoding="utf-8")
     try:
         ctx.eval(source)
@@ -44,6 +44,7 @@ results = payload["results"]
 # ── 화면 배선 확인 (브라우저 없이 원문으로 검사) ─────────────────────
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 APP = (ROOT / "app.js").read_text(encoding="utf-8")
+INQUIRY = (ROOT / "inquiry.js").read_text(encoding="utf-8")
 ANALYTICS = (ROOT / "analytics.js").read_text(encoding="utf-8")
 ANALYTICS_CODE = re.sub(r"/\*.*?\*/", "", ANALYTICS, flags=re.S)
 ANALYTICS_CODE = re.sub(r"//[^\n]*", "", ANALYTICS_CODE)
@@ -55,21 +56,20 @@ wiring = [
         "index.html 에 gtag.js 가 없습니다",
     ),
     (
-        "배선: 측정 ID config",
-        "gtag('config', 'G-37PP2BP7Z6'" in HTML,
-        "gtag config 호출이 없습니다",
+        "배선: 측정 ID config + 광고 신호 끔",
+        "gtag('config', 'G-37PP2BP7Z6'" in HTML
+        and "allow_google_signals: false" in HTML
+        and "allow_ad_personalization_signals: false" in HTML,
+        "gtag config 또는 광고 신호 옵션이 없습니다",
     ),
     (
-        "배선: 광고 신호·개인화 신호 끔",
-        "allow_google_signals: false" in HTML and "allow_ad_personalization_signals: false" in HTML,
-        "광고 신호 옵션이 없습니다",
-    ),
-    (
-        "배선: analytics.js·share.js 가 app.js 앞에 로드",
+        "배선: analytics.js·share.js·inquiry.js 가 app.js 앞에 로드",
         HTML.find("analytics.js?") != -1
         and HTML.find("share.js?") != -1
+        and HTML.find("inquiry.js?") != -1
         and HTML.find("analytics.js?") < HTML.find("app.js?")
-        and HTML.find("share.js?") < HTML.find("app.js?"),
+        and HTML.find("share.js?") < HTML.find("app.js?")
+        and HTML.find("inquiry.js?") < HTML.find("app.js?"),
         "스크립트 순서를 확인하세요",
     ),
     (
@@ -88,24 +88,39 @@ wiring = [
         "변환 실행 이벤트가 연결되지 않았습니다",
     ),
     (
-        "배선: paywall_hit 호출",
-        "A.paywallHit(" in APP,
-        "페이월 이벤트가 연결되지 않았습니다",
+        "배선: 외주 전환 배너 헤드라인",
+        "우리 쇼핑몰(카페24·고도몰·스마트스토어·우체국쇼핑) 전용 합포장 양식 + 운송장 자동 알림톡까지 한 번에 끝내고 싶으신가요?" in HTML,
+        "배너 헤드라인 원문이 없습니다",
     ),
     (
-        "배선: cta_click(latpeed)",
-        "A.ctaClick('latpeed')" in APP,
-        "래피드 카드결제 클릭 이벤트가 없습니다",
+        "배선: 배너 CTA 문구·상단·결과 두 곳 이상",
+        "1:1 맞춤 자동화 3일 세팅 문의 (25만 원~ / 무료 진단)" in HTML
+        and HTML.count('data-inquiry-placement="nav"') >= 2
+        and HTML.count('data-inquiry-placement="result"') >= 2,
+        "문의 CTA 문구 또는 배치가 부족합니다",
     ),
     (
-        "배선: cta_click(bank_transfer)",
-        "A.ctaClick('bank_transfer')" in APP,
-        "계좌이체 클릭 이벤트가 없습니다",
+        "배선: 문의 모달 — formsubmit·동의·필수 필드",
+        'formsubmit.co/ajax/' in HTML
+        and 'id="autoForm"' in HTML
+        and 'id="autoConsent"' in HTML
+        and 'name="email"' in HTML
+        and "required" in HTML,
+        "문의 모달 폼 구성이 빠졌습니다",
     ),
     (
-        "배선: 공유 버튼에 복사 함수 연결",
-        "S.attach(btnShare, shareStatus, copyText)" in APP,
-        "공유 버튼이 복사 로직에 연결되지 않았습니다",
+        "배선: 무료 전환 — 결제·페이월 흔적 없음",
+        "29,000" not in HTML
+        and "latpeed" not in HTML
+        and "paywall" not in APP
+        and "계좌이체" not in HTML
+        and 'license.js' not in HTML,
+        "유료 결제·페이월 흔적이 남아 있습니다",
+    ),
+    (
+        "배선: GA4 문의 클릭 이벤트",
+        "A.inquiryClick(" in INQUIRY and "custom_automation_inquiry_click" in ANALYTICS,
+        "custom_automation_inquiry_click 이 연결되지 않았습니다",
     ),
     (
         "배선: 계측 모듈이 주문 필드를 다루지 않음",

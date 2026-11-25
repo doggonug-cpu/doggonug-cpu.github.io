@@ -12,7 +12,7 @@
   'use strict';
 
   var URL = 'https://doggonug-cpu.github.io/kakao-invoice/';
-  var MESSAGE = '카톡 주문을 통째로 붙여넣으면 택배 송장 CSV로 3초 만에. 1회 5건까지 무료 — 톡송장 3초';
+  var MESSAGE = '카톡 주문을 통째로 붙여넣으면 택배 송장 CSV로 3초 만에. 건수 제한 없이 무료 — 톡송장 3초';
   var IDLE_LABEL = '같은 공구·산지직송 사장님께 공유하기(링크 복사)';
   var DONE_LABEL = '복사했어요 — 대화방에 붙여넣기만 하면 됩니다';
   var DONE_STATUS = '추천 문구와 주소를 복사했습니다. 사장님 대화방에 붙여넣어 보세요.';

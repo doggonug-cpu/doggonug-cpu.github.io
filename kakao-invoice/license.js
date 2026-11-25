@@ -1,17 +1,20 @@
-/* 톡송장 3초 — Pro 라이선스 키 검증 + 무료 5건 한도
+/* 톡송장 3초 — 100% 무료 전환 (2026-11-26)
  *
- * 키 형식: TS3.<본문 base64url>.<서명 base64url>
+ * 페이지의 페이월·이용권 제한·라이선스 잠금을 모두 없앴습니다. 핵심 송장 변환과
+ * CSV·엑셀 내보내기는 건수 제한 없이, 결제나 키 없이 전부 열립니다.
+ * 이 파일은 더 이상 index.html 에서 불러오지 않습니다. 아래 남은 키 검증 코드는
+ * 2026-11-26 이전에 Pro 키(TS3.…)를 받은 사용자의 기록·호환을 위한 것이고,
+ * 잠금 여부에는 쓰이지 않습니다.
+ *
+ * 키 형식(과거): TS3.<본문 base64url>.<서명 base64url>
  *   본문 = {"v":1,"id":"TS3-20261121-0001","plan":"month","exp":"2026-12-21","iat":"2026-11-21","sub":"입금자명 또는 이메일"}
  *   서명 = ECDSA P-256 / SHA-256, r||s 64바이트 (IEEE P1363 형식)
  *
- * 브라우저에는 공개키만 들어갑니다. 이 파일에는 서명용 개인키가 없습니다.
- * 개인키는 저장소 밖 로컬 파일(projects/toksongjang-license/license_private_key.pem)에만
- * 있고, GitHub 공개 저장소에는 절대 올라가지 않습니다. 키 발급은
- * scripts/generate_license_key.py 로 10초 안에 합니다.
+ * 브라우저에는 공개키만 들어갑니다. 서명용 개인키는 저장소 밖
+ * (projects/toksongjang-license/license_private_key.pem)에만 있고 공개 저장소에
+ * 올라가지 않습니다.
  *
  * 의존성 0개. 브라우저에서는 window.TalkLicense, Node/QuickJS에서는 module.exports.
- * 서명 검증은 Web Crypto가 없는 환경(로컬 테스트 러너 등)에서도 같게 동작하도록
- * 순수 JS(BigInt)로 구현했습니다.
  */
 (function (root, factory) {
   var api = factory();
@@ -23,7 +26,8 @@
   var PREFIX = 'TS3';
   var STORE_KEY = 'ts3.license.v1';
   var FORMAT_KEY = 'ts3.format.v1';
-  var FREE_LIMIT = 5;
+  /* 2026-11-26 무료 전환 — 건수 제한 없음. null 은 "제한 없음"을 뜻합니다. */
+  var FREE_LIMIT = null;
 
   /* 공개키 (P-256, 좌표 16진수). 개인키가 아니므로 공개되어도 안전합니다. */
   var PUBLIC_KEY = {
@@ -476,28 +480,26 @@
 
   function clearFormat(storage) { safeRemove(storage, FORMAT_KEY); }
 
-  /* ── 무료 한도 ───────────────────────────────────────────── */
-  function isPro(license) { return !!license && license.status === 'valid'; }
+  /* ── 무료 모드 (건수 제한 없음) ──────────────────────────── */
+  /* 모든 사용자가 전체 기능을 씁니다. 과거 키 상태와 무관하게 true. */
+  function isPro() { return true; }
 
-  /* Pro면 null(무제한), 아니면 5 */
-  function limitFor(license) { return isPro(license) ? null : FREE_LIMIT; }
+  /* 언제나 null(무제한). 과거 호출부를 위해 인자는 받되 쓰지 않습니다. */
+  function limitFor() { return FREE_LIMIT; }
 
-  function splitOrders(orders, license) {
+  function splitOrders(orders) {
     var list = orders || [];
-    var limit = limitFor(license);
-    var visible = limit === null ? list.length : Math.min(list.length, limit);
     return {
-      limit: limit,
-      pro: limit === null,
+      limit: null,
+      pro: true,
       total: list.length,
-      visible: visible,
-      locked: list.length - visible
+      visible: list.length,
+      locked: 0
     };
   }
 
-  function exportRows(orders, license) {
-    var split = splitOrders(orders, license);
-    return (orders || []).slice(0, split.visible);
+  function exportRows(orders) {
+    return (orders || []).slice();
   }
 
   return {

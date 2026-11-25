@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>톡송장 3초 — 카톡 주문을 택배 송장 CSV로 바꾸는 웹앱</title>
-<meta name="description" content="카톡 주문을 붙여넣으면 수취인·연락처·기본/상세주소·품목·수량·배송메시지로 나눠 표준 9열(감열식 4B-2054N)·CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV로 내려받습니다. 다중배송·말풍선·정정·단골·닉네임·도서산간·사진 주문까지 8가지 현장 유형을 적색·황색·녹색으로 검증합니다. 회원가입 없이 1회 5건까지 무료, 주문 정보는 브라우저 밖으로 나가지 않습니다.">
-<meta name="keywords" content="카톡 주문, 택배 송장, 송장 양식, CSV 변환, 스마트스토어 일괄발송, CJ대한통운, 로젠택배, 한진택배, 롯데택배, 우체국택배, 주문 정리, 셀러 도구">
+<title>톡송장 3초 — 카톡 주문을 택배 송장 CSV로 바꾸는 무료 웹앱</title>
+<meta name="description" content="카톡 주문을 붙여넣으면 수취인·연락처·기본/상세주소·품목·수량·배송메시지로 나눠 표준 9열(감열식 4B-2054N)·CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV로 내려받습니다. 다중배송·말풍선·정정·단골·닉네임·도서산간·사진 주문까지 8가지 현장 유형을 적색·황색·녹색으로 검증합니다. 회원가입 없이 건수 제한 없이 무료이고, 주문 정보는 브라우저 밖으로 나가지 않습니다.">
+<meta name="keywords" content="카톡 주문, 택배 송장, 송장 양식, CSV 변환, 스마트스토어 일괄발송, CJ대한통운, 로젠택배, 한진택배, 롯데택배, 우체국택배, 주문 정리, 셀러 도구, 무료">
 <meta name="author" content="한울에듀테크">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 
-<!-- Google Analytics 4 — 페이지만 방문·변환 실행 같은 익명 이용 통계만 집계합니다.
+<!-- Google Analytics 4 — 페이지만 방문·변환 실행·문의 클릭 같은 익명 이용 통계만 집계합니다.
      주문 원문·이름·연락처·주소는 전송하지 않습니다. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-37PP2BP7Z6"></script>
 <script>
@@ -27,26 +27,26 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="톡송장 3초">
-<meta property="og:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로">
-<meta property="og:description" content="주문 대화를 통째로 붙여넣으면 받는분·연락처·주소·상품·배송메모를 자동으로 나눠 5대 택배사·스마트스토어 CSV로 저장합니다. 회원가입 없이 1회 5건 무료, 6건 이상은 Pro(1개월 29,000원·3개월 79,000원·6개월 149,000원).">
+<meta property="og:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
+<meta property="og:description" content="주문 대화를 통째로 붙여넣으면 받는분·연락처·주소·상품·배송메모를 자동으로 나눠 5대 택배사·스마트스토어 CSV로 저장합니다. 회원가입도 결제도 없이 건수 제한 없이 무료.">
 <meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/">
-<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261122g">
+<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="톡송장 3초 — 카톡 주문 정리 화면. 1회 5건 무료, 6건 이상 Pro">
+<meta property="og:image:alt" content="톡송장 3초 — 카톡 주문 정리 화면. 건수 제한 없이 무료">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로">
-<meta name="twitter:description" content="카톡 주문을 붙여넣으면 택배 송장 CSV로. 1회 5건 무료, 6건 이상 Pro(1개월 29,000원·3개월 79,000원·6개월 149,000원). 개인정보는 브라우저 안에서만.">
-<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261122g">
+<meta name="twitter:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
+<meta name="twitter:description" content="카톡 주문을 붙여넣으면 택배 송장 CSV로. 건수 제한 없는 무료, 회원가입·결제 없음. 개인정보는 브라우저 안에서만.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
 
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261123a">
+<link rel="stylesheet" href="styles.css?v=20261126a">
 <script src="parser.js?v=20261122e" defer></script>
-<script src="license.js?v=20261122e" defer></script>
-<script src="analytics.js?v=20261123a" defer></script>
+<script src="analytics.js?v=20261126a" defer></script>
 <script src="share.js?v=20261122a" defer></script>
-<script src="app.js?v=20261123a" defer></script>
+<script src="inquiry.js?v=20261126a" defer></script>
+<script src="app.js?v=20261126a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,15 +56,16 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Android, iOS, Windows, macOS",
   "url": "https://doggonug-cpu.github.io/kakao-invoice/",
-  "description": "카톡·문자로 받은 주문 텍스트를 받는분·연락처·주소·상품·배송메모로 자동 분리해 CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV로 내려받는 무료 웹앱. 모든 변환은 브라우저에서만 이뤄진다.",
+  "description": "카톡·문자로 받은 주문 텍스트를 받는분·연락처·주소·상품·배송메모로 자동 분리해 CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV로 내려받는 무료 웹앱. 건수 제한 없이 쓸 수 있고, 모든 변환은 브라우저에서만 이뤄진다.",
   "inLanguage": "ko",
   "isAccessibleForFree": true,
-  "offers": [
-    { "@type": "Offer", "name": "무료 체험 (1회 5건)", "price": "0", "priceCurrency": "KRW" },
-    { "@type": "Offer", "name": "Pro 1개월", "price": "29000", "priceCurrency": "KRW" },
-    { "@type": "Offer", "name": "Pro 3개월", "price": "79000", "priceCurrency": "KRW" },
-    { "@type": "Offer", "name": "Pro 6개월", "price": "149000", "priceCurrency": "KRW" }
-  ],
+  "offers": {
+    "@type": "Offer",
+    "name": "전부 무료 (건수 제한 없음)",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "description": "회원가입·결제·라이선스 키 없이 모든 기능과 CSV·엑셀 내보내기를 건수 제한 없이 사용합니다."
+  },
   "featureList": [
     "카톡 주문 텍스트 다건 자동 분리",
     "수취인·연락처·기본주소·상세주소·품목·수량·배송메시지·특수플래그 추출",
@@ -72,6 +73,7 @@
     "적색 보류·황색 확인·녹색 정상 검증 게이트와 50자 배송메시지 점검",
     "표준 9열(감열식 4B-2054N)·CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV 다운로드",
     "엑셀 붙여넣기용 TSV 복사",
+    "건수 제한 없는 변환·내보내기",
     "서버 전송 없는 브라우저 로컬 처리"
   ]
 }
@@ -84,7 +86,7 @@
     {
       "@type": "Question",
       "name": "주문 정보가 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 붙여넣은 주문의 변환, 표 편집, CSV 생성과 복사는 모두 방문자의 브라우저 안에서만 이뤄집니다. 이름·전화번호·주소를 서버로 보내지 않고 저장하지도 않습니다. 페이지를 닫으면 입력값은 사라집니다. 주문 신청서에 직접 적은 이메일·입금자명만 메일로 전달되고, 라이선스 키는 그 브라우저의 저장소에만 남습니다. 페이지 방문 수·변환 실행 건수 같은 익명 이용 통계만 Google Analytics로 집계되며, 주문 원문과 이름·연락처·주소는 그 통계에도 담기지 않습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 붙여넣은 주문의 변환, 표 편집, CSV 생성과 복사는 모두 방문자의 브라우저 안에서만 이뤄집니다. 이름·전화번호·주소를 서버로 보내지 않고 저장하지도 않습니다. 페이지를 닫으면 입력값은 사라집니다. 직접 적어 보내는 맞춤 자동화 문의서의 이메일·이름만 메일로 전달되고, 택배사 양식 같은 화면 설정만 그 브라우저의 저장소에 남습니다. 페이지 방문 수·변환 실행 건수·문의 클릭 같은 익명 이용 통계만 Google Analytics로 집계되며, 주문 원문과 이름·연락처·주소는 그 통계에도 담기지 않습니다." }
     },
     {
       "@type": "Question",
@@ -103,8 +105,13 @@
     },
     {
       "@type": "Question",
-      "name": "무료인가요? Pro는 무엇인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "한 번 변환에 5건까지는 무료이고, 8대 현장 유형·3색 검증 게이트·표준 9열·5대 택배사·스마트스토어 양식 CSV와 엑셀 복사를 그대로 씁니다. 6건 이상을 한 번에 바꾸려면 Pro가 필요합니다(1개월 29,000원 / 3개월 79,000원 / 6개월 149,000원). 카드 결제는 래피드(카드결제 상품 페이지)에서, 계좌이체는 신청서를 남기면 입금 안내와 라이선스 키를 이메일로 받습니다. 키는 그 브라우저에만 저장되고, 주문 정보는 여전히 서버로 가지 않습니다." }
+      "name": "정말 무료인가요? 숨은 제한은 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 11월 26일부터 한 번 변환 5건 제한과 Pro 이용권을 없앴습니다. 건수 제한 없이 8대 현장 유형·3색 검증 게이트·표준 9열·5대 택배사·스마트스토어 양식 CSV와 엑셀 복사를 쓰고, 회원가입·결제·라이선스 키가 필요 없습니다. 2026년 11월 26일 이전에 받은 Pro 키가 있어도 그대로 쓰시면 되고, 이제 키 없이도 같은 기능이 전부 열립니다. 쇼핑몰 주문·합포장·운송장 알림톡을 붙이는 맞춤 자동화만 별도 유료 작업입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "쇼핑몰 자동화도 해 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 카페24·고도몰·스마트스토어·우체국쇼핑 전용 합포장 양식, 운송장 입력 시 고객 알림톡 자동 발송까지 3일 안에 세팅해 드립니다. 25만 원부터이고 진단은 무료입니다. 화면의 '1:1 맞춤 자동화 3일 세팅 문의' 버튼으로 남겨 주시면 남기신 이메일로 답장드립니다." }
     }
   ]
 }
@@ -112,6 +119,13 @@
 </head>
 <body>
 <a class="skip-link" href="#app">변환기로 바로 가기</a>
+
+<div class="auto-bar">
+  <div class="wrap auto-bar-in">
+    <p class="auto-bar-text"><span class="auto-bar-tag">무료 진단</span> 쇼핑몰 주문·합포장·운송장 알림톡까지 <strong>3일 세팅</strong> — 25만 원부터</p>
+    <button type="button" class="auto-bar-btn" data-inquiry data-inquiry-placement="nav">1:1 맞춤 자동화 문의</button>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header-in">
@@ -131,9 +145,9 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#app">변환기</a>
-      <a href="#pro">요금·이용권</a>
+      <a href="#free">무료 안내</a>
       <a href="#faq">사용 안내</a>
-      <a class="nav-cta" href="#app">무료로 변환하기</a>
+      <button type="button" class="nav-cta" data-inquiry data-inquiry-placement="nav">맞춤 자동화 문의</button>
     </nav>
   </div>
 </header>
@@ -149,18 +163,22 @@
           자동으로 나눠 표로 보여 드립니다. 표준 9열(감열식 4B-2054N)이나
           CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식으로 CSV를 내려받으세요.
         </p>
+        <p class="free-flag">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 2.2 3.4 4.6v4.9c0 3.9 2.7 6.7 6.6 8.3 3.9-1.6 6.6-4.4 6.6-8.3V4.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6.7 9.8 2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>건수 제한 없이 무료</strong> — 회원가입·결제·라이선스 키 없이 전부 열려 있습니다.</span>
+        </p>
         <p class="privacy-badge">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 1.8 3.6 4.3v5.1c0 4 2.7 6.9 6.4 8.8 3.7-1.9 6.4-4.8 6.4-8.8V4.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6.8 9.9 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span><strong>100% 브라우저 처리</strong> — 이름·전화·주소는 서버로 보내지 않고 이 창 안에서만 변환합니다.</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#app">주문 붙여넣고 변환하기</a>
-          <a class="btn btn-ghost btn-lg" href="#pro">요금·이용권 보기</a>
+          <a class="btn btn-ghost btn-lg" href="#free">무료로 쓰는 조건 보기</a>
         </div>
         <ul class="hero-facts">
           <li>회원가입 없음</li>
           <li>개인정보 서버 미전송</li>
-          <li>1회 5건까지 무료</li>
+          <li>건수 제한 없는 무료</li>
         </ul>
       </div>
 
@@ -263,7 +281,7 @@
                   <button type="button" class="chip" data-sample="gift">선물 다건 주문</button>
                   <button type="button" class="chip chip-strong" data-sample="reality">8대 유형 실전 테스트</button>
                 </div>
-                <p class="sample-note">‘현장 지옥 10건 혼합 샘플’은 말풍선 쪼개기·1인 3곳 배송지·정정·취소·닉네임/입금자 불일치·[사진] 주문·제주 도서산간이 한 대화에 섞인 10건입니다. 앞 5건은 그대로 변환되고 6번째부터 Pro 잠금으로 보입니다. ‘8대 유형 실전 테스트’는 검증 게이트 위주이며, 선물 다건 샘플에는 일부러 자릿수가 틀린 연락처가 들어 있습니다.</p>
+                <p class="sample-note">‘현장 지옥 10건 혼합 샘플’은 말풍선 쪼개기·1인 3곳 배송지·정정·취소·닉네임/입금자 불일치·[사진] 주문·제주 도서산간이 한 대화에 섞인 10건입니다. 10건 모두 그대로 변환됩니다. ‘8대 유형 실전 테스트’는 검증 게이트 위주이며, 선물 다건 샘플에는 일부러 자릿수가 틀린 연락처가 들어 있습니다.</p>
               </div>
 
               <details class="formats">
@@ -289,12 +307,11 @@
           <div class="panel-head">
             <h3 id="result-title"><span class="num">2</span>송장 양식 확인·내려받기</h3>
             <div class="counts" id="counts" aria-live="polite">
-              <span class="count-chip plan" id="countPlan">무료 체험 · 1회 5건</span>
+              <span class="count-chip is-free" id="countPlan">전부 무료 · 건수 제한 없음</span>
               <span class="count-chip" id="countTotal">0건</span>
               <span class="count-chip ok" id="countOk" hidden>정상 0</span>
               <span class="count-chip warn" id="countWarn" hidden>확인 0</span>
               <span class="count-chip err" id="countErr" hidden>보류 0</span>
-              <span class="count-chip lock" id="countLock" hidden>Pro 잠금 0</span>
             </div>
           </div>
 
@@ -368,107 +385,52 @@
             <button type="button" class="btn btn-ghost btn-share" id="btnShare">같은 공구·산지직송 사장님께 공유하기(링크 복사)</button>
             <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
           </div>
-          <p class="fine-print">표준 9열은 감열식 4B-2054N·대량등록용 고정 양식입니다. 우편번호 칸은 도로명주소 API 키 없이 동작하도록 비워 두었으니, 필요하면 표에서 직접 채우세요. 택배사 열 이름은 각 사가 공개한 접수 항목을 기준으로 한 표준형이며 실제 업로드 양식과 다를 수 있습니다. 무료 체험은 한 번에 5건까지 내보냅니다(6번째 행부터는 Pro 잠금).</p>
+
+          <aside class="auto-cta" id="autoCta" aria-labelledby="autoCtaTitle" hidden>
+            <div class="auto-cta-copy">
+              <p class="auto-cta-kicker">맞춤 자동화 · 3일 세팅</p>
+              <h3 id="autoCtaTitle">우리 쇼핑몰(카페24·고도몰·스마트스토어·우체국쇼핑) 전용 합포장 양식 + 운송장 자동 알림톡까지 한 번에 끝내고 싶으신가요?</h3>
+              <p class="auto-cta-body">톡송장 3초는 지금처럼 건수 제한 없이 무료로 쓰시고, 쇼핑몰 주문을 자동으로 받아 합포장 양식·운송장·알림톡까지 붙이는 일만 3일 안에 세팅해 드립니다. 상담과 진단은 무료입니다.</p>
+            </div>
+            <div class="auto-cta-action">
+              <button type="button" class="btn btn-primary" data-inquiry data-inquiry-placement="result">1:1 맞춤 자동화 3일 세팅 문의 (25만 원~ / 무료 진단)</button>
+              <p class="auto-cta-note">남겨 주신 이메일로만 답장드립니다. 결제는 상담 뒤에 안내합니다.</p>
+            </div>
+          </aside>
+
+          <p class="fine-print">표준 9열은 감열식 4B-2054N·대량등록용 고정 양식입니다. 우편번호 칸은 도로명주소 API 키 없이 동작하도록 비워 두었으니, 필요하면 표에서 직접 채우세요. 택배사 열 이름은 각 사가 공개한 접수 항목을 기준으로 한 표준형이며 실제 업로드 양식과 다를 수 있습니다. 건수 제한 없이 내보냅니다.</p>
         </section>
       </div>
     </div>
   </section>
 
-  <section class="pro" id="pro" aria-labelledby="pro-title">
+  <section class="free" id="free" aria-labelledby="free-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">요금</p>
-        <h2 id="pro-title">한 번 변환에 5건까지 무료, 그 이상은 Pro</h2>
-        <p class="section-lead">무료 체험도 8대 현장 유형·3색 검증 게이트·9열 표준 CSV까지 그대로 씁니다. 주문이 6건을 넘는 날부터 Pro가 필요합니다.</p>
+        <p class="kicker">무료</p>
+        <h2 id="free-title">이제 전부 무료입니다 — 건수 제한도, 결제도 없습니다</h2>
+        <p class="section-lead">2026년 11월 26일부터 한 번에 5건만 내보내던 제한과 Pro 이용권, 라이선스 키를 모두 없앴습니다. 오늘 받은 주문이 10건이든 100건이든 같은 화면에서 그대로 변환하고 내보내세요.</p>
       </div>
 
-      <div class="plan-grid">
-        <article class="plan">
-          <p class="plan-tag">무료 체험</p>
-          <p class="plan-price"><strong>0원</strong><span>1회 5건</span></p>
-          <ul class="plan-list">
-            <li>1회 변환에 5건까지 — 8대 현장 유형·3색 게이트 그대로</li>
-            <li>표준 9열 + 5대 택배사 + 스마트스토어 양식 CSV·엑셀 복사</li>
-            <li>표에서 바로 고치고 원문과 대조</li>
-            <li>회원가입·설치 없음, 주문 정보 서버 미전송</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="#app">지금 쓰기</a>
+      <div class="free-grid">
+        <article class="free-card">
+          <span class="free-no">1</span>
+          <strong>건수 제한 없음</strong>
+          <p>한 번에 몇 건이든 표로 만들고 CSV·엑셀로 내보냅니다. 변환 횟수도 제한이 없습니다.</p>
         </article>
-
-        <article class="plan plan-pro">
-          <p class="plan-tag">Pro · 월 29,000원<span class="plan-flag">키 등록 즉시 열림</span></p>
-          <p class="plan-price"><strong>29,000</strong><span>원 / 월</span></p>
-          <ul class="plan-list">
-            <li>6건 이상 주문을 한 번에 변환</li>
-            <li>CSV·엑셀 복사 무제한</li>
-            <li>택배사 양식·열 설정을 이 브라우저에 기억</li>
-            <li>3개월권 79,000원 (월 26,333원)</li>
-            <li>6개월권 149,000원 (월 24,833원)</li>
-          </ul>
-          <p class="plan-note">사업자·PG 없이도 쓸 수 있게, 이메일로 받은 라이선스 키 한 줄을 붙여넣으면 이 브라우저에서 바로 열립니다. 카드결제는 래피드 상품 페이지에서 1개월·3개월·6개월권 중 골라 바로 결제할 수 있고, 계좌이체는 옆 신청서로 받습니다.</p>
-          <div class="plan-actions">
-            <a class="btn btn-primary btn-block" href="https://www.latpeed.com/products/cRz3X" target="_blank" rel="noopener" data-cta="latpeed">카드로 바로 결제하기</a>
-            <a class="btn btn-ghost btn-block" href="#order">계좌이체로 키 받기</a>
-          </div>
+        <article class="free-card">
+          <span class="free-no">2</span>
+          <strong>모든 양식 개방</strong>
+          <p>표준 9열·5대 택배사·스마트스토어 양식과 8대 현장 유형 검증을 처음부터 끝까지 그대로 씁니다.</p>
         </article>
-
-        <section class="pro-form-card" id="order" aria-labelledby="order-title">
-          <form class="pro-form" id="orderForm" action="https://formsubmit.co/ajax/0e95d93c687b1b0b2346af06319b0a58" method="POST" novalidate>
-            <h3 id="order-title">계좌이체로 5분 만에 키 받기</h3>
-            <p class="form-lead">신청을 남기면 입금 안내를 적어 주신 이메일로 보내 드립니다. 입금이 확인되면 라이선스 키를 같은 메일로 바로 발급합니다. 계좌번호는 이 페이지에 적지 않습니다.</p>
-
-            <label class="field">
-              <span>이용 기간</span>
-              <select name="이용 기간" required>
-                <option value="">선택해 주세요</option>
-                <option value="1개월 29,000원">1개월 — 29,000원</option>
-                <option value="3개월 79,000원">3개월 — 79,000원</option>
-                <option value="6개월 149,000원">6개월 — 149,000원</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>입금자명</span>
-              <input type="text" name="입금자명" required autocomplete="name" placeholder="입금하실 때 쓸 이름">
-            </label>
-
-            <label class="field">
-              <span>회신 이메일</span>
-              <input type="email" name="email" inputmode="email" autocomplete="email" required placeholder="seller@example.com">
-            </label>
-
-            <label class="check check-consent" for="orderConsent">
-              <input type="checkbox" id="orderConsent" name="개인정보 동의" value="동의" required>
-              <span>입금 안내와 키 발급을 위해 이메일·입금자명을 수집합니다. 발급 목적으로만 쓰고 다른 곳에 넘기지 않습니다.</span>
-            </label>
-
-            <input type="hidden" name="_subject" value="[톡송장 3초] Pro 계좌이체 신청 — 키 발급 요청">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn btn-primary btn-block" type="submit">계좌이체 신청 보내기</button>
-            <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
-          </form>
-        </section>
+        <article class="free-card">
+          <span class="free-no">3</span>
+          <strong>가입·결제·키 없음</strong>
+          <p>회원가입도, 카드도, 라이선스 키도 필요 없습니다. 주소만 열면 바로 변환됩니다.</p>
+        </article>
       </div>
 
-      <section class="license-card" id="license" aria-labelledby="license-title">
-        <form id="licenseForm" novalidate>
-          <h3 id="license-title">라이선스 키 등록</h3>
-          <p class="license-lead">메일로 받은 키(TS3.…)를 붙여넣으면 이 브라우저에서 Pro가 열립니다. 키는 이 기기에만 저장되고 서버로 보내지 않습니다. 기기를 바꾸면 같은 키를 그 브라우저에 다시 붙여넣으면 됩니다.</p>
-          <div class="license-row">
-            <label class="field">
-              <span>라이선스 키</span>
-              <input type="text" id="licenseInput" name="license" spellcheck="false" autocomplete="off" placeholder="TS3.…">
-            </label>
-            <div class="license-btns">
-              <button class="btn btn-primary" type="submit">키 등록</button>
-              <button class="btn btn-ghost" type="button" id="licenseRemove">등록 해제</button>
-            </div>
-          </div>
-          <p class="license-state" id="licenseState">이 브라우저에 등록된 키가 없습니다 — 무료 체험(1회 5건)으로 쓰고 있습니다.</p>
-          <p class="form-status" id="licenseStatus" role="status" aria-live="polite"></p>
-        </form>
-      </section>
+      <p class="free-note">2026년 11월 26일 이전에 Pro 키를 받으셨다면 그대로 쓰시면 됩니다. 이제 키 없이도 같은 기능이 전부 열립니다. 이 도구는 무료로 두고, 쇼핑몰 주문·합포장 양식·운송장 알림톡을 붙이는 맞춤 작업만 별도로 도와드립니다. <button type="button" class="link-btn" data-inquiry data-inquiry-placement="result">맞춤 자동화 문의 (25만 원~ / 무료 진단)</button></p>
     </div>
   </section>
 
@@ -480,7 +442,7 @@
       </div>
       <details>
         <summary>주문 정보가 서버로 전송되나요?</summary>
-        <p>아니요. 붙여넣은 주문의 변환, 표 편집, CSV 생성과 복사는 모두 방문자의 브라우저 안에서만 이뤄집니다. 이름·전화번호·주소를 서버로 보내지 않고 저장하지도 않습니다. 페이지를 닫으면 입력값은 사라집니다. 주문 신청서에 직접 적은 이메일·입금자명만 메일로 전달되고, 라이선스 키는 그 브라우저의 저장소에만 남습니다. 다만 페이지 방문 수·변환 실행 건수 같은 익명 이용 통계는 Google Analytics로 집계되며, 주문 원문과 이름·연락처·주소는 그 통계에도 담기지 않습니다.</p>
+        <p>아니요. 붙여넣은 주문의 변환, 표 편집, CSV 생성과 복사는 모두 방문자의 브라우저 안에서만 이뤄집니다. 이름·전화번호·주소를 서버로 보내지 않고 저장하지도 않습니다. 페이지를 닫으면 입력값은 사라집니다. 직접 적어 보내는 맞춤 자동화 문의서의 이메일·이름만 메일로 전달되고, 택배사 양식 같은 화면 설정만 그 브라우저의 저장소에 남습니다. 다만 페이지 방문 수·변환 실행 건수·문의 클릭 같은 익명 이용 통계는 Google Analytics로 집계되며, 주문 원문과 이름·연락처·주소는 그 통계에도 담기지 않습니다.</p>
       </details>
       <details>
         <summary>어떤 형식의 주문을 알아보나요?</summary>
@@ -495,8 +457,12 @@
         <p>엑셀용 복사는 탭으로 구분한 텍스트(TSV)라 <code>010-1234-5678</code>이 그대로 들어갑니다. CSV는 UTF-8 BOM으로 저장해 한글이 깨지지 않습니다. 엑셀이 하이픈 없는 숫자를 임의로 바꾸는 경우에만 셀 서식을 텍스트로 두면 됩니다.</p>
       </details>
       <details>
-        <summary>무료인가요? Pro는 무엇인가요?</summary>
-        <p>한 번 변환에 5건까지는 무료이고, 8대 현장 유형·3색 검증 게이트·표준 9열·5대 택배사·스마트스토어 양식 CSV와 엑셀 복사를 그대로 씁니다. 6건 이상을 한 번에 바꾸려면 Pro가 필요합니다(1개월 29,000원 / 3개월 79,000원 / 6개월 149,000원). 카드 결제는 래피드(카드결제 상품 페이지)에서, 계좌이체는 신청서를 남기면 입금 안내와 라이선스 키를 이메일로 받습니다. 키는 등록한 브라우저에만 저장되고 기간이 끝나면 무료 체험으로 돌아갑니다.</p>
+        <summary>정말 무료인가요? 숨은 제한은 없나요?</summary>
+        <p>네. 2026년 11월 26일부터 한 번 변환 5건 제한과 Pro 이용권을 없앴습니다. 건수 제한 없이 8대 현장 유형·3색 검증 게이트·표준 9열·5대 택배사·스마트스토어 양식 CSV와 엑셀 복사를 쓰고, 회원가입·결제·라이선스 키가 필요 없습니다. 이전에 받은 Pro 키가 있어도 그대로 쓰시면 되고, 이제 키 없이도 같은 기능이 전부 열립니다. 쇼핑몰 주문·합포장·운송장 알림톡을 붙이는 맞춤 자동화만 별도 유료 작업입니다.</p>
+      </details>
+      <details>
+        <summary>쇼핑몰 자동화도 해 주나요?</summary>
+        <p>네. 카페24·고도몰·스마트스토어·우체국쇼핑 전용 합포장 양식, 운송장 입력 시 고객 알림톡 자동 발송까지 3일 안에 세팅해 드립니다. 25만 원부터이고 진단은 무료입니다. 화면의 ‘1:1 맞춤 자동화 3일 세팅 문의’ 버튼으로 남겨 주시면 남기신 이메일로 답장드립니다.</p>
       </details>
       <details>
         <summary>우편번호는 왜 비어 있나요?</summary>
@@ -517,7 +483,7 @@
     <div class="wrap cta-in">
       <div>
         <h2 id="cta-title">오늘 받은 주문, 지금 정리해 두세요</h2>
-        <p>붙여넣고, 확인하고, 내려받으면 끝입니다. 설치도 회원가입도 없습니다.</p>
+        <p>붙여넣고, 확인하고, 내려받으면 끝입니다. 설치도 회원가입도 결제도 없습니다.</p>
       </div>
       <a class="btn btn-kakao btn-lg" href="#app">변환기 열기</a>
     </div>
@@ -540,16 +506,87 @@
     </div>
     <div>
       <strong>안내</strong>
+      <p>톡송장 3초는 건수 제한 없이 무료입니다. 회원가입·결제·라이선스 키가 없습니다.</p>
       <p>택배사 열 이름은 공개된 접수 항목 기준의 표준형이며, 실제 업로드 양식과 다를 수 있습니다.</p>
-      <p>계좌번호·휴대폰 번호는 이 페이지에 적지 않습니다. 신청서를 남기면 입금 안내를 메일로 보내 드립니다.</p>
-      <p>Pro 이용권은 1개월 29,000원·3개월 79,000원·6개월 149,000원이며, 키는 등록한 브라우저에서만 열립니다.</p>
-      <p class="updated">최종 수정 2026년 11월 22일</p>
+      <p>쇼핑몰 주문·합포장·운송장 알림톡 맞춤 자동화는 25만 원부터, 진단은 무료입니다. <button type="button" class="link-btn foot-link" data-inquiry data-inquiry-placement="result">1:1 문의</button></p>
+      <p class="updated">최종 수정 2026년 11월 26일</p>
     </div>
   </div>
   <div class="wrap copyright">
     <p>© <span id="year">2026</span> 한울에듀테크 · 이 사이트는 광고·제휴 링크를 운영하지 않습니다.</p>
   </div>
 </footer>
+
+<dialog class="auto-modal" id="autoDialog" aria-labelledby="autoDialogTitle" aria-describedby="autoDialogDesc">
+  <div class="auto-modal-in">
+    <div class="auto-modal-head">
+      <p class="auto-modal-kicker">1:1 맞춤 자동화 · 3일 세팅</p>
+      <button type="button" class="auto-modal-close" id="autoDialogClose" aria-label="문의 창 닫기">&times;</button>
+    </div>
+    <h2 id="autoDialogTitle">쇼핑몰 주문·합포장·운송장 알림톡, 3일 안에 붙여 드립니다</h2>
+    <p id="autoDialogDesc" class="auto-modal-desc">지금 쓰시는 쇼핑몰(카페24·고도몰·스마트스토어·우체국쇼핑) 주문을 자동으로 받아 전용 합포장 양식으로 만들고, 운송장 번호가 들어오면 고객에게 알림톡을 보내는 데까지 3일 안에 세팅합니다. 25만 원부터, 상담과 진단은 무료입니다. 남겨 주신 이메일로만 답장드립니다.</p>
+    <ul class="auto-modal-list">
+      <li>합포장·박스 묶음 규칙을 쇼핑몰 주문 양식에 맞춰 제작</li>
+      <li>운송장 입력 → 고객 알림톡·문자 자동 발송(SOLAPI)</li>
+      <li>주문·정산 시트 자동 적재, 매일 아침 요약</li>
+    </ul>
+
+    <form class="auto-form" id="autoForm" action="https://formsubmit.co/ajax/0e95d93c687b1b0b2346af06319b0a58" method="POST" novalidate>
+      <div class="auto-form-grid">
+        <label class="field">
+          <span>쇼핑몰</span>
+          <select name="쇼핑몰">
+            <option value="">선택해 주세요</option>
+            <option value="카페24">카페24</option>
+            <option value="고도몰">고도몰</option>
+            <option value="스마트스토어">스마트스토어</option>
+            <option value="우체국쇼핑">우체국쇼핑</option>
+            <option value="기타">기타·직접 운영</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>하루 주문량</span>
+          <select name="하루 주문량">
+            <option value="">선택해 주세요</option>
+            <option value="10건 이하">10건 이하</option>
+            <option value="10~50건">10~50건</option>
+            <option value="50~200건">50~200건</option>
+            <option value="200건 이상">200건 이상</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>이름·상호</span>
+          <input type="text" name="이름·상호" autocomplete="name" required placeholder="홍길동 / 완도전복상회">
+        </label>
+        <label class="field">
+          <span>연락 이메일</span>
+          <input type="email" name="email" inputmode="email" autocomplete="email" required placeholder="seller@example.com">
+        </label>
+        <label class="field">
+          <span>연락처 <em>(선택)</em></span>
+          <input type="tel" name="연락처" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+        </label>
+      </div>
+      <label class="field">
+        <span>지금 불편한 점 <em>(선택)</em></span>
+        <textarea name="불편한 점" rows="3" placeholder="예) 카톡 주문을 손으로 엑셀에 옮기고, 송장 입력 뒤 고객에게 문자를 따로 보냅니다."></textarea>
+      </label>
+      <label class="check check-consent" for="autoConsent">
+        <input type="checkbox" id="autoConsent" name="개인정보 동의" value="동의" required>
+        <span>문의 회신을 위해 이름·이메일(선택: 연락처)을 수집합니다. 상담 목적으로만 쓰고 다른 곳에 넘기지 않습니다.</span>
+      </label>
+
+      <input type="hidden" name="_subject" value="[톡송장 3초] 1:1 맞춤 자동화 3일 세팅 문의">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="auto-form-actions">
+        <button class="btn btn-primary" type="submit">문의 보내기</button>
+        <button class="btn btn-ghost" type="button" id="autoDialogCancel">닫기</button>
+      </div>
+      <p class="form-status" id="autoStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
 
 <noscript>
   <p class="noscript">이 변환기는 브라우저에서 자바스크립트로 동작합니다. 자바스크립트를 켜면 주문을 표로 바꿀 수 있습니다.</p>

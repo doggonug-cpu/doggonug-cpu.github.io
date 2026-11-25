@@ -4,16 +4,12 @@
 
   var T = window.TalkInvoice;
   if (!T) { return; }
-  var L = window.TalkLicense || null;
   var A = window.TonAnalytics || null;   /* GA4 퍼널 계측 — 익명 건수·유형만 전송 */
   var S = window.TonShare || null;       /* 공유하기(링크 복사) */
 
-  /* 결제 동선 설정 — 카드결제는 래피드(Latpeed) 상품 페이지로 연결합니다.
-   * 상품 주소가 바뀌면 cardUrl 만 고치면 됩니다. */
-  var PAY = {
-    cardUrl: 'https://www.latpeed.com/products/cRz3X',
-    pending: '카드결제 링크가 아직 연결되지 않았습니다. 지금 바로 사용하려면 계좌이체 신청(이메일·입금자명)을 남겨 주세요 — 입금 안내를 메일로 보내 드립니다.'
-  };
+  /* 화면 설정 기억 — 택배사 양식과 열 선택만 저장합니다(주문 데이터 없음).
+   * 2026-11-26 무료 전환으로 모든 사용자가 씁니다. */
+  var FORMAT_KEY = 'ts3.format.v1';
 
   var SAMPLES = {
     farm: [
@@ -100,7 +96,7 @@
 
   var GATE_LABEL = { red: '보류', yellow: '확인', green: '정상' };
 
-  var state = { orders: [], parseTimer: null, license: null, split: null, paywallSent: 0 };
+  var state = { orders: [], parseTimer: null };
 
   var input = document.getElementById('orderInput');
   var tbody = document.getElementById('orderRows');
@@ -122,62 +118,31 @@
   var shareRow = document.getElementById('shareRow');
   var btnShare = document.getElementById('btnShare');
   var shareStatus = document.getElementById('shareStatus');
-  var orderForm = document.getElementById('orderForm');
-  var orderStatus = document.getElementById('orderStatus');
-  var countPlan = document.getElementById('countPlan');
-  var countLock = document.getElementById('countLock');
-  var licenseForm = document.getElementById('licenseForm');
-  var licenseInput = document.getElementById('licenseInput');
-  var licenseState = document.getElementById('licenseState');
-  var licenseStatus = document.getElementById('licenseStatus');
-  var licenseRemove = document.getElementById('licenseRemove');
+  var autoCta = document.getElementById('autoCta');
 
-  /* ── 라이선스 상태 ────────────────────────────────────── */
+  /* ── 화면 설정 기억 ─────────────────────────────────── */
   function storage() {
     try { return window.localStorage; } catch (err) { return null; }
   }
 
-  function isPro() { return !!(L && L.isPro(state.license)); }
-
-  function splitInfo() {
-    if (!L) { return { pro: true, limit: null, total: state.orders.length, visible: state.orders.length, locked: 0 }; }
-    return L.splitOrders(state.orders, state.license);
+  function readFormat() {
+    var store = storage();
+    if (!store) { return null; }
+    try {
+      var obj = JSON.parse(store.getItem(FORMAT_KEY) || 'null');
+      return obj && typeof obj === 'object' ? obj : null;
+    } catch (err) { return null; }
   }
 
-  function licenseLine() {
-    var lic = state.license || { status: 'none' };
-    if (!L) { return '라이선스 기능을 불러오지 못했습니다. 새로 고침해 주세요.'; }
-    if (lic.status === 'valid') {
-      var left = lic.daysLeft;
-      return 'Pro 사용 중 — ' + lic.planLabel + ' 이용권, ' + lic.exp + '까지' +
-        (typeof left === 'number' && left >= 0 ? ' (' + (left === 0 ? '오늘까지' : left + '일 남음') + ')' : '') + '.';
-    }
-    if (lic.status === 'expired') {
-      return '키가 ' + lic.exp + '에 만료되었습니다. 새 키를 등록하면 다시 열립니다.';
-    }
-    if (lic.status === 'invalid') {
-      return '등록된 키를 확인할 수 없습니다 — ' + lic.reason + '.';
-    }
-    return '이 브라우저에 등록된 키가 없습니다 — 무료 체험(1회 5건)으로 쓰고 있습니다.';
+  function saveFormat(format) {
+    var store = storage();
+    if (!store) { return false; }
+    try { store.setItem(FORMAT_KEY, JSON.stringify(format)); return true; } catch (err) { return false; }
   }
 
-  function refreshLicenseUI() {
-    var lic = state.license || { status: 'none' };
-    if (countPlan) {
-      countPlan.textContent = lic.status === 'valid' ? ('Pro 무제한 · ' + lic.exp) : '무료 체험 · 1회 5건';
-      countPlan.classList.toggle('pro', lic.status === 'valid');
-    }
-    if (licenseState) {
-      licenseState.textContent = licenseLine();
-      licenseState.classList.toggle('is-err', lic.status === 'invalid' || lic.status === 'expired');
-      licenseState.classList.toggle('is-pro', lic.status === 'valid');
-    }
-  }
-
-  /* Pro는 택배사 양식·열 선택을 이 브라우저에 기억합니다(무료는 기억하지 않음). */
+  /* 택배사 양식·열 선택을 이 브라우저에 기억합니다(주문 데이터는 저장하지 않음). */
   function applySavedFormat() {
-    if (!L || !isPro()) { return; }
-    var fmt = L.readFormat(storage());
+    var fmt = readFormat();
     if (!fmt) { return; }
     if (fmt.courier) {
       var hit = false;
@@ -189,8 +154,7 @@
   }
 
   function rememberFormat() {
-    if (!L || !isPro()) { return; }
-    L.saveFormat(storage(), {
+    saveFormat({
       courier: courierSelect.value,
       includeSender: !!(includeSender && includeSender.checked),
       includeDepositor: !!(includeDepositor && includeDepositor.checked)
@@ -208,10 +172,6 @@
     return level;
   }
 
-  function hasError(order) {
-    return (order.issues || []).some(function (issue) { return issue.level === 'error'; });
-  }
-
   function say(el, text, isError) {
     if (!el) { return; }
     el.textContent = text || '';
@@ -223,8 +183,7 @@
     courierHint.textContent = '열 구성: ' + courier.note;
   }
 
-  function updateCounts(split) {
-    split = split || splitInfo();
+  function updateCounts() {
     var total = state.orders.length;
     var red = 0;
     var yellow = 0;
@@ -248,10 +207,6 @@
       countErr.hidden = red === 0;
       countErr.textContent = '보류 ' + red;
     }
-    if (countLock) {
-      countLock.hidden = split.locked === 0;
-      countLock.textContent = 'Pro 잠금 ' + split.locked;
-    }
 
     tableWrap.hidden = total === 0;
     emptyState.hidden = total > 0;
@@ -259,6 +214,7 @@
     btnCsv.disabled = total === 0;
     btnCopy.disabled = total === 0;
     if (shareRow) { shareRow.hidden = total === 0; }
+    if (autoCta) { autoCta.hidden = total === 0; }
   }
 
   /* ── 표 그리기 ────────────────────────────────────────── */
@@ -449,89 +405,12 @@
     return tr;
   }
 
-  function el(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) { node.className = className; }
-    if (text !== undefined && text !== null) { node.textContent = text; }
-    return node;
-  }
-
-  function makePaywallRow(split) {
-    var tr = document.createElement('tr');
-    tr.className = 'paywall-row';
-    var td = document.createElement('td');
-    td.colSpan = FIELDS.length + 3;
-
-    var box = el('div', 'paywall');
-
-    /* 시간 절약(ROI) 배너 — 페이월 안내 바로 위. 건수만 넣으면 그 자리에서 계산합니다. */
-    var roi = T.roiSummary(split.total);
-    if (roi) {
-      var roiBox = el('div', 'roi');
-      roiBox.id = 'roiBanner';
-      roiBox.appendChild(el('p', 'roi-line', '입력한 ' + roi.count + '건 기준 — ' + roi.line));
-      roiBox.appendChild(el('p', 'roi-detail', roi.detail));
-      box.appendChild(roiBox);
-    }
-
-    box.appendChild(el('p', 'paywall-tag', 'Pro 잠금 — 6번째 행부터'));
-    box.appendChild(el('p', 'paywall-title', '입력한 ' + split.total + '건 중 ' + split.locked + '건이 잠겨 있습니다'));
-    box.appendChild(el('p', 'paywall-desc',
-      '앞의 ' + split.visible + '건은 지금 그대로 표에서 고쳐 쓰고 CSV·엑셀로 내보낼 수 있습니다. ' +
-      (split.visible + 1) + '~' + split.total + '번 주문은 Pro 라이선스를 등록하면 이 자리에서 바로 열립니다. ' +
-      '무료 체험은 1회 변환 5건까지입니다.'));
-
-    var actions = el('div', 'paywall-actions');
-    var card = el('a', 'btn btn-primary', 'Pro 이용권 카드결제 (래피드)');
-    card.id = 'payCard';
-    if (PAY.cardUrl) {
-      card.setAttribute('href', PAY.cardUrl);
-      card.setAttribute('target', '_blank');
-      card.setAttribute('rel', 'noopener');
-    }
-    var transfer = el('a', 'btn btn-ghost', '계좌이체로 5분 만에 키 받기');
-    transfer.setAttribute('href', '#order');
-    var register = el('a', 'btn btn-quiet', '이미 키가 있어요 — 등록');
-    register.setAttribute('href', '#license');
-    actions.appendChild(card);
-    actions.appendChild(transfer);
-    actions.appendChild(register);
-    box.appendChild(actions);
-    transfer.addEventListener('click', function () {
-      if (A) { A.ctaClick('bank_transfer'); }
-    });
-
-    var note = el('p', 'paywall-note', PAY.pending);
-    note.id = 'payNotice';
-    note.hidden = true;
-    box.appendChild(note);
-
-    box.appendChild(el('p', 'paywall-foot',
-      '1개월 29,000원 · 3개월 79,000원 · 6개월 149,000원. 키 한 줄을 등록하면 이 브라우저에서 바로 열립니다. 주문 데이터는 지금도 브라우저 밖으로 나가지 않습니다.'));
-
-    td.appendChild(box);
-    tr.appendChild(td);
-
-    card.addEventListener('click', function (event) {
-      if (A) { A.ctaClick('latpeed'); }
-      if (PAY.cardUrl) { return; }
-      event.preventDefault();
-      note.hidden = false;
-      transfer.focus();
-    });
-
-    return tr;
-  }
-
   function render() {
     tbody.textContent = '';
 
     if (state.orders.length) { T.markDuplicates(state.orders); }
 
-    var split = splitInfo();
-    state.split = split;
-
-    state.orders.slice(0, split.visible).forEach(function (order, index) {
+    state.orders.forEach(function (order, index) {
       var tr = document.createElement('tr');
       tr.className = 'order-row';
       tr.setAttribute('data-index', String(index));
@@ -575,19 +454,7 @@
       tbody.appendChild(makePreviewRow(order, index));
     });
 
-    if (split.locked > 0) { tbody.appendChild(makePaywallRow(split)); }
-
-    /* 페이월 도달 — 건수가 바뀔 때 한 번만 보냅니다(렌더마다 보내지 않음). */
-    if (A) {
-      if (split.locked > 0 && state.paywallSent !== split.locked) {
-        A.paywallHit(split.locked);
-        state.paywallSent = split.locked;
-      } else if (split.locked === 0) {
-        state.paywallSent = 0;
-      }
-    }
-
-    updateCounts(split);
+    updateCounts();
   }
 
   /* ── 파싱 ─────────────────────────────────────────────── */
@@ -619,16 +486,9 @@
     }).length;
   }
 
-  /* 무료 체험은 앞의 5건만 내보냅니다. Pro는 전체. */
+  /* 2026-11-26 무료 전환 — 건수와 관계없이 전부 내보냅니다. */
   function rowsForExport() {
-    if (!L) { return state.orders.slice(); }
-    return L.exportRows(state.orders, state.license);
-  }
-
-  function limitNote(sent) {
-    var hidden = state.orders.length - sent;
-    if (hidden <= 0) { return ''; }
-    return ' 무료 체험은 1회 5건까지 내보냅니다 — 나머지 ' + hidden + '건은 Pro 키를 등록하면 함께 나옵니다.';
+    return state.orders.slice();
   }
 
   function fileName() {
@@ -661,7 +521,7 @@
       URL.revokeObjectURL(url);
       link.remove();
     }, 1500);
-    say(exportStatus, 'CSV 파일을 내려받았습니다 — ' + rows.length + '건, ' + T.courierById(courierSelect.value).label + ' 양식.' + limitNote(rows.length));
+    say(exportStatus, 'CSV 파일을 내려받았습니다 — ' + rows.length + '건, ' + T.courierById(courierSelect.value).label + ' 양식.');
   }
 
   function copyText(text) {
@@ -694,137 +554,10 @@
     }
     var tsv = T.toTSV(rows, courierSelect.value, options());
     copyText(tsv).then(function () {
-      say(exportStatus, '표를 복사했습니다 — ' + rows.length + '건. 엑셀에서 셀을 고르고 붙여넣으면 열이 맞춰 들어갑니다.' + limitNote(rows.length));
+      say(exportStatus, '표를 복사했습니다 — ' + rows.length + '건. 엑셀에서 셀을 고르고 붙여넣으면 열이 맞춰 들어갑니다.');
     }).catch(function () {
       say(exportStatus, '복사가 막혔습니다. 표의 칸을 직접 선택해 복사하거나 CSV로 내려받아 주세요.', true);
     });
-  }
-
-  /* ── Pro 계좌이체 신청 ────────────────────────────────── */
-  function fieldWrap(el) { return el.closest('.field') || el.closest('.check'); }
-
-  function markField(el, bad) {
-    var wrap = el ? fieldWrap(el) : null;
-    if (wrap) { wrap.classList.toggle('has-error', bad); }
-  }
-
-  function submitOrderForm(event) {
-    event.preventDefault();
-
-    var period = orderForm.elements['이용 기간'];
-    var depositor = orderForm.elements['입금자명'];
-    var email = orderForm.elements['email'];
-    var consent = orderForm.elements['개인정보 동의'];
-    var honey = orderForm.elements['_honey'];
-
-    markField(period, false);
-    markField(depositor, false);
-    markField(email, false);
-    markField(consent, false);
-
-    if (honey && honey.value) {
-      say(orderStatus, '신청을 접수했습니다. 감사합니다.');
-      orderForm.reset();
-      return;
-    }
-
-    if (!period.value) {
-      markField(period, true);
-      say(orderStatus, '이용 기간을 골라 주세요.', true);
-      period.focus();
-      return;
-    }
-    if (!depositor.value.trim()) {
-      markField(depositor, true);
-      say(orderStatus, '입금자명을 적어 주세요(입금하실 때 쓸 이름).', true);
-      depositor.focus();
-      return;
-    }
-    if (!email.value || !email.checkValidity()) {
-      markField(email, true);
-      say(orderStatus, '키와 입금 안내를 받을 이메일 주소를 확인해 주세요.', true);
-      email.focus();
-      return;
-    }
-    if (!consent.checked) {
-      markField(consent, true);
-      say(orderStatus, '입금 안내·키 발급을 위한 이메일·입금자명 수집에 동의해 주세요.', true);
-      consent.focus();
-      return;
-    }
-
-    var endpoint = orderForm.getAttribute('action');
-    var data = new URLSearchParams();
-    new FormData(orderForm).forEach(function (value, key) {
-      if (key === '_honey') { return; }
-      data.append(key, value);
-    });
-    data.append('_captcha', 'false');
-    data.append('page', window.location.href);
-    data.append('접수 시각', new Date().toISOString());
-
-    var button = orderForm.querySelector('button[type="submit"]');
-    var label = button.textContent;
-    button.disabled = true;
-    button.textContent = '보내는 중…';
-    say(orderStatus, '');
-
-    var timer;
-    var guard = new Promise(function (_, reject) {
-      timer = window.setTimeout(function () { reject(new Error('timeout')); }, 15000);
-    });
-
-    Promise.race([
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data
-      }).then(function (res) { return res.json().catch(function () { return {}; }); }),
-      guard
-    ]).then(function (result) {
-      window.clearTimeout(timer);
-      var ok = result && (result.success === 'true' || result.success === true);
-      if (!ok) { throw new Error('not accepted'); }
-      orderForm.reset();
-      button.textContent = '접수 완료';
-      say(orderStatus, '신청을 접수했습니다. 입금 안내와 키 발급 방법을 적어 주신 이메일로 보내 드립니다(메일이 안 보이면 스팸함도 확인해 주세요).');
-      window.setTimeout(function () {
-        button.disabled = false;
-        button.textContent = label;
-      }, 4000);
-    }).catch(function () {
-      window.clearTimeout(timer);
-      button.disabled = false;
-      button.textContent = label;
-      say(orderStatus, '지금은 신청을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
-    });
-  }
-
-  /* ── 라이선스 키 등록 ─────────────────────────────────── */
-  function submitLicense(event) {
-    event.preventDefault();
-    if (!L) { say(licenseStatus, '라이선스 기능을 불러오지 못했습니다. 새로 고침해 주세요.', true); return; }
-    var token = (licenseInput.value || '').trim();
-    if (!token) {
-      say(licenseStatus, '이메일로 받은 키(TS3.…)를 붙여넣어 주세요.', true);
-      licenseInput.focus();
-      return;
-    }
-    var result = L.saveLicense(storage(), token, Date.now());
-    state.license = result;
-    refreshLicenseUI();
-    render();
-    if (result.status === 'valid') {
-      licenseInput.value = '';
-      say(licenseStatus, 'Pro가 열렸습니다 — ' + result.exp + '까지' +
-        (result.stored === false ? ' (이 브라우저에 저장하지 못했습니다: 시크릿 모드일 수 있습니다)' : '') + '.', false);
-      applySavedFormat();
-      rememberFormat();
-    } else if (result.status === 'expired') {
-      say(licenseStatus, '만료된 키입니다 — ' + result.reason + '. 새 키를 받아 등록해 주세요.', true);
-    } else {
-      say(licenseStatus, result.reason || '키를 확인해 주세요.', true);
-    }
   }
 
   /* ── 이벤트 연결 ──────────────────────────────────────── */
@@ -837,7 +570,6 @@
   btnClear.addEventListener('click', function () {
     input.value = '';
     state.orders = [];
-    state.paywallSent = 0;
     render();
     say(exportStatus, '');
     if (S) { S.reset(btnShare, shareStatus); }
@@ -886,40 +618,12 @@
   btnCsv.addEventListener('click', downloadCsv);
   btnCopy.addEventListener('click', copyTsv);
 
-  /* 요금제 카드의 '계좌이체로 키 받기' 링크도 같은 결제 동선입니다. */
-  Array.prototype.forEach.call(document.querySelectorAll('a[href="#order"]'), function (link) {
-    link.addEventListener('click', function () {
-      if (A) { A.ctaClick('bank_transfer'); }
-    });
-  });
-
-  /* 요금제 카드의 카드결제 버튼은 래피드 상품 페이지로 나갑니다. */
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-cta="latpeed"]'), function (link) {
-    link.addEventListener('click', function () {
-      if (A) { A.ctaClick('latpeed'); }
-    });
-  });
-
   if (S && btnShare) { S.attach(btnShare, shareStatus, copyText); }
-
-  if (orderForm) { orderForm.addEventListener('submit', submitOrderForm); }
-  if (licenseForm) { licenseForm.addEventListener('submit', submitLicense); }
-  if (licenseRemove) {
-    licenseRemove.addEventListener('click', function () {
-      if (L) { L.clearLicense(storage()); }
-      state.license = L ? L.readLicense(storage(), Date.now()) : { status: 'none' };
-      refreshLicenseUI();
-      render();
-      say(licenseStatus, '이 브라우저에서 키를 지웠습니다. 무료 체험(1회 5건)으로 돌아갑니다.');
-    });
-  }
 
   var year = document.getElementById('year');
   if (year) { year.textContent = String(new Date().getFullYear()); }
 
-  state.license = L ? L.readLicense(storage(), Date.now()) : { status: 'none' };
   applySavedFormat();
   updateCourierHint();
-  refreshLicenseUI();
   updateCounts();
 })();

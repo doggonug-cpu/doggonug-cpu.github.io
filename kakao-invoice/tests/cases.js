@@ -470,43 +470,41 @@
       ok(L.PUBLIC_KEY.x.length === 64 && L.PUBLIC_KEY.y.length === 64, '키: 공개키는 64자리 16진수');
       ok(!('d' in L.PUBLIC_KEY) && !('k' in L.PUBLIC_KEY) && !('privateKey' in L), '키: 프론트엔드에 개인키 필드 없음');
 
-      /* ══ 30. 무료 5건 한도 ═══════════════════════════════════ */
+      /* ══ 30. 무료 전환 — 건수 제한 없음 ═════════════════════ */
       var freeLic = { status: 'none' };
-      eq(L.limitFor(freeLic), L.FREE_LIMIT, '한도: 무료는 5건');
-      eq(L.FREE_LIMIT, 5, '한도: 무료 상수 5');
-      eq(L.limitFor(v), null, '한도: Pro는 무제한(null)');
-      eq(L.limitFor(e1), L.FREE_LIMIT, '한도: 만료 키는 무료와 같음');
+      eq(L.FREE_LIMIT, null, '무료전환: 무료 상수는 제한 없음(null)');
+      eq(L.limitFor(freeLic), null, '무료전환: 미등록 사용자도 제한 없음');
+      eq(L.limitFor(v), null, '무료전환: 과거 키 사용자도 제한 없음');
+      eq(L.limitFor(e1), null, '무료전환: 만료 키도 제한 없음');
+      eq(L.isPro(freeLic), true, '무료전환: 모든 사용자가 전체 기능');
 
       function fakeOrders(n) {
         var list = [];
         for (var i = 0; i < n; i++) { list.push({ name: '손님' + (i + 1), qty: '1박스', gate: 'green', flags: [] }); }
         return list;
       }
-      var s0 = L.splitOrders([], freeLic);
-      eq(s0.visible, 0, '한도: 빈 입력 0건');
-      eq(s0.locked, 0, '한도: 빈 입력 잠금 없음');
-      var s3 = L.splitOrders(fakeOrders(3), freeLic);
-      eq(s3.visible, 3, '한도: 3건은 전부 보임');
-      eq(s3.locked, 0, '한도: 3건은 잠금 없음');
-      var s5 = L.splitOrders(fakeOrders(5), freeLic);
-      eq(s5.visible, 5, '한도: 5건은 전부 보임(경계)');
-      eq(s5.locked, 0, '한도: 5건은 잠금 없음');
-      var s6 = L.splitOrders(fakeOrders(6), freeLic);
-      eq(s6.visible, 5, '한도: 6건이면 5건만 보임');
-      eq(s6.locked, 1, '한도: 6번째 행부터 잠금');
-      var s12 = L.splitOrders(fakeOrders(12), freeLic);
-      eq(s12.visible, 5, '한도: 12건 중 5건 보임');
-      eq(s12.locked, 7, '한도: 12건 중 7건 잠금');
-      eq(s12.total, 12, '한도: 전체 건수 유지');
-      eq(s12.pro, false, '한도: 무료는 pro 아님');
-      var s12p = L.splitOrders(fakeOrders(12), v);
-      eq(s12p.visible, 12, '한도: Pro는 12건 모두 보임');
-      eq(s12p.locked, 0, '한도: Pro는 잠금 없음');
-      eq(s12p.pro, true, '한도: Pro 표시');
-
-      eq(L.exportRows(fakeOrders(12), freeLic).length, 5, '한도: 무료 CSV는 5건까지');
-      eq(L.exportRows(fakeOrders(12), v).length, 12, '한도: Pro CSV는 전체');
-      eq(L.exportRows(fakeOrders(5), freeLic).length, 5, '한도: 5건은 그대로 내보냄');
+      var s0 = L.splitOrders([]);
+      eq(s0.visible, 0, '무료전환: 빈 입력 0건');
+      eq(s0.locked, 0, '무료전환: 빈 입력 잠금 없음');
+      var s3 = L.splitOrders(fakeOrders(3));
+      eq(s3.visible, 3, '무료전환: 3건 그대로 보임');
+      eq(s3.locked, 0, '무료전환: 3건 잠금 없음');
+      var s5 = L.splitOrders(fakeOrders(5));
+      eq(s5.visible, 5, '무료전환: 5건 그대로 보임(과거 경계)');
+      eq(s5.locked, 0, '무료전환: 5건 잠금 없음');
+      var s6 = L.splitOrders(fakeOrders(6));
+      eq(s6.visible, 6, '무료전환: 6건도 전부 보임(과거 잠금 시작점)');
+      eq(s6.locked, 0, '무료전환: 6건 잠금 없음');
+      var s12 = L.splitOrders(fakeOrders(12));
+      eq(s12.visible, 12, '무료전환: 12건 전부 보임');
+      eq(s12.locked, 0, '무료전환: 12건 잠금 없음');
+      eq(s12.total, 12, '무료전환: 전체 건수 유지');
+      eq(s12.pro, true, '무료전환: 전체 기능 표시');
+      eq(s12.limit, null, '무료전환: 한도 값은 null');
+      eq(L.exportRows(fakeOrders(12)).length, 12, '무료전환: CSV는 12건 전체');
+      eq(L.exportRows(fakeOrders(0)).length, 0, '무료전환: 0건은 0건');
+      eq(L.exportRows(fakeOrders(5)).length, 5, '무료전환: 5건도 그대로 내보냄');
+      eq(L.splitOrders(fakeOrders(200)).locked, 0, '무료전환: 200건도 잠금 없음');
 
       /* ══ 31. 저장소·양식 기억 ════════════════════════════════ */
       function mockStore() {
@@ -578,7 +576,7 @@
       eq(roi10.line, '수작업 정리 시 약 15분 소요 → 톡송장 3초로 약 14.5분 절약', 'ROI: 본문 문구');
       ok(/월 20회 마감 기준 월 4\.8시간/.test(roi10.detail), 'ROI: 월 환산 문구');
       ok(/1건당 수작업 1\.5분/.test(roi10.detail), 'ROI: 건당 기준 문구');
-      eq(T.roiSummary(6).savedMin, 8.7, 'ROI: 6건(잠금 시작) 8.7분');
+      eq(T.roiSummary(6).savedMin, 8.7, 'ROI: 6건 8.7분');
       eq(T.roiSummary(6).monthlyHours, 2.9, 'ROI: 6건 월 2.9시간');
       eq(T.roiSummary(20).manualMin, 30, 'ROI: 20건 수작업 30분');
       eq(T.roiSummary(20).monthlyHours, 9.7, 'ROI: 20건 월 9.7시간');
@@ -620,10 +618,10 @@
       }).length;
       eq(hellErrors, 0, '지옥샘플: 앞 5건은 적색 보류 없음(무료 CSV 가능)');
       var hellSplit = L.splitOrders(hell, freeLic);
-      eq(hellSplit.visible, 5, '지옥샘플: 무료는 5건까지 보임');
-      eq(hellSplit.locked, 5, '지옥샘플: 6~10번째 5건 잠금');
-      eq(L.exportRows(hell, freeLic).length, 5, '지옥샘플: 무료 CSV 5건');
-      eq(L.splitOrders(hell, v).locked, 0, '지옥샘플: Pro는 잠금 없음');
+      eq(hellSplit.visible, 10, '지옥샘플: 10건 모두 보임');
+      eq(hellSplit.locked, 0, '지옥샘플: 잠금 없음');
+      eq(L.exportRows(hell, freeLic).length, 10, '지옥샘플: CSV 10건');
+      eq(hellSplit.limit, null, '지옥샘플: 한도 없음(null)');
       eq(T.roiSummary(hellSplit.total).monthlyHours, 4.8, '지옥샘플: 10건 ROI는 월 4.8시간');
 
     /* ── 12. GA4 퍼널 계측 (개인정보 전송 금지) ─────────── */
@@ -633,24 +631,23 @@
       if (!A) { return; }
 
       ok(/^G-[A-Z0-9]{6,}$/.test(A.MEASUREMENT_ID), 'GA4: 측정 ID 형식', A.MEASUREMENT_ID);
-      eq(A.EVENTS.join(','), 'page_view,convert_run,paywall_hit,cta_click', 'GA4: 이벤트는 4종만 허용');
+      eq(A.EVENTS.join(','), 'page_view,convert_run,custom_automation_inquiry_click', 'GA4: 이벤트는 3종만 허용');
 
       var p1 = A.buildPayload('convert_run', { orders: 7 });
       eq(p1 && p1.params.orders, 7, 'GA4: convert_run 은 건수만');
       eq(Object.keys(p1.params).join(','), 'orders', 'GA4: convert_run 파라미터는 orders 하나');
 
-      var p2 = A.buildPayload('paywall_hit', { locked: 4 });
-      eq(p2 && p2.params.locked, 4, 'GA4: paywall_hit 은 잠금 건수만');
+      var p2 = A.buildPayload('custom_automation_inquiry_click', { placement: 'nav' });
+      eq(p2 && p2.params.placement, 'nav', 'GA4: 문의 클릭은 위치 값만');
 
-      var p3 = A.buildPayload('cta_click', { cta_type: 'latpeed' });
-      eq(p3 && p3.params.cta_type, 'latpeed', 'GA4: cta_click 래피드 카드결제');
-      var p4 = A.buildPayload('cta_click', { cta_type: 'bank_transfer' });
-      eq(p4 && p4.params.cta_type, 'bank_transfer', 'GA4: cta_click 계좌이체');
+      var p3 = A.buildPayload('custom_automation_inquiry_click', { placement: 'result' });
+      eq(p3 && p3.params.placement, 'result', 'GA4: 결과 배너 위치 기록');
+      eq(A.buildPayload('custom_automation_inquiry_click', { placement: 'header' }).params.placement, undefined, 'GA4: 정해진 위치 값만 통과');
 
       eq(A.buildPayload('purchase', { value: 1 }), null, 'GA4: 허용 목록 밖 이벤트는 버림');
       eq(JSON.stringify(A.buildPayload('convert_run', { orders: '7' }).params), '{}', 'GA4: 건수 문자열은 버림');
       eq(A.buildPayload('convert_run', { orders: '7' }).params.orders, undefined, 'GA4: 문자열 건수 미전송');
-      eq(A.buildPayload('cta_click', { cta_type: 'card' }).params.cta_type, undefined, 'GA4: 정해진 결제 유형만 통과');
+      eq(A.buildPayload('custom_automation_inquiry_click', { placement: 5 }).params.placement, undefined, 'GA4: 위치 값도 문자열만 통과');
 
       /* 개인정보를 그대로 넘겨도 화이트리스트 밖은 전부 사라져야 합니다. */
       var dirty = A.buildPayload('convert_run', {
@@ -666,7 +663,7 @@
         email: 'seller@example.com'
       });
       eq(JSON.stringify(dirty.params), '{"orders":3}', 'GA4: 개인정보 파라미터 전부 제거');
-      eq(A.buildPayload('paywall_hit', { locked: 2, name: '박민지' }).params.name, undefined, 'GA4: paywall_hit 도 개인정보 차단');
+      eq(A.buildPayload('custom_automation_inquiry_click', { placement: 'nav', email: 'a@b.c', name: '박민지' }).params.email, undefined, 'GA4: 문의 클릭도 개인정보 차단');
       eq(JSON.stringify(A.buildPayload('page_view', { text: '주문 원문' }).params), '{}', 'GA4: page_view 는 파라미터 없음');
 
       /* 가짜 gtag 로 실제 호출열을 검사합니다. */
@@ -680,10 +677,10 @@
       eq(A.convertRun(8, fakeGtag, 5000), false, 'GA4: 15초 안 재전송은 막힘');
       eq(A.convertRun(8, fakeGtag, 17001), true, 'GA4: 15초 뒤에는 다시 전송');
 
-      eq(A.paywallHit(3, fakeGtag), true, 'GA4: paywall_hit 전송');
-      eq(A.ctaClick('kmong', fakeGtag), true, 'GA4: cta_click 전송');
-      eq(A.ctaClick('cash', fakeGtag), true, 'GA4: cta_click 호출 자체는 통과');
-      eq(JSON.stringify(calls[calls.length - 1][2]), '{}', 'GA4: 알 수 없는 결제 유형은 파라미터 없이');
+      eq(A.inquiryClick('nav', fakeGtag), true, 'GA4: 문의 클릭 전송');
+      eq(JSON.stringify(calls[calls.length - 1][2]), '{"placement":"nav"}', 'GA4: 문의 클릭 파라미터 내용');
+      eq(A.inquiryClick('banner', fakeGtag), true, 'GA4: 위치가 틀려도 호출 자체는 통과');
+      eq(JSON.stringify(calls[calls.length - 1][2]), '{}', 'GA4: 알 수 없는 위치는 파라미터 없이');
       eq(A.send('purchase', { value: 1 }, fakeGtag), false, 'GA4: 허용 밖 이벤트는 전송 안 함');
       eq(A.convertRun(2, null, 40000), false, 'GA4: gtag 없으면 전송하지 않고 false');
 
@@ -693,13 +690,12 @@
       A.resetConvertThrottle();
       var real = T.parseOrders(T.SAMPLE_HELL10);
       A.convertRun(real.length, send, 0);
-      A.paywallHit(5, send);
-      A.ctaClick('kmong', send);
-      A.ctaClick('bank_transfer', send);
+      A.inquiryClick('nav', send);
+      A.inquiryClick('result', send);
       var flat = JSON.stringify(session);
       var names = session.map(function (c) { return c[1]; });
-      ok(names.every(function (n) { return A.EVENTS.indexOf(n) !== -1; }), 'GA4: 세션 전송 이벤트가 허용 4종 안에 있음', names.join(','));
-      eq(names.length, 4, 'GA4: 세션에서 4건 전송(변환·페이월·CTA 2회)');
+      ok(names.every(function (n) { return A.EVENTS.indexOf(n) !== -1; }), 'GA4: 세션 전송 이벤트가 허용 3종 안에 있음', names.join(','));
+      eq(names.length, 3, 'GA4: 세션에서 3건 전송(변환·문의 2회)');
       ok(flat.indexOf('010-') === -1, 'GA4: 전송값에 전화번호 없음');
       ok(flat.indexOf('김철수') === -1 && flat.indexOf('박민지') === -1, 'GA4: 전송값에 수취인 이름 없음');
       ok(flat.indexOf('서울') === -1 && flat.indexOf('완도') === -1, 'GA4: 전송값에 주소 없음');
