@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>택배사·스마트스토어 송장 업로드 오류 잡는 법 (열 순서·하이픈·수량·한글 깨짐)</title>
+<meta name="description" content="송장 CSV를 올렸는데 거부될 때 증상별 원인을 정리했습니다. 필수값 누락, 전화번호 0 손실, 열 수 불일치, 수량에 글자, 한글 깨짐, 스마트스토어 상품주문번호 불일치까지 실제 확인 순서로 설명합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="한울에듀테크">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://doggonug-cpu.github.io/kakao-invoice/guides/invoice-upload-error/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="톡송장 3초">
+<meta property="og:title" content="택배사·스마트스토어 송장 업로드 오류 잡는 법">
+<meta property="og:description" content="거부되는 이유는 대개 여섯 가지입니다. 증상별로 원인과 처리 방법을 정리했습니다.">
+<meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/guides/invoice-upload-error/">
+<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="택배사·스마트스토어 송장 업로드 오류 잡는 법">
+<meta name="twitter:description" content="필수값 누락, 전화번호 0 손실, 열 수 불일치, 수량 글자, 한글 깨짐.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "택배사·스마트스토어 송장 업로드 오류 잡는 법",
+  "description": "송장 CSV 업로드가 거부될 때 증상별 원인과 확인 순서.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Organization", "name": "한울에듀테크" },
+  "mainEntityOfPage": "https://doggonug-cpu.github.io/kakao-invoice/guides/invoice-upload-error/"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#body">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../" aria-label="톡송장 3초 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="#fee500"/><path d="M9 12.5h14v10.2a1.3 1.3 0 0 1-1.3 1.3H10.3A1.3 1.3 0 0 1 9 22.7z" fill="#191919"/><path d="M8 9.6h16l-2.2 3.4H10.2z" fill="#191919"/><path d="M13.4 16.2h5.2v1.7h-5.2zM13.4 19.4h3.6v1.6h-3.6z" fill="#fee500"/></svg>
+      <span>톡송장 3초<span class="sub">가이드</span></span>
+    </a>
+    <a class="btn btn-primary btn-top" href="../../">변환기 열기</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../../">톡송장 3초</a><span>›</span><a href="../">가이드</a><span>›</span>업로드 오류</p>
+
+    <article class="article" id="body">
+      <span class="kicker">업로드 오류</span>
+      <h1>택배사·스마트스토어 송장 업로드 오류 잡는 법</h1>
+      <div class="meta"><span>2026년 12월 4일</span><span>읽는 시간 약 6분</span></div>
+
+      <p class="lead">
+        송장 파일을 올렸는데 “형식이 올바르지 않습니다” 한 줄만 나오면 어디를 고쳐야 할지 알 수 없습니다.
+        실제로 걸리는 원인은 여섯 가지 안쪽으로 좁혀지고, 대부분은 파일을 열어 보지 않아도 증상만으로 구분됩니다.
+      </p>
+
+      <h2>1. 증상으로 원인 찾기</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>업로드 화면에 뜨는 문구는 사이트마다 다르지만, 원인은 아래 여섯 가지 중 하나인 경우가 많습니다.</caption>
+          <thead>
+            <tr><th>증상</th><th>원인</th><th>처리</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>“필수 항목이 비어 있습니다”<br>“받는분 전화번호를 입력하세요”</td>
+              <td>연락처·주소가 빈 행, 또는 값이 다른 열로 밀림</td>
+              <td>빨강으로 표시된 행을 채우거나, 해당 행을 빼고 올린 뒤 따로 처리</td>
+            </tr>
+            <tr>
+              <td>“전화번호 형식이 올바르지 않습니다”</td>
+              <td>맨 앞 0이 사라짐(<code>1012345678</code>), 하이픈 혼용, 자릿수 부족</td>
+              <td>셀 서식을 텍스트로 두거나, 탭 구분 복사로 붙여넣기</td>
+            </tr>
+            <tr>
+              <td>“열 수가 맞지 않습니다”<br>“헤더를 찾을 수 없습니다”</td>
+              <td>입금자명·발송인 열이 추가됨, 또는 엑셀에서 다시 저장하며 구분자가 바뀜</td>
+              <td>옵션 열을 끄고 다시 내보내기, 엑셀에서는 “CSV UTF-8”로 저장</td>
+            </tr>
+            <tr>
+              <td>“수량은 숫자만 입력”</td>
+              <td>“2박스”, “1세트”처럼 단위가 섞임</td>
+              <td>수량 칸은 숫자만, 단위는 품목명으로 옮김</td>
+            </tr>
+            <tr>
+              <td>한글이 □□□로 보임</td>
+              <td>ANSI(CP949)로 다시 저장됨</td>
+              <td>UTF-8(BOM) 유지 — 엑셀 저장 시 “CSV UTF-8(쉼표로 분리)” 선택</td>
+            </tr>
+            <tr>
+              <td>“상품주문번호를 찾을 수 없습니다”<br>(스마트스토어)</td>
+              <td>4열 양식의 주문번호 칸이 비어 있음</td>
+              <td>스마트스토어에서 받은 주문 목록의 주문번호와 짝지어 채움</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 전화번호에서 0이 사라지는 문제</h2>
+      <p>
+        가장 흔하고, 가장 늦게 발견됩니다. 엑셀은 <code>01012345678</code> 같은 값을 숫자로 인식하고,
+        표시할 때 맨 앞 0을 없앱니다. 저장된 값 자체가 바뀌는 경우도 있어서 파일을 다시 열면 이미 0이 없습니다.
+      </p>
+      <ul>
+        <li><strong>CSV를 엑셀로 열 때:</strong> 파일을 더블클릭하지 말고 <em>데이터 → 텍스트/CSV 가져오기</em>로 열어 전화번호·우편번호 열을 “텍스트”로 지정합니다.</li>
+        <li><strong>이미 열어 둔 엑셀에 붙일 때:</strong> 붙여넣기 전에 해당 열의 셀 서식을 “텍스트”로 바꾸고, 탭으로 구분된 텍스트 복사를 사용합니다.</li>
+        <li><strong>이미 0이 날아갔다면:</strong> 10자리면 앞에 0을 붙이고, 11자리면 그대로 둡니다. 02 지역번호는 자릿수가 달라서 눈으로 확인해야 합니다.</li>
+      </ul>
+
+      <div class="cta-box">
+        <span class="cta-ttl">내보내기 형식부터 맞추면 절반은 해결됩니다</span>
+        <p>택배사를 고르면 그 사의 열 이름·순서로 나오고, CSV는 UTF-8 BOM, 엑셀 복사는 탭 구분이라 전화번호가 그대로 들어갑니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초에서 변환하기</a>
+        <p class="cta-note">무료, 건수 제한 없음. 주문 정보는 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+
+      <h2>3. 열 순서가 어긋날 때</h2>
+      <p>
+        택배사마다 이름 칸이 받는분성명·수취인명·받는분·수취인으로 다르고, 품목 칸도 상품명·품명으로 갈립니다.
+        다른 사 양식을 그대로 올리면 첫 줄 머리글이 맞지 않아 “헤더를 찾을 수 없습니다”가 납니다.
+      </p>
+      <p>
+        확인은 간단합니다. 업로드 화면에서 <strong>양식 내려받기</strong>를 눌러 빈 파일을 받고, 첫 줄만 비교하세요.
+        순서와 이름이 같으면 통과하고, 다르면 그 사 양식으로 다시 내보내면 됩니다.
+        입금자명·발송인 같은 추가 열은 대부분의 업로드 화면이 허용하지 않으므로, 필요 없는 경우 옵션을 끄고 내보내는 편이 안전합니다.
+      </p>
+
+      <h3>스마트스토어 일괄발송은 4열입니다</h3>
+      <p>
+        스마트스토어 송장 등록은 주소·이름이 아니라 <strong>상품주문번호 · 배송방법 · 택배사 · 송장번호</strong> 네 칸으로 합니다.
+        주문 정보는 이미 스마트스토어 안에 있으므로 다시 보낼 필요가 없습니다.
+        문제는 주문번호인데, 이 값은 주문 목록에서만 나옵니다. 송장 파일의 주문번호 칸이 비어 있다면
+        스마트스토어에서 받은 주문 목록과 순서를 맞춰 채워야 합니다.
+      </p>
+
+      <div class="callout warn">
+        <span class="ttl">순서를 맞출 때 가장 안전한 방법</span>
+        <p>주문 목록과 송장 파일을 나란히 열고, 받는분 이름과 연락처로 짝을 확인한 뒤 주문번호를 붙입니다. 행 수만 맞춰 위에서부터 채우면 한 줄 밀린 순간 전부 어긋납니다. 한 줄 밀린 채 등록되면 남의 집에 남의 물건이 갑니다.</p>
+      </div>
+
+      <h2>4. 한글이 깨질 때</h2>
+      <p>
+        원인은 인코딩입니다. 같은 CSV라도 UTF-8로 저장된 파일과 ANSI(CP949)로 저장된 파일은 한글 부분이 다르게 읽힙니다.
+        톡송장 3초의 CSV는 UTF-8 BOM으로 저장되므로 받은 그대로 올리면 되고, 엑셀에서 열어 고친 뒤 저장할 때만 주의하면 됩니다.
+      </p>
+      <ul>
+        <li>엑셀: <em>다른 이름으로 저장 → CSV UTF-8(쉼표로 분리)(*.csv)</em></li>
+        <li>구글 스프레드시트: <em>파일 → 다운로드 → 쉼표로 구분된 값(.csv)</em> (UTF-8로 저장됨)</li>
+        <li>메모장: 저장 시 인코딩을 “UTF-8”로</li>
+      </ul>
+      <p>
+        반대로, 택배사 업로드 화면이 CP949만 받는 경우도 있습니다. 그때는 파일을 열어 한글이 정상으로 보이는지 먼저 확인하고,
+        깨져 보이면 인코딩을 바꿔 다시 저장하는 편이 빠릅니다.
+      </p>
+
+      <h2>5. 올리기 전 3분 점검</h2>
+      <ol class="steps">
+        <li><strong>행 수를 셉니다.</strong> 주문 20건이면 데이터 20줄 + 머리글 1줄입니다. 숫자가 다르면 중간에 빈 줄이 있거나 한 건이 잘린 것입니다.</li>
+        <li><strong>전화번호 열만 훑습니다.</strong> 0으로 시작하는지, 하이픈이 일정한지. 이 한 열만 봐도 절반이 걸러집니다.</li>
+        <li><strong>빈 칸을 찾습니다.</strong> 받는분·연락처·주소·수량 네 칸이 비어 있으면 그 행은 반드시 거부됩니다.</li>
+        <li><strong>머리글을 업로드 양식과 비교합니다.</strong> 순서가 다르면 그 자리에서 다시 내보냅니다.</li>
+      </ol>
+      <p>
+        업로드 후에는 <strong>실패 건 목록</strong>을 꼭 내려받으세요. “일부 실패”라고만 나오는 화면이 많아서,
+        목록을 보지 않으면 어떤 주문이 누락됐는지 모른 채 지나갑니다.
+      </p>
+
+      <h2>6. 정리</h2>
+      <p>
+        업로드 오류는 대부분 파일을 만드는 단계에서 이미 정해져 있습니다.
+        양식을 맞춰 내보내고, 전화번호를 텍스트로 유지하고, 올리기 전에 행 수와 빈 칸만 확인하면
+        “왜 안 되지”로 시간을 쓰는 일이 거의 없어집니다.
+      </p>
+
+      <div class="cta-box">
+        <span class="cta-ttl">택배사 양식에 맞춰 바로 내보내기</span>
+        <p>CJ·로젠·한진·롯데·우체국, 표준 9열, 스마트스토어 4열까지. 올리기 전에 빨강·노랑으로 확인할 행을 표시합니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초 열기</a>
+        <p class="cta-note">회원가입·설치·결제 없이 무료입니다.</p>
+      </div>
+
+      <div class="related">
+        <h2>이어서 읽기</h2>
+        <div class="rel-list">
+          <a href="../kakao-order-to-invoice/">카톡 주문을 택배 송장 엑셀로 바꾸는 순서<span>택배사 5곳의 열 이름 비교표</span></a>
+          <a href="../group-buy-order-format/">공동구매·직거래 카톡 주문서 양식 통일하기<span>수량·주소가 어긋나는 원인</span></a>
+          <a href="../kakao-order-privacy/">고객 주소·전화번호를 밖으로 내보내지 않고 정리하는 법<span>파일 보관·공유 규칙</span></a>
+        </div>
+      </div>
+
+      <p class="foot-note">
+        이 글의 양식 설명은 톡송장 3초가 내보내는 열 구성(CJ·로젠·한진·롯데·우체국 7열, 표준 9열, 스마트스토어 4열)을 기준으로 했습니다.
+        각 사 업로드 화면의 요구 사항은 계약 형태와 시점에 따라 달라질 수 있으니, 처음 쓰는 양식은 빈 파일로 한 번 대조해 주세요.
+      </p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>톡송장 3초</strong> — 카톡 주문 → 택배 송장 양식. <a href="../../">변환기</a> · <a href="../">가이드 전체</a></p>
+    <p>© 2026 한울에듀테크</p>
+  </div>
+</footer>
+</body>
+</html>

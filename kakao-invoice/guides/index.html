@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>톡송장 3초 사용 가이드 — 카톡 주문 정리·송장 양식 변환</title>
+<meta name="description" content="카톡 주문을 택배 송장 엑셀로 바꾸는 순서, 고객 개인정보가 밖으로 나가지 않게 정리하는 법, 공동구매 주문서 양식 통일, 택배사·스마트스토어 업로드 오류 잡는 법을 순서대로 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="한울에듀테크">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://doggonug-cpu.github.io/kakao-invoice/guides/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="톡송장 3초">
+<meta property="og:title" content="톡송장 3초 사용 가이드 — 카톡 주문 정리·송장 양식 변환">
+<meta property="og:description" content="손으로 옮겨 적지 않고 카톡 주문을 송장 양식으로 바꾸는 순서와, 업로드 오류·개인정보 문제를 줄이는 방법을 정리했습니다.">
+<meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/guides/">
+<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="톡송장 3초 사용 가이드">
+<meta name="twitter:description" content="카톡 주문 → 택배 송장 양식. 순서, 개인정보, 공동구매 양식, 업로드 오류까지.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "톡송장 3초 사용 가이드",
+  "url": "https://doggonug-cpu.github.io/kakao-invoice/guides/",
+  "inLanguage": "ko",
+  "isPartOf": { "@type": "WebSite", "name": "톡송장 3초", "url": "https://doggonug-cpu.github.io/kakao-invoice/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-to-invoice/", "name": "카톡 주문을 택배 송장 엑셀로 바꾸는 순서" },
+      { "@type": "ListItem", "position": 2, "url": "https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-privacy/", "name": "고객 주소·전화번호를 밖으로 내보내지 않고 정리하는 법" },
+      { "@type": "ListItem", "position": 3, "url": "https://doggonug-cpu.github.io/kakao-invoice/guides/group-buy-order-format/", "name": "공동구매·직거래 카톡 주문서 양식 통일" },
+      { "@type": "ListItem", "position": 4, "url": "https://doggonug-cpu.github.io/kakao-invoice/guides/invoice-upload-error/", "name": "택배사·스마트스토어 송장 업로드 오류 잡는 법" }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#guide-list">가이드 목록으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../" aria-label="톡송장 3초 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="#fee500"/><path d="M9 12.5h14v10.2a1.3 1.3 0 0 1-1.3 1.3H10.3A1.3 1.3 0 0 1 9 22.7z" fill="#191919"/><path d="M8 9.6h16l-2.2 3.4H10.2z" fill="#191919"/><path d="M13.4 16.2h5.2v1.7h-5.2zM13.4 19.4h3.6v1.6h-3.6z" fill="#fee500"/></svg>
+      <span>톡송장 3초<span class="sub">가이드</span></span>
+    </a>
+    <a class="btn btn-primary btn-top" href="../">변환기 열기</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../">톡송장 3초</a><span>›</span>가이드</p>
+
+    <section class="hub-hero">
+      <h1>카톡 주문 정리, 막히는 지점만 골라 읽기</h1>
+      <p class="lead">
+        주문을 손으로 옮겨 적다가 생기는 실수는 대부분 네 곳에서 나옵니다.
+        택배사마다 다른 열 순서, 전화번호·우편번호 형식, 개인정보가 남는 경로, 그리고 업로드 직전의 검수입니다.
+        아래 글은 그 네 지점을 순서대로 다룹니다.
+      </p>
+    </section>
+
+    <div class="card-grid" id="guide-list">
+      <a class="guide-card" href="kakao-order-to-invoice/">
+        <span class="num">01</span>
+        <h2>카톡 주문을 택배 송장 엑셀로 바꾸는 순서</h2>
+        <p>붙여넣기부터 CSV 저장까지. CJ·로젠·한진·롯데·우체국 양식의 열 이름이 어떻게 다른지 표로 비교합니다.</p>
+        <span class="go">읽기 →</span>
+      </a>
+      <a class="guide-card" href="kakao-order-privacy/">
+        <span class="num">02</span>
+        <h2>고객 주소·전화번호를 밖으로 내보내지 않고 정리하는 법</h2>
+        <p>변환 사이트가 주문을 서버로 보내는지 확인하는 방법과, 파일·링크·스크린샷에서 정보가 새는 경로를 정리했습니다.</p>
+        <span class="go">읽기 →</span>
+      </a>
+      <a class="guide-card" href="group-buy-order-format/">
+        <span class="num">03</span>
+        <h2>공동구매·직거래 카톡 주문서 양식 통일하기</h2>
+        <p>농수산물·공구 주문에서 오배송이 나는 이유와, 받는 사람·보내는 사람·수량을 헷갈리지 않게 적는 항목.</p>
+        <span class="go">읽기 →</span>
+      </a>
+      <a class="guide-card" href="invoice-upload-error/">
+        <span class="num">04</span>
+        <h2>택배사·스마트스토어 송장 업로드 오류 잡는 법</h2>
+        <p>“필수값 누락”, “형식 오류”, 한글 깨짐, 전화번호가 숫자로 바뀌는 문제를 증상별로 원인과 함께 정리했습니다.</p>
+        <span class="go">읽기 →</span>
+      </a>
+    </div>
+
+    <div class="cta-box" style="margin-top:26px">
+      <span class="cta-ttl">읽는 것보다 한 번 돌려보는 게 빠를 때</span>
+      <p>보내려던 주문 대화를 그대로 붙여넣으면 표로 나뉘고, 빨강·노랑·초록으로 확인할 곳을 표시합니다. 회원가입·설치·건수 제한 없이 무료입니다.</p>
+      <a class="btn btn-primary" href="../">톡송장 3초에서 변환하기</a>
+      <p class="cta-note">주문 정보는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+    </div>
+
+    <p class="foot-note">
+      톡송장 3초는 카톡·문자 주문을 택배 송장 양식 CSV로 바꾸는 브라우저 도구입니다.
+      택배사 양식은 각 사가 공개한 접수 항목을 기준으로 만든 표준형이며, 계약 종류나 업로드 화면에 따라 열 이름과 순서가 다를 수 있습니다.
+      처음 쓰는 택배사라면 한 번만 실제 양식과 대조해 주세요.
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>톡송장 3초</strong> — 카톡 주문 → 택배 송장 양식. <a href="../">변환기</a></p>
+    <p>다른 도구 — <a href="https://doggonug-cpu.github.io/quick-quote-pwa/">10초 견적서(QuickQuote)</a> · <a href="https://doggonug-cpu.github.io/seller-margin-pseo/">판매 마진계산기</a> · <a href="https://doggonug-cpu.github.io/">전체 도구</a></p>
+    <p>© 2026 한울에듀테크</p>
+  </div>
+</footer>
+</body>
+</html>

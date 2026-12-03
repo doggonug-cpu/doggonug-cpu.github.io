@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카톡 주문을 택배 송장 엑셀로 바꾸는 순서 (CJ·로젠·한진·롯데·우체국 열 비교)</title>
+<meta name="description" content="카톡 주문을 붙여넣어 택배 송장 양식으로 바꾸는 6단계와, CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식의 열 이름 차이를 표로 정리했습니다. 전화번호·우편번호·배송메시지에서 자주 걸리는 지점도 함께 다룹니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="한울에듀테크">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-to-invoice/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="톡송장 3초">
+<meta property="og:title" content="카톡 주문을 택배 송장 엑셀로 바꾸는 순서">
+<meta property="og:description" content="붙여넣기 → 택배사 선택 → 빨강 확인 → CSV 저장. 택배사별 열 이름 차이와 자주 걸리는 지점을 정리했습니다.">
+<meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-to-invoice/">
+<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="카톡 주문을 택배 송장 엑셀로 바꾸는 순서">
+<meta name="twitter:description" content="택배사 5곳의 열 이름이 어떻게 다른지, 어디서 실수가 나는지 순서대로 정리.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "카톡 주문을 택배 송장 엑셀로 바꾸는 순서",
+  "description": "카톡 주문을 붙여넣어 택배 송장 양식으로 바꾸는 6단계와 택배사별 열 이름 차이.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Organization", "name": "한울에듀테크" },
+  "mainEntityOfPage": "https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-to-invoice/"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#body">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../" aria-label="톡송장 3초 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="#fee500"/><path d="M9 12.5h14v10.2a1.3 1.3 0 0 1-1.3 1.3H10.3A1.3 1.3 0 0 1 9 22.7z" fill="#191919"/><path d="M8 9.6h16l-2.2 3.4H10.2z" fill="#191919"/><path d="M13.4 16.2h5.2v1.7h-5.2zM13.4 19.4h3.6v1.6h-3.6z" fill="#fee500"/></svg>
+      <span>톡송장 3초<span class="sub">가이드</span></span>
+    </a>
+    <a class="btn btn-primary btn-top" href="../../">변환기 열기</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../../">톡송장 3초</a><span>›</span><a href="../">가이드</a><span>›</span>송장 변환</p>
+
+    <article class="article" id="body">
+      <span class="kicker">송장 변환</span>
+      <h1>카톡 주문을 택배 송장 엑셀로 바꾸는 순서</h1>
+      <div class="meta"><span>2026년 12월 4일</span><span>읽는 시간 약 7분</span></div>
+
+      <p class="lead">
+        주문 20건을 손으로 옮겨 적으면 평균 30~40분이 걸리고, 그 시간의 대부분은 타이핑이 아니라
+        “이 전화번호가 맞나”를 다시 보는 데 쓰입니다. 순서를 정해 두면 그 확인 작업을 기계에 넘길 수 있습니다.
+        아래는 붙여넣기부터 CSV 저장까지, 그리고 저장한 파일이 왜 업로드에서 걸리는지까지입니다.
+      </p>
+
+      <h2>1. 손으로 옮길 때 실제로 틀리는 곳</h2>
+      <p>
+        주문을 옮겨 적는 일이 느린 이유는 글자 수가 아니라 <strong>판단이 섞여 있기 때문</strong>입니다.
+        한 줄에 이름·전화번호·주소·상품·수량·요청사항이 뒤섞여 있고, 그중 어디까지가 주소인지, “2박스”가 수량인지 상품명인지를 매번 사람이 정합니다.
+      </p>
+      <ul>
+        <li>주소 중간에 상세주소가 섞여 들어가 기본주소 칸이 길어지고, 택배사 화면에서 잘림</li>
+        <li>전화번호 하이픈을 지웠다가 엑셀이 숫자로 바꾸면서 맨 앞 0이 사라짐</li>
+        <li>“사과 5kg 2박스”에서 수량을 2로 넣을지 1로 넣을지 흔들림</li>
+        <li>같은 손님이 두 번 주문했는데 중복인지 추가 주문인지 놓침</li>
+        <li>배송메시지가 택배사 입력 한도(보통 50자)를 넘어 등록 단계에서 거부됨</li>
+      </ul>
+      <p>
+        이 다섯 가지는 사람이 조심해서 없어지는 종류가 아닙니다. <strong>원문에서 항목을 분리하는 규칙</strong>을 한 번 정하고,
+        그 규칙을 매번 같은 방식으로 적용해야 줄어듭니다.
+      </p>
+
+      <h2>2. 택배사마다 열 이름과 순서가 다릅니다</h2>
+      <p>
+        같은 주문이라도 어느 택배사 양식으로 내보내느냐에 따라 열 머리글이 달라집니다.
+        특히 <strong>이름 칸</strong>은 받는분성명·수취인명·받는분·수취인·수취인성명으로, <strong>품목 칸</strong>은 상품명·품명으로 갈립니다.
+        주소는 CJ·로젠이 한 칸으로 합쳐 쓰고, 표준 9열은 기본주소와 상세주소를 나눕니다.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>톡송장 3초가 내보내는 양식의 열 구성 (각 사 공개 접수 항목 기준 표준형)</caption>
+          <thead>
+            <tr><th>양식</th><th>열 구성</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>표준 9열<br>(감열식 4B-2054N)</td><td>수취인명 · 연락처 · 우편번호 · 기본주소 · 상세주소 · 품목명 · 수량 · 배송메시지 · 특수플래그</td></tr>
+            <tr><td>CJ대한통운</td><td>받는분성명 · 받는분전화번호 · 받는분주소 · 상품명 · 수량 · 배송메세지 · 운송장번호</td></tr>
+            <tr><td>로젠택배</td><td>수취인명 · 수취인전화번호 · 수취인주소 · 상품명 · 수량 · 배송메모 · 운송장번호</td></tr>
+            <tr><td>한진택배</td><td>받는분 · 전화번호 · 주소 · 상품명 · 수량 · 배송메시지 · 운송장번호</td></tr>
+            <tr><td>롯데택배</td><td>수취인 · 전화번호 · 주소 · 품명 · 수량 · 배송메시지 · 운송장번호</td></tr>
+            <tr><td>우체국택배</td><td>수취인성명 · 전화번호 · 주소 · 품명 · 수량 · 배송메시지 · 등기번호</td></tr>
+            <tr><td>스마트스토어<br>일괄발송</td><td>상품주문번호 · 배송방법 · 택배사 · 송장번호 (4열)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        운송장번호 칸은 비어 있는 채로 나옵니다. 주문을 받은 시점에는 아직 번호가 없기 때문입니다.
+        운송장번호는 택배사에서 출력한 뒤 채우거나, 스마트스토어처럼 주문번호로 짝을 맞추는 양식을 씁니다.
+        입금자명·발송인 열을 따로 붙일 수도 있는데, 무통장 주문을 입금 내역과 대조할 때 필요합니다.
+      </p>
+
+      <div class="cta-box">
+        <span class="cta-ttl">지금 받은 주문으로 바로 확인해 보기</span>
+        <p>택배사 양식을 고르고 주문 대화를 붙여넣으면, 위 표의 열 순서대로 표가 만들어집니다. 건수 제한 없이 무료입니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초에서 변환하기</a>
+        <p class="cta-note">이름·전화번호·주소는 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+      </div>
+
+      <h2>3. 실제 순서 — 6단계</h2>
+      <ol class="steps">
+        <li>
+          <strong>주문이 들어온 대화를 모읍니다.</strong>
+          여러 손님의 주문이 한 대화에 섞여 있어도 괜찮습니다. 카카오톡 대화 내보내기 파일을 쓰면 날짜 구분선과
+          <code>[이름] [오전 10:12]</code> 같은 머리말이 붙는데, 이런 줄도 주문 경계로 인식됩니다.
+        </li>
+        <li>
+          <strong>통째로 붙여넣습니다.</strong>
+          한 건씩 넣으면 빨라지지 않습니다. 번호(1. 2. 3.)나 빈 줄·구분선으로 나뉜 다건, 라벨이 붙은 형식
+          (<code>받는분: 김oo / 010-0000-0000</code>), 라벨 없는 자유형이 섞여 있어도 각각 나눠 읽습니다.
+        </li>
+        <li>
+          <strong>택배사 양식을 고릅니다.</strong>
+          같은 데이터를 표준 9열로 볼지 CJ 양식으로 볼지만 바뀝니다. 마지막에 쓸 택배사를 미리 고르면
+          열 이름을 다시 맞출 일이 없습니다. 고른 양식은 그 브라우저에 기억됩니다.
+        </li>
+        <li>
+          <strong>빨강을 먼저, 그다음 노랑을 봅니다.</strong>
+          빨강은 연락처·주소가 없거나 자릿수가 맞지 않는 건입니다. 이건 그대로 올리면 배송 사고로 이어집니다.
+          노랑은 이름이 없거나 주소가 짧거나 배송메시지가 50자를 넘는 경우로, 원문을 보고 판단할 수 있습니다.
+        </li>
+        <li>
+          <strong>표에서 직접 고칩니다.</strong>
+          칸을 눌러 수정하면 CSV에 그 값이 들어갑니다. 우편번호는 아직 자동 조회가 아니라 직접 넣어야 합니다.
+        </li>
+        <li>
+          <strong>CSV로 저장하거나 엑셀용으로 복사합니다.</strong>
+          CSV는 UTF-8 BOM으로 저장되어 한글이 깨지지 않습니다. 이미 열어 둔 엑셀에 붙여넣을 거라면
+          탭으로 구분된 텍스트 복사를 쓰면 전화번호가 숫자로 바뀌지 않습니다.
+        </li>
+      </ol>
+
+      <h2>4. 자주 걸리는 지점과 처리</h2>
+      <h3>전화번호가 01012345678처럼 보일 때</h3>
+      <p>
+        원문에 하이픈이 없어도 읽고, 자릿수가 10~11자리에서 벗어나면 빨강으로 표시합니다.
+        엑셀 쪽에서 문제가 생기는 건 저장 형식 때문이므로, 셀 서식을 텍스트로 두거나 탭 구분 복사를 쓰면 됩니다.
+      </p>
+      <h3>“2박스”, “3개”, “1세트”</h3>
+      <p>
+        수량 칸에 숫자만 넣고 나머지는 품목명에 남깁니다. 원문에서 수량 표기가 서로 어긋나면(예: “2박스”인데 합계가 “3개”)
+        수량불일치로 표시해 두므로 발송 전에 원문을 한 번 보게 됩니다.
+      </p>
+      <h3>정정 메시지가 섞여 있을 때</h3>
+      <p>
+        “주소 ○○로 바꿔 주세요”, “아까 그거 취소” 같은 발화는 새 주문이 아닙니다.
+        이 경우 빈 칸을 오류로 만들지 않고 <strong>확인 대상(노랑)</strong>으로만 남깁니다. 정정 내용을 반영할지, 원문 그대로 둘지는 사람이 정해야 합니다.
+      </p>
+
+      <h3>닉네임으로 온 주문</h3>
+      <p>
+        카톡 프로필 이름이 주문자 이름과 다르면 운송장 이름이 틀어집니다.
+        닉네임으로 보이는 이름은 따로 표시되니, 받는분 성함을 확인해 고쳐 주세요.
+      </p>
+
+      <div class="callout warn">
+        <span class="ttl">업로드 전에 한 번만 볼 것</span>
+        <p>택배사 업로드 화면의 실제 열 이름이 위 표와 다를 수 있습니다. 계약 종류·업로드 방식(엑셀·API·웹 입력)에 따라 항목이 달라지기 때문입니다. 처음 쓰는 택배사라면 빈 양식을 하나 받아 머리글만 대조해 두면, 그다음부터는 고민할 일이 없습니다.</p>
+      </div>
+
+      <h2>5. 정리</h2>
+      <p>
+        주문 정리에서 시간을 줄이는 방법은 빨리 타이핑하는 것이 아니라, <strong>분리 규칙을 한 번 정하고 그 규칙을 반복하는 것</strong>입니다.
+        양식만 바꿔 끼우면 같은 원문에서 택배사별 파일이 나오므로, 택배사를 바꿀 때도 주문을 다시 옮길 필요가 없습니다.
+      </p>
+
+      <div class="cta-box">
+        <span class="cta-ttl">주문 대화를 그대로 붙여넣어 보세요</span>
+        <p>빨강·노랑·초록으로 확인할 곳을 표시하고, 고른 택배사 양식의 CSV로 내려받습니다. 회원가입·설치·건수 제한이 없습니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초 열기</a>
+        <p class="cta-note">변환·편집·저장 모두 브라우저 안에서 이뤄집니다.</p>
+      </div>
+
+      <div class="related">
+        <h2>이어서 읽기</h2>
+        <div class="rel-list">
+          <a href="../invoice-upload-error/">택배사·스마트스토어 송장 업로드 오류 잡는 법<span>CSV를 올렸는데 거부될 때 증상별 원인</span></a>
+          <a href="../kakao-order-privacy/">고객 주소·전화번호를 밖으로 내보내지 않고 정리하는 법<span>변환 사이트가 서버로 보내는지 확인하는 방법</span></a>
+          <a href="../group-buy-order-format/">공동구매·직거래 카톡 주문서 양식 통일하기<span>오배송을 줄이는 주문 항목 설계</span></a>
+        </div>
+      </div>
+
+      <p class="foot-note">
+        이 글은 톡송장 3초의 실제 동작(8가지 주문 유형 분리, 3색 검증, 9열·5대 택배사·스마트스토어 CSV)을 기준으로 작성했습니다.
+        택배사 접수 항목은 각 사가 공개한 내용을 기준으로 한 표준형이며, 실제 업로드 양식과 다를 수 있습니다.
+      </p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>톡송장 3초</strong> — 카톡 주문 → 택배 송장 양식. <a href="../../">변환기</a> · <a href="../">가이드 전체</a></p>
+    <p>© 2026 한울에듀테크</p>
+  </div>
+</footer>
+</body>
+</html>

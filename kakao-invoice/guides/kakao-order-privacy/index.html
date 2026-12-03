@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고객 주소·전화번호, 어디로 새는지 확인하고 정리하는 법 | 톡송장 3초 가이드</title>
+<meta name="description" content="카톡 주문을 정리할 때 고객 이름·전화번호·주소가 새는 경로 다섯 곳과, 변환 사이트가 주문을 서버로 보내는지 브라우저에서 직접 확인하는 방법을 정리했습니다. 발송 후 파일을 어떻게 처리할지도 함께 다룹니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="한울에듀테크">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-privacy/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="톡송장 3초">
+<meta property="og:title" content="고객 주소·전화번호, 어디로 새는지 확인하고 정리하는 법">
+<meta property="og:description" content="변환 사이트가 주문을 서버로 보내는지 확인하는 방법과 파일·링크·스크린샷에서 정보가 새는 경로.">
+<meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-privacy/">
+<meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="고객 주소·전화번호, 어디로 새는지 확인하고 정리하는 법">
+<meta name="twitter:description" content="브라우저 로컬 처리와 서버 처리 구분, 발송 후 파일 처리 규칙.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
+
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guides.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "고객 주소·전화번호, 어디로 새는지 확인하고 정리하는 법",
+  "description": "카톡 주문 정리 과정에서 고객 개인정보가 빠져나가는 경로와 확인 방법.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Organization", "name": "한울에듀테크" },
+  "mainEntityOfPage": "https://doggonug-cpu.github.io/kakao-invoice/guides/kakao-order-privacy/"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#body">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../../" aria-label="톡송장 3초 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9" fill="#fee500"/><path d="M9 12.5h14v10.2a1.3 1.3 0 0 1-1.3 1.3H10.3A1.3 1.3 0 0 1 9 22.7z" fill="#191919"/><path d="M8 9.6h16l-2.2 3.4H10.2z" fill="#191919"/><path d="M13.4 16.2h5.2v1.7h-5.2zM13.4 19.4h3.6v1.6h-3.6z" fill="#fee500"/></svg>
+      <span>톡송장 3초<span class="sub">가이드</span></span>
+    </a>
+    <a class="btn btn-primary btn-top" href="../../">변환기 열기</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="crumb"><a href="../../">톡송장 3초</a><span>›</span><a href="../">가이드</a><span>›</span>개인정보</p>
+
+    <article class="article" id="body">
+      <span class="kicker">개인정보</span>
+      <h1>고객 주소·전화번호, 어디로 새는지 확인하고 정리하는 법</h1>
+      <div class="meta"><span>2026년 12월 4일</span><span>읽는 시간 약 7분</span></div>
+
+      <p class="lead">
+        카톡 주문 한 건에는 이름, 전화번호, 주소, 요청사항이 함께 들어 있습니다.
+        이 정보를 어디에 넣고, 어디에 저장하고, 언제 지우는지가 정해져 있지 않으면
+        도구를 잘 골라도 결국 같은 문제가 남습니다. 이 글은 “무엇을 쓰느냐”보다 “어디로 나가는지를 어떻게 확인하느냐”에 대한 이야기입니다.
+      </p>
+
+      <h2>1. 주문 한 건에 들어 있는 것</h2>
+      <p>송장으로 옮기는 과정에서 다루는 값은 대체로 이렇습니다.</p>
+      <ul>
+        <li>받는 사람 이름, 전화번호, 우편번호·주소·상세주소</li>
+        <li>품목과 수량, 배송 요청사항(“문 앞에”, “경비실” 등)</li>
+        <li>무통장 주문이면 입금자명, 가끔 계좌 뒷자리</li>
+        <li>대화 원문에는 이전 주문·가족 이름·집 구조 같은 것이 함께 남아 있음</li>
+      </ul>
+      <p>
+        마지막 항목이 실제로 가장 위험합니다. 송장에 필요한 값은 다섯 개 남짓인데, 붙여넣는 원문에는 그 손님의 지난 주문까지 들어 있습니다.
+        그래서 “변환은 어디서 하느냐”와 함께 <strong>“원문을 얼마나 오래 들고 있느냐”</strong>가 같이 정해져야 합니다.
+      </p>
+
+      <h2>2. 정보가 나가는 경로 다섯 곳</h2>
+      <ol>
+        <li><strong>변환 도구의 서버</strong> — 붙여넣은 주문이 서버로 전송되는 구조라면, 그 순간 정보는 내 컴퓨터 밖에 사본이 생깁니다.</li>
+        <li><strong>저장한 CSV·엑셀 파일</strong> — 바탕화면에 쌓인 파일은 그 자체로 명단입니다. 파일명에 손님 이름을 쓰면 내용을 열지 않아도 노출됩니다.</li>
+        <li><strong>클라우드 동기화</strong> — 문서 폴더가 자동 동기화되면 저장한 순간 다른 기기와 서버에 사본이 생깁니다.</li>
+        <li><strong>스크린샷·메신저</strong> — 오류를 물어보려고 표 화면을 캡처해 단톡방에 올리는 경우가 흔합니다.</li>
+        <li><strong>공유 링크</strong> — “보기 전용” 링크도 링크를 아는 사람은 엽니다.</li>
+      </ol>
+      <p>
+        이 중 1번만 도구 선택으로 해결되고, 나머지 네 개는 습관의 문제입니다.
+        그래서 도구를 바꿀 때는 1번을 확실히 확인하고, 2~5번은 규칙으로 정리하는 편이 효율적입니다.
+      </p>
+
+      <div class="cta-box">
+        <span class="cta-ttl">서버로 보내지 않는 변환기</span>
+        <p>톡송장 3초는 붙여넣은 주문을 서버로 전송하지 않습니다. 변환·편집·CSV 생성이 모두 브라우저 안에서 끝나고, 창을 닫으면 입력값은 사라집니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초에서 변환하기</a>
+        <p class="cta-note">회원가입·설치·건수 제한 없이 무료입니다.</p>
+      </div>
+
+      <h2>3. “서버로 보내지 않습니다”를 직접 확인하는 방법</h2>
+      <p>
+        문구는 확인의 대체물이 아닙니다. 브라우저에서 직접 볼 수 있는 방법이 있고, 30초면 됩니다.
+      </p>
+      <ol class="steps">
+        <li>
+          <strong>해당 페이지에서 F12(또는 우클릭 → 검사)를 엽니다.</strong>
+          모바일에서는 PC 브라우저로 같은 페이지를 열어 보면 됩니다.
+        </li>
+        <li>
+          <strong>Network(네트워크) 탭을 켠 상태에서 변환을 실행합니다.</strong>
+          목록에 요청이 올라갑니다. 페이지 자체를 불러올 때 생기는 요청(HTML·CSS·이미지)은 빼고 봅니다.
+        </li>
+        <li>
+          <strong>요청을 하나씩 눌러 Payload(페이로드)를 봅니다.</strong>
+          여기에 입력한 이름·전화번호·주소가 보이면 그 값은 서버로 나간 것입니다.
+          반대로 요청이 아예 없거나, 있어도 “페이지 방문”, “버튼 클릭” 같은 익명 통계뿐이면 주문 내용은 나가지 않습니다.
+        </li>
+      </ol>
+      <p>
+        참고로 이 사이트도 <strong>Google Analytics로 페이지 방문·변환 실행 횟수·문의 버튼 클릭만</strong> 집계합니다.
+        주문 원문과 이름·전화번호·주소는 그 통계에 담기지 않습니다. 화면의 “1:1 맞춤 자동화 문의”를 직접 작성해 보낼 때만
+        적어 주신 이메일과 이름이 메일로 전달됩니다.
+      </p>
+
+      <div class="callout">
+        <span class="ttl">확인할 때 헷갈리는 지점</span>
+        <p>“네트워크 요청이 0건”이 기준이 아닙니다. 광고·통계 스크립트는 대부분의 사이트에 있고, 그 자체가 주문 정보를 보내는 것은 아닙니다. 기준은 <strong>입력한 값이 요청 안에 실려 있는지</strong>입니다.</p>
+      </div>
+
+      <h2>4. 도구를 고를 때 보는 세 가지</h2>
+      <ul>
+        <li><strong>변환이 어디서 일어나는지</strong> — 브라우저 안에서 끝나는지, 서버에 올려 처리하는지.</li>
+        <li><strong>입력값이 저장되는지</strong> — 창을 닫으면 사라지는지, 계정에 남는지. 남는다면 어디에 얼마나 남는지.</li>
+        <li><strong>계정이 필요한지</strong> — 계정이 있으면 입력값이 그 계정에 묶여 남습니다. 필요 없다면 만들지 않는 편이 관리할 것이 적습니다.</li>
+      </ul>
+      <p>
+        세 번째는 편의성과 맞바꾸는 문제라서 정답이 없습니다. 다만 “무료로 쓰려면 가입” 같은 구조에서는
+        주문 데이터가 계정에 남는 경우가 많으니, 가입 화면에서 무엇을 수집하는지 한 번은 읽어 보는 게 좋습니다.
+      </p>
+
+      <h2>5. 발송 후 처리 규칙 — 도구보다 오래 남는 것</h2>
+      <p>현장에서 바로 쓸 수 있는 규칙으로는 이런 것들이 있습니다.</p>
+      <ul>
+        <li><strong>파일명에 손님 이름을 쓰지 않습니다.</strong> <code>invoice_20261204.csv</code>처럼 날짜만 씁니다.</li>
+        <li><strong>저장 위치를 한 곳으로 고정합니다.</strong> 다운로드 폴더에 흩어지면 지우는 일이 안 됩니다.</li>
+        <li><strong>업로드가 끝나면 지웁니다.</strong> “혹시 몰라서” 남긴 파일이 1년 치 명단이 되는 경우가 가장 많습니다.</li>
+        <li><strong>공유는 링크 대신 파일로, 범위를 정해서.</strong> 링크는 회수해도 이미 열린 사본은 남습니다.</li>
+        <li><strong>스크린샷을 찍을 때는 이름·전화번호를 가립니다.</strong> 문의용 캡처에는 2~3건만, 나머지는 잘라서.</li>
+        <li><strong>공용 PC에서는 시크릿 창을 씁니다.</strong> 입력값이 브라우저에 남지 않습니다.</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="ttl">한 가지 더</span>
+        <p>고객 정보를 거래 목적과 무관하게 쓰거나, 판매 목적으로 다른 곳에 넘기는 것은 개인정보보호법상 문제가 될 수 있습니다. 주문 정리 도구를 고를 때도 “내 고객 정보가 그 서비스의 자산이 되는 구조인지”를 확인하는 편이 안전합니다.</p>
+      </div>
+
+      <h2>6. 정리</h2>
+      <p>
+        개인정보 문제는 대개 큰 사고가 아니라 작은 방치에서 시작합니다.
+        변환 도구는 <strong>입력값이 요청에 실려 나가는지</strong>를 한 번 확인하고, 파일은 <strong>만든 날 지우는 규칙</strong>을 정해 두면
+        같은 일을 반복해도 위험이 쌓이지 않습니다.
+      </p>
+
+      <div class="cta-box">
+        <span class="cta-ttl">브라우저 안에서만 처리되는 변환</span>
+        <p>주문 대화를 붙여넣고, 확인하고, CSV로 저장하는 전 과정이 방문자의 기기에서 끝납니다.</p>
+        <a class="btn btn-primary" href="../../">톡송장 3초 열기</a>
+        <p class="cta-note">창을 닫으면 입력값은 남지 않습니다. 택배사 양식 설정만 브라우저에 기억됩니다.</p>
+      </div>
+
+      <div class="related">
+        <h2>이어서 읽기</h2>
+        <div class="rel-list">
+          <a href="../kakao-order-to-invoice/">카톡 주문을 택배 송장 엑셀로 바꾸는 순서<span>붙여넣기부터 CSV 저장까지 6단계</span></a>
+          <a href="../invoice-upload-error/">택배사·스마트스토어 송장 업로드 오류 잡는 법<span>올렸는데 거부될 때 증상별 원인</span></a>
+          <a href="../group-buy-order-format/">공동구매·직거래 카톡 주문서 양식 통일하기<span>원문에 정보를 덜 남기는 주문 양식</span></a>
+        </div>
+      </div>
+
+      <p class="foot-note">
+        이 글의 동작 설명은 톡송장 3초의 실제 구현(브라우저 로컬 변환, 익명 통계만 전송, 설정만 로컬 저장)을 기준으로 했습니다.
+        법적 판단이 필요한 사안은 이 글이 아니라 전문가 확인을 받으시기 바랍니다.
+      </p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>톡송장 3초</strong> — 카톡 주문 → 택배 송장 양식. <a href="../../">변환기</a> · <a href="../">가이드 전체</a></p>
+    <p>© 2026 한울에듀테크</p>
+  </div>
+</footer>
+</body>
+</html>
