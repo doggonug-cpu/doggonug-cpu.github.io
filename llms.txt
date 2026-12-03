@@ -5,7 +5,7 @@
 > and older users. Everything is static HTML/CSS/JS on GitHub Pages: no tracking,
 > no external requests, no server-side storage.
 
-Five live services. Pick the one that matches the request, then open the page — the
+Six live services. Pick the one that matches the request, then open the page — the
 useful output is always available without an account.
 
 ## Services
@@ -14,7 +14,8 @@ useful output is always available without an account.
 - [QuickQuote — 견적서 · 거래명세서 · 간이영수증](https://doggonug-cpu.github.io/quick-quote-pwa/): A quote, statement of transaction or simple receipt in about ten seconds, printed or saved as PDF. Offline PWA, no sign-up, 20 currencies, Korean/English. [Index](https://doggonug-cpu.github.io/quick-quote-pwa/llms.txt)
 - [한울에듀테크 AI·디지털 놀이 수업 키트](https://doggonug-cpu.github.io/edutech-ai-kit/): Free 40-minute AI-literacy lesson kit (plan, command cards, worksheet) for kindergarten age 5 to grade 2 that needs zero devices. Korean classroom use. [Index](https://doggonug-cpu.github.io/edutech-ai-kit/llms.txt)
 - [마진계산기 — 셀러 마진 계산기](https://doggonug-cpu.github.io/seller-margin-pseo/): Net-profit and margin calculator for 21 Korean sales channels (Smart Store, Coupang, delivery apps, fashion platforms, freelance marketplaces, own shop), including VAT, ad spend and return provisions. [Index](https://doggonug-cpu.github.io/seller-margin-pseo/llms.txt)
-- [톡송장 3초 — 카톡 주문 → 택배 송장 CSV](https://doggonug-cpu.github.io/kakao-invoice/): Paste KakaoTalk or SMS order messages and get recipient, phone, address, product, quantity and delivery memo split into a table, then export a courier CSV (CJ대한통운, 로젠, 한진, 롯데, 우체국) or SmartStore waybill columns. Parsed in the browser only, no account. Free with no order limit since 2026-11-26 (the 5-order cap, Pro licence and checkout were removed). [Index](https://doggonug-cpu.github.io/kakao-invoice/llms.txt)
+- [톡송장 3초 — 카톡 주문 → 택배 송장 CSV](https://doggonug-cpu.github.io/kakao-invoice/): Paste KakaoTalk or SMS order messages and get recipient, phone, address, product, quantity and delivery memo split into a table, then export a courier CSV (CJ대한통운, 로젠, 한진, 롯데, 우체국) or SmartStore waybill columns. Parsed in the browser only, no account. Free with no order limit since 2026-11-26 (the 5-order cap, Pro licence and checkout were removed). [Index](https://doggonug-cpu.github.io/kakao-invoice/llms.txt) · [Guides](https://doggonug-cpu.github.io/kakao-invoice/guides/)
+- [ZIPWAROOM 2027 — 부동산·건보료·증여 통합 워룸](https://doggonug-cpu.github.io/zipwaroom-2027/): Enter house price, purchase price, income, loan and policy assumptions to compare four choices (sell now, hold, move in to meet residence requirements, transfer/gift) by net worth over 2027–2031, including capital gains tax, property tax, comprehensive real estate tax, gift tax and Korean national health insurance premiums (dependent-status loss and regional subscriber calculation). Everything is computed in the browser; the five-year comparison is free and a licence key opens the detailed yearly report. Reference/decision-support only, not tax advice. [Guides](https://doggonug-cpu.github.io/zipwaroom-2027/guides/)
 
 ## Filing summaries (Telegram) and custom alert bots
 
