@@ -501,3 +501,21 @@ table.data-table tbody tr:last-child td { border-bottom: none; }
     print-color-adjust: exact;
   }
 }
+
+/* ── 가이드 링크 ─────────────────────────────────────────── */
+.hero-guide-link { margin: 12px 0 0; font-size: 14px; }
+.hero-guide-link a {
+  color: var(--blue-dark); font-weight: 600; text-decoration: none;
+  border-bottom: 1px solid rgba(27, 100, 218, .3); padding-bottom: 1px;
+}
+.hero-guide-link a:hover { border-bottom-color: var(--blue-dark); }
+.guide-links { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.guide-links li { margin: 0; }
+.guide-links a {
+  display: block; padding: 13px 15px; border-radius: 12px;
+  background: #f7f9fb; border: 1px solid var(--line);
+  text-decoration: none; color: var(--text); font-size: 14.5px; font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.guide-links a:hover { background: var(--blue-weak); border-color: #c3ddfb; }
+.guide-links a strong { font-weight: 700; color: var(--blue-dark); }
