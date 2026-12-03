@@ -2,7 +2,11 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://doggonug-cpu.github.io/kakao-invoice/sitemap.xml</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://doggonug-cpu.github.io/zipwaroom-2027/sitemap.xml</loc>
+    <lastmod>2026-12-04</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://doggonug-cpu.github.io/quick-quote-pwa/sitemap.xml</loc>
