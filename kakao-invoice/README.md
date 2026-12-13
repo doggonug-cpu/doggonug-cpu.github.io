@@ -1,4 +1,4 @@
-# 톡송장 3초 — 카톡 주문 → 택배 송장 CSV (전부 무료)
+# 마음한올 송장변환 — 카톡 주문 → 택배 송장 CSV (전부 무료)
 
 > A Korean browser tool that turns pasted KakaoTalk order messages into a
 > courier-ready spreadsheet — recipient, phone, postal code, base address, detail

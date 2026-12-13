@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>톡송장 3초 — 카톡 주문을 택배 송장 CSV로 바꾸는 무료 웹앱</title>
+<title>마음한올 송장변환 — 카톡 주문을 택배 송장 CSV로 바꾸는 무료 웹앱</title>
 <meta name="description" content="카톡 주문을 붙여넣으면 수취인·연락처·기본/상세주소·품목·수량·배송메시지로 나눠 표준 9열(감열식 4B-2054N)·CJ대한통운·로젠·한진·롯데·우체국·스마트스토어 양식 CSV로 내려받습니다. 다중배송·말풍선·정정·단골·닉네임·도서산간·사진 주문까지 8가지 현장 유형을 적색·황색·녹색으로 검증합니다. 회원가입 없이 건수 제한 없이 무료이고, 주문 정보는 브라우저 밖으로 나가지 않습니다.">
 <meta name="keywords" content="카톡 주문, 택배 송장, 송장 양식, CSV 변환, 스마트스토어 일괄발송, CJ대한통운, 로젠택배, 한진택배, 롯데택배, 우체국택배, 주문 정리, 셀러 도구, 무료">
-<meta name="author" content="한울에듀테크">
+<meta name="author" content="마음한올">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <meta name="color-scheme" content="light">
@@ -26,17 +26,17 @@
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://doggonug-cpu.github.io/kakao-invoice/llms.txt">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="톡송장 3초">
-<meta property="og:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
+<meta property="og:site_name" content="마음한올">
+<meta property="og:title" content="마음한올 송장변환 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
 <meta property="og:description" content="주문 대화를 통째로 붙여넣으면 받는분·연락처·주소·상품·배송메모를 자동으로 나눠 5대 택배사·스마트스토어 CSV로 저장합니다. 회원가입도 결제도 없이 건수 제한 없이 무료.">
 <meta property="og:url" content="https://doggonug-cpu.github.io/kakao-invoice/">
 <meta property="og:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="톡송장 3초 — 카톡 주문 정리 화면. 건수 제한 없이 무료">
+<meta property="og:image:alt" content="마음한올 송장변환 — 카톡 주문 정리 화면. 건수 제한 없이 무료">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="톡송장 3초 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
+<meta name="twitter:title" content="마음한올 송장변환 — 카톡 주문, 3초 만에 송장 양식으로 (무료)">
 <meta name="twitter:description" content="카톡 주문을 붙여넣으면 택배 송장 CSV로. 건수 제한 없는 무료, 회원가입·결제 없음. 개인정보는 브라우저 안에서만.">
 <meta name="twitter:image" content="https://doggonug-cpu.github.io/kakao-invoice/og-image.png?v=20261126a">
 
@@ -51,7 +51,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "톡송장 3초",
+  "name": "마음한올 송장변환",
   "alternateName": "카톡 주문 → 택배 송장 변환기",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Android, iOS, Windows, macOS",
@@ -129,7 +129,7 @@
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="./" aria-label="톡송장 3초 홈">
+    <a class="brand" href="./" aria-label="마음한올 송장변환 홈">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="30" height="30" role="presentation" focusable="false">
           <rect x="1" y="1" width="30" height="30" rx="9" fill="#fee500"/>
@@ -139,7 +139,7 @@
         </svg>
       </span>
       <span class="brand-text">
-        <strong>톡송장 3초</strong>
+        <strong>마음한올 송장변환</strong>
         <span>카톡 주문 → 송장 양식</span>
       </span>
     </a>
@@ -391,7 +391,7 @@
             <div class="auto-cta-copy">
               <p class="auto-cta-kicker">맞춤 자동화 · 3일 세팅</p>
               <h3 id="autoCtaTitle">우리 쇼핑몰(카페24·고도몰·스마트스토어·우체국쇼핑) 전용 합포장 양식 + 운송장 자동 알림톡까지 한 번에 끝내고 싶으신가요?</h3>
-              <p class="auto-cta-body">톡송장 3초는 지금처럼 건수 제한 없이 무료로 쓰시고, 쇼핑몰 주문을 자동으로 받아 합포장 양식·운송장·알림톡까지 붙이는 일만 3일 안에 세팅해 드립니다. 상담과 진단은 무료입니다.</p>
+              <p class="auto-cta-body">마음한올 송장변환은 지금처럼 건수 제한 없이 무료로 쓰시고, 쇼핑몰 주문을 자동으로 받아 합포장 양식·운송장·알림톡까지 붙이는 일만 3일 안에 세팅해 드립니다. 상담과 진단은 무료입니다.</p>
             </div>
             <div class="auto-cta-action">
               <button type="button" class="btn btn-primary" data-inquiry data-inquiry-placement="result">1:1 맞춤 자동화 3일 세팅 문의 (25만 원~ / 무료 진단)</button>
@@ -494,28 +494,28 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <strong class="foot-brand">톡송장 3초</strong>
+      <strong class="foot-brand">마음한올 송장변환</strong>
       <p>카톡·문자 주문을 택배 송장 양식으로 바꾸는 브라우저 도구입니다. 변환은 방문자의 기기에서만 이뤄지고, 주문 정보를 서버에 저장하지 않습니다.</p>
-      <p class="foot-related">함께 쓰는 도구 — <a href="https://doggonug-cpu.github.io/quick-quote-pwa/">10초 견적서·거래명세서(QuickQuote)</a> · <a href="https://doggonug-cpu.github.io/seller-margin-pseo/">판매 마진계산기</a></p>
+      <p class="foot-related">함께 쓰는 도구 — <a href="https://doggonug-cpu.github.io/quick-quote-pwa/">10초 견적서·거래명세서(마음한올)</a> · <a href="https://doggonug-cpu.github.io/seller-margin-pseo/">마음한올 · 판매 마진 계산기</a></p>
     </div>
     <div>
-      <strong>한울이 만드는 다른 도구</strong>
+      <strong>마음한올이 만드는 다른 도구</strong>
       <p><a href="https://doggonug-cpu.github.io/">전체 도구 모음</a></p>
-      <p><a href="https://doggonug-cpu.github.io/a11y-ui-kit/">A11yKit — 시니어·키오스크 UI 킷</a></p>
+      <p><a href="https://doggonug-cpu.github.io/a11y-ui-kit/">마음한올 A11y Kit — 시니어·키오스크 UI 킷</a></p>
       <p><a href="https://doggonug-cpu.github.io/edutech-ai-kit/">AI·디지털 놀이 수업 키트</a></p>
-      <p><a href="https://doggonug-cpu.github.io/quick-quote-pwa/">QuickQuote — 견적서·거래명세서</a></p>
+      <p><a href="https://doggonug-cpu.github.io/quick-quote-pwa/">마음한올 10초 견적서 — 견적서·거래명세서</a></p>
       <p><a href="guides/">사용 가이드 — 송장 변환·업로드 오류·개인정보</a></p>
     </div>
     <div>
       <strong>안내</strong>
-      <p>톡송장 3초는 건수 제한 없이 무료입니다. 회원가입·결제·라이선스 키가 없습니다.</p>
+      <p>마음한올 송장변환은 건수 제한 없이 무료입니다. 회원가입·결제·라이선스 키가 없습니다.</p>
       <p>택배사 열 이름은 공개된 접수 항목 기준의 표준형이며, 실제 업로드 양식과 다를 수 있습니다.</p>
       <p>쇼핑몰 주문·합포장·운송장 알림톡 맞춤 자동화는 25만 원부터, 진단은 무료입니다. <button type="button" class="link-btn foot-link" data-inquiry data-inquiry-placement="result">1:1 문의</button></p>
       <p class="updated">최종 수정 2026년 11월 26일</p>
     </div>
   </div>
   <div class="wrap copyright">
-    <p>© <span id="year">2026</span> 한울에듀테크 · 이 사이트는 광고·제휴 링크를 운영하지 않습니다.</p>
+    <p>© <span id="year">2026</span> 마음한올 · 이 사이트는 광고·제휴 링크를 운영하지 않습니다.</p>
   </div>
 </footer>
 
@@ -578,7 +578,7 @@
         <span>문의 회신을 위해 이름·이메일(선택: 연락처)을 수집합니다. 상담 목적으로만 쓰고 다른 곳에 넘기지 않습니다.</span>
       </label>
 
-      <input type="hidden" name="_subject" value="[톡송장 3초] 1:1 맞춤 자동화 3일 세팅 문의">
+      <input type="hidden" name="_subject" value="[마음한올 송장변환] 1:1 맞춤 자동화 3일 세팅 문의">
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="auto-form-actions">

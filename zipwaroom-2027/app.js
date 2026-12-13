@@ -254,7 +254,7 @@
       <!-- Page 1: 표지 & 자산·정책 요약 -->
       <div class="pdf-page">
         <div class="pdf-cover">
-          <p style="font-weight:800;color:#059669;margin:0;">ZIPWAROOM 2027 · 10페이지 통합 전략 리포트</p>
+          <p style="font-weight:800;color:#059669;margin:0;">마음한올 부동산·건보료·증여 계산기 · 10페이지 통합 전략 리포트</p>
           <h1 style="margin:10px 0 8px;">2027~2029 집·세금·건보료 의사결정 전략서</h1>
           <p style="color:#4E5968;margin:0;">생성 일시: ${new Date().toLocaleString('ko-KR')} · 정책 모드: ${inp.policyMode === 'reform' ? '2027~2029 개편 시나리오' : '2026년 11월 현행법 기준'}</p>
         </div>

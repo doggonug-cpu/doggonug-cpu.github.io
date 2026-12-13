@@ -1,4 +1,4 @@
-// ZIPWAROOM 2027 — Salted SHA-256 License Hashes (원본 키 미포함)
+// 마음한올 부동산·건보료·증여 계산기 — Salted SHA-256 License Hashes (원본 키 미포함)
 window.ZIPWAROOM_AUTH = {
   SALT: "ZW27_LOCAL_WAROOM_202611_SALT_9F4A",
   HASHES: [

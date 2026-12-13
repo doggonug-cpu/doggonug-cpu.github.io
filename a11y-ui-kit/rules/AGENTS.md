@@ -1,4 +1,4 @@
-# AGENTS.md - senior-first UI rules (A11yKit)
+# AGENTS.md - senior-first UI rules (마음한올 A11y Kit)
 
 Applies to any coding agent working in this repository: Codex, Gemini CLI, Cline, Zed,
 Devin, or a custom runner. Read this before editing UI files.
@@ -24,7 +24,7 @@ Devin, or a custom runner. Read this before editing UI files.
 3. 200% zoom, 320px width: no horizontal scroll.
 4. Contrast measured per text/background pair.
 5. Zero console errors, zero failed requests.
-6. Report the A11yKit component ids reused.
+6. Report the 마음한올 A11y Kit component ids reused.
 
 If you need exact source or a WCAG checklist, use the a11y-kit MCP server:
 list_components, get_component, get_ai_prompt, check_wcag_checklist.

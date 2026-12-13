@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""톡송장 3초 — Pro 라이선스 키 발급 스크립트 (로컬 전용)
+"""마음한올 송장변환 — Pro 라이선스 키 발급 스크립트 (로컬 전용)
 
 키 본문: {"v":1,"id":"...","plan":"month","exp":"YYYY-MM-DD","iat":"...","sub":"..."}
 키 형식: TS3.<본문 base64url>.<서명 base64url(r||s)>
@@ -191,7 +191,7 @@ def log_issue(key_path_value: pathlib.Path, payload: dict[str, Any], token: str)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="톡송장 3초 Pro 라이선스 키 발급·검증")
+    parser = argparse.ArgumentParser(description="마음한올 송장변환 Pro 라이선스 키 발급·검증")
     parser.add_argument("--key", help="개인키 경로 (기본: projects/toksongjang-license/license_private_key.pem)")
     parser.add_argument("--init", action="store_true", help="개인키가 없으면 새로 만들고 공개키 스니펫을 보여 줌")
     parser.add_argument("--pub", action="store_true", help="공개키 JS 스니펫만 출력")
@@ -247,7 +247,7 @@ def main() -> None:
     token = issue(key, payload)
     today = today_kst()
     exp = parse_date(payload["exp"])
-    print("톡송장 3초 Pro 라이선스 키")
+    print("마음한올 송장변환 Pro 라이선스 키")
     print(f"  기간      : {payload['plan']} ({(exp - today).days}일 남음)")
     print(f"  만료일    : {payload['exp']}")
     print(f"  대상      : {payload.get('sub', '(없음)')}")

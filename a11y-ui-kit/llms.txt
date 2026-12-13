@@ -1,6 +1,6 @@
-# A11yKit — senior-first accessible UI components + MCP server
+# 마음한올 A11y Kit — senior-first accessible UI components + MCP server
 
-> A11yKit is an 18-component UI kit built for people who are 70, not 25: 48px+
+> 마음한올 A11y Kit is an 18-component UI kit built for people who are 70, not 25: 48px+
 > targets, 18.4:1 body contrast, optional synthesized tap sounds with zero audio
 > files, and a local MCP server that hands AI coding agents the exact source,
 > implementation prompt and WCAG checklist. Ten components are MIT and free.

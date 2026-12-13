@@ -1,4 +1,4 @@
-/* 톡송장 3초 — 화면 동작 (파서는 parser.js). 모든 처리는 브라우저 안에서만 이뤄집니다. */
+/* 마음한올 송장변환 — 화면 동작 (파서는 parser.js). 모든 처리는 브라우저 안에서만 이뤄집니다. */
 (function () {
   'use strict';
 
@@ -495,7 +495,7 @@
     var courier = T.courierById(courierSelect.value);
     var now = new Date();
     var stamp = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-    return '톡송장_' + courier.label.replace(/[\s()]+/g, '') + '_' + stamp + '.csv';
+    return '마음한올 송장변환_' + courier.label.replace(/[\s()]+/g, '') + '_' + stamp + '.csv';
   }
 
   function downloadCsv() {

@@ -1,4 +1,4 @@
-/* 톡송장 3초 — 100% 무료 전환 (2026-11-26)
+/* 마음한올 송장변환 — 100% 무료 전환 (2026-11-26)
  *
  * 페이지의 페이월·이용권 제한·라이선스 잠금을 모두 없앴습니다. 핵심 송장 변환과
  * CSV·엑셀 내보내기는 건수 제한 없이, 결제나 키 없이 전부 열립니다.
@@ -383,7 +383,7 @@
     var text = token.trim().replace(/\s+/g, '');
     var parts = text.split('.');
     if (parts.length !== 3) { return blankResult('invalid', '키 형식이 아닙니다(점 2개 필요)'); }
-    if (parts[0].toUpperCase() !== PREFIX) { return blankResult('invalid', '톡송장 Pro 키가 아닙니다'); }
+    if (parts[0].toUpperCase() !== PREFIX) { return blankResult('invalid', '마음한올 송장변환 키가 아닙니다'); }
 
     var payloadBytes = b64uDecode(parts[1]);
     if (!payloadBytes) { return blankResult('invalid', '키 본문을 읽지 못했습니다'); }

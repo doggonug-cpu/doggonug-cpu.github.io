@@ -1,7 +1,7 @@
-# A11yKit MCP server
+# 마음한올 A11y Kit MCP server
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server for the
-A11yKit component catalog: senior-first, WCAG AAA-minded UI components.
+마음한올 A11y Kit component catalog: senior-first, WCAG AAA-minded UI components.
 
 Your agent asks for the code, the implementation prompt or the accessibility
 checklist and gets it as text. There is no account, no API key, no telemetry and

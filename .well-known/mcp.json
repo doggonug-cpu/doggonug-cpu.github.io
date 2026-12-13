@@ -5,7 +5,7 @@
   "servers": [
     {
       "name": "io.github.doggonug-cpu/a11y-ui-kit",
-      "title": "A11yKit",
+      "title": "마음한올 A11y Kit",
       "description": "Senior-first, WCAG-minded UI component source, AI prompts and manual WCAG checklists for coding agents. Local stdio, zero dependencies, read-only.",
       "version": "1.0.0",
       "transport": "stdio",

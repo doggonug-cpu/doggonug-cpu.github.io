@@ -1,5 +1,5 @@
 /* ==========================================================================
-   QuickQuote — 간편견적 PWA
+   마음한올 10초 견적서 — 간편견적 PWA
    서버 · 회원가입 · 외부 요청 없이 동작하는 단일 파일 앱 로직.
    * Pro 전환 지점은 아래 CONFIG 한 곳에 모아 두었습니다.
    ========================================================================== */
@@ -13,7 +13,7 @@
    * ------------------------------------------------------------------ */
   var CONFIG = {
     version: '1.0.0',
-    appName: 'QuickQuote',
+    appName: '마음한올 10초 견적서',
     siteUrl: 'https://doggonug-cpu.github.io/quick-quote-pwa/',
     // ↓↓↓ Pro 전환 지점 (Lemon Squeezy / Paddle / Stripe Payment Link 등) ↓↓↓
     proCheckoutUrl: '',
@@ -25,8 +25,8 @@
    * ------------------------------------------------------------------ */
   var I18N = {
     ko: {
-      title: 'QuickQuote — 10초 견적서·거래명세서·간이영수증 (무료 PWA)',
-      h1: '10초 만에 끝나는 견적서 — QuickQuote 견적서·거래명세서·간이영수증 무료 작성 도구',
+      title: '마음한올 10초 견적서 — 견적서·거래명세서·간이영수증 (무료 PWA)',
+      h1: '10초 만에 끝나는 견적서 — 마음한올 견적서·거래명세서·간이영수증 무료 작성 도구',
       desc: '회원가입 없이 10초 만에 견적서·거래명세서·간이영수증을 작성하고 PDF로 저장하세요. 설치형 PWA, 오프라인 작동, 한국어·영어 지원.',
       brandTag: '견적서 10초 완성',
       offlineBadge: '오프라인 작동 중',
@@ -70,9 +70,9 @@
       printHint: '인쇄 창에서 ‘PDF로 저장’을 선택하면 파일로 보관할 수 있습니다.',
       alsoUse: '함께 쓰면 좋은 도구',
       alsoUseLink: '셀러·프리랜서 판매 마진 계산기(21개 채널)',
-      alsoUseA11y: '어르신·키오스크용 접근성 UI 킷(A11yKit)', alsoUseKmong: '크몽 프로필 — 수업 자료 판매 소식',
-      alsoUseEdu: '선생님용 40분 AI 수업 자료(한울에듀테크)',
-      alsoUseGongsi: '📡 한미 공시 3줄 요약 (텔레그램·무료)',
+      alsoUseA11y: '어르신·키오스크용 접근성 UI 킷(마음한올 A11y Kit)', alsoUseKmong: '크몽 프로필 — 수업 자료 판매 소식',
+      alsoUseEdu: '선생님용 40분 AI 수업 자료(마음한올)',
+      alsoUseGongsi: '📡 마음한올 공시 3줄 요약 (텔레그램·무료)',
       alsoUseBot: '맞춤 공시 알림 봇 의뢰 · 전체 도구 →',
       proOffer: '범위를 확인한 뒤 24시간 안에 견적과 함께 론칭 특가를 회신합니다 (선착순, 금액은 견적서에 명시).',
       proBudget: '예산대 (선택)', budget1: '30만 원 미만', budget2: '30만~100만 원',
@@ -95,7 +95,7 @@
       ownerShort: '대표', bizNoShort: '사업자번호',
       emptyItems: '품목을 입력하면 여기에 표시됩니다.',
       placeholderSeller: '상호를 입력하세요', placeholderBuyer: '받는 분',
-      madeWith: 'QuickQuote로 작성',
+      madeWith: '마음한올로 작성',
       toastSaved: '보관함에 저장했습니다.', toastUpdated: '보관함의 문서를 업데이트했습니다.',
       toastDeleted: '삭제했습니다.', toastNew: '새 문서를 시작합니다.',
       toastCopied: '문서 요약을 복사했습니다.', toastSample: '예시 내용을 채웠습니다. 자유롭게 고치세요.',
@@ -108,8 +108,8 @@
       langLabel: 'EN', langName: 'English'
     },
     en: {
-      title: 'QuickQuote — Quotes, statements & receipts in 10 seconds (free PWA)',
-      h1: 'Quotes, statements and receipts in 10 seconds — QuickQuote, a free invoicing tool',
+      title: '마음한올 10초 견적서 — Quotes, statements & receipts in 10 seconds (free PWA)',
+      h1: 'Quotes, statements and receipts in 10 seconds — 마음한올 10초 견적서, a free invoicing tool',
       desc: 'Create a quote, statement of transaction or receipt in 10 seconds and save it as PDF. No sign-up, no server, works offline. Free installable web app.',
       brandTag: 'Quotes in 10 seconds',
       offlineBadge: 'Working offline',
@@ -153,8 +153,8 @@
       printHint: 'Choose “Save as PDF” in the print dialog to keep a file.',
       alsoUse: 'Also useful',
       alsoUseLink: 'Seller & freelancer margin calculator (21 sales channels)',
-      alsoUseA11y: 'Senior & kiosk accessible UI kit (A11yKit)', alsoUseKmong: 'Kmong profile — course-material news',
-      alsoUseEdu: '40-minute AI lesson kit for teachers (Hanul EdTech)',
+      alsoUseA11y: 'Senior & kiosk accessible UI kit (마음한올 A11y Kit)', alsoUseKmong: 'Kmong profile — course-material news',
+      alsoUseEdu: '40-minute AI lesson kit for teachers (마음한올)',
       alsoUseGongsi: '📡 KR/US filings in 3 lines (Telegram, free)',
       alsoUseBot: 'Commission a custom filing-alert bot · all tools →',
       proOffer: 'Scope is checked first; the quote and a launch price come back within 24 hours (first come, first served; the amount is in the quote).',
@@ -178,7 +178,7 @@
       ownerShort: 'Rep.', bizNoShort: 'Reg. no.',
       emptyItems: 'Add a line item to see it here.',
       placeholderSeller: 'Your business name', placeholderBuyer: 'Client',
-      madeWith: 'Made with QuickQuote',
+      madeWith: 'Made with 마음한올',
       toastSaved: 'Saved to your library.', toastUpdated: 'Library document updated.',
       toastDeleted: 'Deleted.', toastNew: 'Started a new document.',
       toastCopied: 'Summary copied.', toastSample: 'Sample content filled in — edit freely.',
@@ -993,8 +993,8 @@
     if (proBtn) proBtn.addEventListener('click', function () {
       if (CONFIG.proCheckoutUrl) { window.location.href = CONFIG.proCheckoutUrl; return; }
       if (CONFIG.proWaitlistEmail) {
-        var subj = encodeURIComponent('[QuickQuote] Pro 출시 알림 신청');
-        var body = encodeURIComponent('QuickQuote Pro 출시 알림을 신청합니다.\n\n앱 버전: ' + CONFIG.version + '\n언어: ' + lang);
+        var subj = encodeURIComponent('[마음한올 10초 견적서] Pro 출시 알림 신청');
+        var body = encodeURIComponent('마음한올 10초 견적서 Pro 출시 알림을 신청합니다.\n\n앱 버전: ' + CONFIG.version + '\n언어: ' + lang);
         window.location.href = 'mailto:' + CONFIG.proWaitlistEmail + '?subject=' + subj + '&body=' + body;
         return;
       }
@@ -1055,7 +1055,7 @@
             deliverable: format ? format.options[format.selectedIndex].textContent.trim() : '',
             message: msg ? msg.value.trim() : '',
             app_version: CONFIG.version,
-            _subject: 'QuickQuote — Pro·맞춤 세팅 신청 (24시간 회신)',
+            _subject: '마음한올 10초 견적서 — Pro·맞춤 세팅 신청 (24시간 회신)',
             _template: 'table',
             _captcha: 'false'
           })

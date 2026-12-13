@@ -1,4 +1,4 @@
-# .windsurfrules - senior-first UI (A11yKit)
+# .windsurfrules - senior-first UI (마음한올 A11y Kit)
 
 Scope: every HTML, CSS and JS file in this workspace. These rules win over style
 preferences and library defaults.
@@ -21,6 +21,6 @@ preferences and library defaults.
 - Honour prefers-reduced-motion; reserve min-height so messages do not shift layout.
 - Ship plain HTML + CSS + one vanilla JS block; no CDN, no tracking, no external requests.
 - Finish with: keyboard-only walkthrough, screen-reader pass, 200% zoom and 320px check,
-  measured contrast, zero console errors, and a list of A11yKit component ids reused.
+  measured contrast, zero console errors, and a list of 마음한올 A11y Kit component ids reused.
 
 Component index and copy-ready source: https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt

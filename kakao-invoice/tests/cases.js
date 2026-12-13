@@ -1,4 +1,4 @@
-/* 톡송장 3초 — 파서 단위 테스트 케이스 모음
+/* 마음한올 송장변환 — 파서 단위 테스트 케이스 모음
  * 브라우저(runner.html)와 로컬 검증 스크립트 양쪽에서 같은 케이스를 돌립니다.
  * runCases(T, record) — record(name, pass, detail)
  */
@@ -573,7 +573,7 @@
       eq(roi10.manualMin, 15, 'ROI: 10건 수작업 15분(1건 1.5분)');
       eq(roi10.savedMin, 14.5, 'ROI: 10건 14.5분 절약');
       eq(roi10.monthlyHours, 4.8, 'ROI: 월 20회 마감 4.8시간');
-      eq(roi10.line, '수작업 정리 시 약 15분 소요 → 톡송장 3초로 약 14.5분 절약', 'ROI: 본문 문구');
+      eq(roi10.line, '수작업 정리 시 약 15분 소요 → 마음한올 송장변환으로 약 14.5분 절약', 'ROI: 본문 문구');
       ok(/월 20회 마감 기준 월 4\.8시간/.test(roi10.detail), 'ROI: 월 환산 문구');
       ok(/1건당 수작업 1\.5분/.test(roi10.detail), 'ROI: 건당 기준 문구');
       eq(T.roiSummary(6).savedMin, 8.7, 'ROI: 6건 8.7분');
@@ -710,7 +710,7 @@
 
       eq(S.URL, 'https://doggonug-cpu.github.io/kakao-invoice/', '공유: 복사할 주소');
       ok(S.text().indexOf(S.URL) !== -1, '공유: 복사 문구에 주소 포함');
-      ok(S.text().indexOf('톡송장 3초') !== -1, '공유: 복사 문구에 서비스 이름');
+      ok(S.text().indexOf('마음한올 송장변환') !== -1, '공유: 복사 문구에 서비스 이름');
       ok(S.text().length < 140, '공유: 메시지는 카톡 한 줄 분량', String(S.text().length));
 
       function fakeNode() {

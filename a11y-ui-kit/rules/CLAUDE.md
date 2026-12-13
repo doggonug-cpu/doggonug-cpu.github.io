@@ -1,4 +1,4 @@
-# CLAUDE.md - senior-first UI rules (A11yKit)
+# CLAUDE.md - senior-first UI rules (마음한올 A11y Kit)
 
 This project targets older and low-vision users. Follow these rules for every UI
 change; they override stylistic defaults and library conventions.
@@ -33,7 +33,7 @@ change; they override stylistic defaults and library conventions.
 ## Done means
 - Full keyboard walkthrough, screen-reader pass, 200% zoom and 320px check, contrast
   measured, zero console errors, zero failed requests.
-- List the A11yKit component ids reused. If you need the exact source, ask for it with
+- List the 마음한올 A11y Kit component ids reused. If you need the exact source, ask for it with
   the a11y-kit MCP tools (list_components, get_component, get_ai_prompt,
   check_wcag_checklist) instead of inventing markup.
 

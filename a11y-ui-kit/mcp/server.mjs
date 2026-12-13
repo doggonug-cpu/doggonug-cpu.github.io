@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * A11yKit MCP server — stdio transport, zero dependencies.
+ * 마음한올 A11y Kit MCP server — stdio transport, zero dependencies.
  *
  * Speaks JSON-RPC 2.0 over stdin/stdout, one JSON object per line, as the
  * Model Context Protocol stdio transport requires. Reads one local data file
@@ -94,7 +94,7 @@ function criteriaFor(item) {
 const TOOLS = [
   {
     name: 'list_components',
-    title: 'List A11yKit components',
+    title: 'List 마음한올 A11y Kit components',
     description:
       'List the 18 senior-first components with tier (free/pro), WCAG criteria and tags. Filter by tier, tag or keyword. Free components include MIT source; Pro components list the spec only.',
     inputSchema: {
@@ -342,7 +342,7 @@ function handle(message) {
       capabilities: { tools: { listChanged: false } },
       serverInfo: SERVER_INFO,
       instructions:
-        'A11yKit: senior-first, WCAG AAA-minded UI components. Call list_components first, then get_component for source, ' +
+        '마음한올 A11y Kit: senior-first, WCAG AAA-minded UI components. Call list_components first, then get_component for source, ' +
         'get_ai_prompt for an implementation prompt, and check_wcag_checklist for the manual accessibility checks. ' +
         'Free components are MIT; Pro components return a lock notice. Everything runs locally.',
     });
@@ -450,7 +450,7 @@ if (process.argv.includes('--selftest')) {
   selftest();
 } else if (process.argv.includes('--help') || process.argv.includes('-h')) {
   process.stdout.write(
-    'A11yKit MCP server\n\n' +
+    '마음한올 A11y Kit MCP server\n\n' +
     '  node server.mjs             start the stdio MCP server\n' +
     '  node server.mjs --selftest  run 9 local checks and exit\n\n' +
     'Tools: list_components, get_component, get_ai_prompt, check_wcag_checklist\n' +

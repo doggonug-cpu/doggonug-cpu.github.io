@@ -28,7 +28,7 @@ for y in range(0, H, 60):
 d.rounded_rectangle([80, 96, 96, 236], radius=8, fill="#34d399")
 d.text((128, 92), "셀러·프리랜서 마진 계산기", font=font(30), fill="#94a3b8")
 
-d.text((128, 150), "마진계산기", font=font(84), fill="#f8fafc")
+d.text((128, 150), "마음한올 마진계산기", font=font(64), fill="#f8fafc")
 
 lines = ["판매 채널 21곳의 수수료·부가세·광고비·반품을 넣어",
          "건당 순수익과 손익분기 판매가를 바로 계산합니다."]

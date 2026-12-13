@@ -1,6 +1,6 @@
 # doggonug-cpu.github.io
 
-> A small independent studio (한울에듀테크, Wando, Republic of Korea) that ships
+> A small independent studio (마음한올, Wando, Republic of Korea) that ships
 > no-signup, no-account, browser-only tools for Korean small businesses, teachers
 > and older users. Everything is static HTML/CSS/JS on GitHub Pages: no tracking,
 > no external requests, no server-side storage.
@@ -10,16 +10,16 @@ useful output is always available without an account.
 
 ## Services
 
-- [A11yKit — senior-first accessible UI kit + MCP server](https://doggonug-cpu.github.io/a11y-ui-kit/): 18 UI components for older, low-vision and touch-uncertain users (48px+ targets, 18.4:1 body contrast, synthesized tap sounds, no audio files). 10 components are MIT and free with copy-ready HTML/CSS/JS and React. A local MCP server (stdio, zero dependencies) gives Claude Code, Cursor and Windsurf the exact source, AI prompts and WCAG checklists. [Full index](https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt)
-- [QuickQuote — 견적서 · 거래명세서 · 간이영수증](https://doggonug-cpu.github.io/quick-quote-pwa/): A quote, statement of transaction or simple receipt in about ten seconds, printed or saved as PDF. Offline PWA, no sign-up, 20 currencies, Korean/English. [Index](https://doggonug-cpu.github.io/quick-quote-pwa/llms.txt)
-- [한울에듀테크 AI·디지털 놀이 수업 키트](https://doggonug-cpu.github.io/edutech-ai-kit/): Free 40-minute AI-literacy lesson kit (plan, command cards, worksheet) for kindergarten age 5 to grade 2 that needs zero devices. Korean classroom use. [Index](https://doggonug-cpu.github.io/edutech-ai-kit/llms.txt)
+- [마음한올 A11y Kit — senior-first accessible UI kit + MCP server](https://doggonug-cpu.github.io/a11y-ui-kit/): 18 UI components for older, low-vision and touch-uncertain users (48px+ targets, 18.4:1 body contrast, synthesized tap sounds, no audio files). 10 components are MIT and free with copy-ready HTML/CSS/JS and React. A local MCP server (stdio, zero dependencies) gives Claude Code, Cursor and Windsurf the exact source, AI prompts and WCAG checklists. [Full index](https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt)
+- [마음한올 10초 견적서 — 견적서 · 거래명세서 · 간이영수증](https://doggonug-cpu.github.io/quick-quote-pwa/): A quote, statement of transaction or simple receipt in about ten seconds, printed or saved as PDF. Offline PWA, no sign-up, 20 currencies, Korean/English. [Index](https://doggonug-cpu.github.io/quick-quote-pwa/llms.txt)
+- [마음한올 AI·디지털 놀이 수업 키트](https://doggonug-cpu.github.io/edutech-ai-kit/): Free 40-minute AI-literacy lesson kit (plan, command cards, worksheet) for kindergarten age 5 to grade 2 that needs zero devices. Korean classroom use. [Index](https://doggonug-cpu.github.io/edutech-ai-kit/llms.txt)
 - [마진계산기 — 셀러 마진 계산기](https://doggonug-cpu.github.io/seller-margin-pseo/): Net-profit and margin calculator for 21 Korean sales channels (Smart Store, Coupang, delivery apps, fashion platforms, freelance marketplaces, own shop), including VAT, ad spend and return provisions. [Index](https://doggonug-cpu.github.io/seller-margin-pseo/llms.txt)
-- [톡송장 3초 — 카톡 주문 → 택배 송장 CSV](https://doggonug-cpu.github.io/kakao-invoice/): Paste KakaoTalk or SMS order messages and get recipient, phone, address, product, quantity and delivery memo split into a table, then export a courier CSV (CJ대한통운, 로젠, 한진, 롯데, 우체국) or SmartStore waybill columns. Parsed in the browser only, no account. Free with no order limit since 2026-11-26 (the 5-order cap, Pro licence and checkout were removed). [Index](https://doggonug-cpu.github.io/kakao-invoice/llms.txt) · [Guides](https://doggonug-cpu.github.io/kakao-invoice/guides/)
-- [ZIPWAROOM 2027 — 부동산·건보료·증여 통합 워룸](https://doggonug-cpu.github.io/zipwaroom-2027/): Enter house price, purchase price, income, loan and policy assumptions to compare four choices (sell now, hold, move in to meet residence requirements, transfer/gift) by net worth over 2027–2031, including capital gains tax, property tax, comprehensive real estate tax, gift tax and Korean national health insurance premiums (dependent-status loss and regional subscriber calculation). Everything is computed in the browser; the five-year comparison is free and a licence key opens the detailed yearly report. Reference/decision-support only, not tax advice. [Guides](https://doggonug-cpu.github.io/zipwaroom-2027/guides/)
+- [마음한올 송장변환 — 카톡 주문 → 택배 송장 CSV](https://doggonug-cpu.github.io/kakao-invoice/): Paste KakaoTalk or SMS order messages and get recipient, phone, address, product, quantity and delivery memo split into a table, then export a courier CSV (CJ대한통운, 로젠, 한진, 롯데, 우체국) or SmartStore waybill columns. Parsed in the browser only, no account. Free with no order limit since 2026-11-26 (the 5-order cap, Pro licence and checkout were removed). [Index](https://doggonug-cpu.github.io/kakao-invoice/llms.txt) · [Guides](https://doggonug-cpu.github.io/kakao-invoice/guides/)
+- [마음한올 부동산·건보료·증여 계산기 — 부동산·건보료·증여 통합 워룸](https://doggonug-cpu.github.io/zipwaroom-2027/): Enter house price, purchase price, income, loan and policy assumptions to compare four choices (sell now, hold, move in to meet residence requirements, transfer/gift) by net worth over 2027–2031, including capital gains tax, property tax, comprehensive real estate tax, gift tax and Korean national health insurance premiums (dependent-status loss and regional subscriber calculation). Everything is computed in the browser; the five-year comparison is free and a licence key opens the detailed yearly report. Reference/decision-support only, not tax advice. [Guides](https://doggonug-cpu.github.io/zipwaroom-2027/guides/)
 
 ## Filing summaries (Telegram) and custom alert bots
 
-- [한미 공시 3줄 요약 — Telegram channel](https://t.me/good_gongsi): five latest filings from
+- [마음한올 공시 3줄 요약 — Telegram channel](https://t.me/good_gongsi): five latest filings from
   SEC EDGAR (8-K, 10-Q, Form 4 …) and Korean OpenDART, summarised as three factual lines with the
   original link, twice a day at 08:30 and 17:30 KST. Facts quoted from filings only; advisory
   wording is filtered out before publishing. Not investment advice.
@@ -48,9 +48,9 @@ useful output is always available without an account.
 
 ## Language
 
-Pages are bilingual where the audience is global (A11yKit: English and Korean) and
-Korean-first where the audience is Korean (QuickQuote, edu kit, margin calculator,
-with English available in QuickQuote).
+Pages are bilingual where the audience is global (마음한올 A11y Kit: English and Korean) and
+Korean-first where the audience is Korean (마음한올 10초 견적서, edu kit, margin calculator,
+with English available in 마음한올 10초 견적서).
 
 ## Contact
 
@@ -62,6 +62,6 @@ with English available in QuickQuote).
 
 ## Optional
 
-- [A11yKit source repository](https://github.com/doggonug-cpu/doggonug-cpu.github.io/tree/main/a11y-ui-kit)
-- [A11yKit sitemap](https://doggonug-cpu.github.io/a11y-ui-kit/sitemap.xml)
-- [A11yKit long-form reference](https://doggonug-cpu.github.io/a11y-ui-kit/llms-full.txt)
+- [마음한올 A11y Kit source repository](https://github.com/doggonug-cpu/doggonug-cpu.github.io/tree/main/a11y-ui-kit)
+- [마음한올 A11y Kit sitemap](https://doggonug-cpu.github.io/a11y-ui-kit/sitemap.xml)
+- [마음한올 A11y Kit long-form reference](https://doggonug-cpu.github.io/a11y-ui-kit/llms-full.txt)

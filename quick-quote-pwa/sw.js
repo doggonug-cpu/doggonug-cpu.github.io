@@ -1,4 +1,4 @@
-/* QuickQuote service worker — offline-first shell
+/* 마음한올 10초 견적서 service worker — offline-first shell
    캐시 버전을 올리면 activate에서 예전 캐시를 지우고 새 파일로 다시 채웁니다.
    (파일을 고칠 때는 아래 VERSION 문자열을 반드시 함께 올리세요.) */
 const VERSION = 'v1.3.0';

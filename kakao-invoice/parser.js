@@ -1,5 +1,5 @@
 /*!
- * 톡송장 3초 — 카톡 주문 텍스트 → 택배 송장 데이터 파서
+ * 마음한올 송장변환 — 카톡 주문 텍스트 → 택배 송장 데이터 파서
  * 의존성 0개. 브라우저에서는 window.TalkInvoice, Node에서는 module.exports 로 씁니다.
  * 입력한 이름·전화·주소는 이 파일 안에서만 처리되며 어디로도 전송되지 않습니다.
  *
@@ -1301,7 +1301,7 @@
       savedMin: round1(saved),
       monthlyRounds: ROI.MONTHLY_ROUNDS,
       monthlyHours: round1(monthly),
-      line: '수작업 정리 시 약 ' + roiNumber(manual) + '분 소요 → 톡송장 3초로 약 ' + roiNumber(saved) + '분 절약',
+      line: '수작업 정리 시 약 ' + roiNumber(manual) + '분 소요 → 마음한올 송장변환으로 약 ' + roiNumber(saved) + '분 절약',
       detail: '월 ' + ROI.MONTHLY_ROUNDS + '회 마감 기준 월 ' + roiNumber(monthly) +
         '시간 절약 · 1건당 수작업 1.5분(이름·주소 나누기·엑셀 입력) 대비 변환 0.05분'
     };

@@ -1,4 +1,4 @@
-/* 톡송장 3초 — parser.js 단위 테스트 실행기 (브라우저에서 runner.html 로 실행) */
+/* 마음한올 송장변환 — parser.js 단위 테스트 실행기 (브라우저에서 runner.html 로 실행) */
 (function () {
   'use strict';
 

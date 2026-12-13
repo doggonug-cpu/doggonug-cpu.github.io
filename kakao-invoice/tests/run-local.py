@@ -1,4 +1,4 @@
-"""톡송장 3초 — 테스트 로컬 실행기
+"""마음한올 송장변환 — 테스트 로컬 실행기
 
 1) parser.js · license.js · analytics.js · share.js + tests/cases.js 를 QuickJS 로 그대로 돌립니다.
 2) 화면 배선(GA4 태그·이벤트 호출·공유 버튼)을 index.html / app.js 원문에서 확인합니다.

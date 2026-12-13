@@ -1,4 +1,4 @@
-/* A11yKit — app.js
+/* 마음한올 A11y Kit — app.js
    No dependencies, no external requests except the waitlist POST when you submit the form.
    Every visible string has an English and a Korean version in T below. */
 
@@ -344,8 +344,8 @@
   function applyLang() {
     root.lang = state.lang;
     document.title = state.lang === 'ko'
-      ? 'A11yKit — 시니어·접근성 우선 UI 컴포넌트와 MCP 서버 (WCAG AAA)'
-      : 'A11yKit — Senior-first accessible UI components for AI builders (WCAG AAA, MCP)';
+      ? '마음한올 A11y Kit — 시니어·접근성 우선 UI 컴포넌트와 MCP 서버 (WCAG AAA)'
+      : '마음한올 A11y Kit — Senior-first accessible UI components for AI builders (WCAG AAA, MCP)';
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       meta.setAttribute('content', state.lang === 'ko'
@@ -939,7 +939,7 @@
         plan_label: planSel ? planSel.options[planSel.selectedIndex].textContent.trim() : '',
         updates: updates && updates.checked ? 'yes' : 'no',
         product: 'a11y-ui-kit',
-        _subject: 'A11yKit — Pro early access request',
+        _subject: '마음한올 A11y Kit — Pro early access request',
         _template: 'table',
         _captcha: 'false'
       };
@@ -1056,7 +1056,7 @@
         deliverable: pick(formatSel),
         message: msg ? msg.value.trim() : '',
         product: 'a11y-ui-kit',
-        _subject: 'A11yKit — 견적·도입 문의 (24시간 회신)',
+        _subject: '마음한올 A11y Kit — 견적·도입 문의 (24시간 회신)',
         _template: 'table',
         _captcha: 'false'
       };
@@ -1364,7 +1364,7 @@
     lines.push('- prefers-reduced-motion 존중, 메시지가 나타나도 레이아웃이 밀리지 않게 min-height 확보.');
     lines.push('- 소리는 선택 사항: Web Audio 합성만, 80ms에 1회, 끄기 스위치와 선택 저장, 모든 소리는 글자로도 전달.');
     lines.push('');
-    lines.push('## 쓸 컴포넌트 (A11yKit)');
+    lines.push('## 쓸 컴포넌트 (마음한올 A11y Kit)');
     all.forEach(function (id, i) {
       var info = compInfo(id, 'ko');
       var note = info.summary ? ' — ' + firstSentence(info.summary, 130) : '';
@@ -1381,7 +1381,7 @@
     lines.push('- Tab·Shift+Tab·방향키·Space·Enter·Escape만으로 전체 흐름 완주.');
     lines.push('- 화면 낭독기로 이름·역할·상태·안내 문구 확인.');
     lines.push('- 200% 확대와 320px 폭에서 가로 스크롤·잘림 없음, 대비 측정 완료, 콘솔 오류 0, 실패한 요청 0.');
-    lines.push('- 마지막에 재사용한 A11yKit 컴포넌트 id를 목록으로 보고.');
+    lines.push('- 마지막에 재사용한 마음한올 A11y Kit 컴포넌트 id를 목록으로 보고.');
     lines.push('');
     lines.push('## 참고');
     lines.push('- 무료 10종 소스와 데모: https://doggonug-cpu.github.io/a11y-ui-kit/#components');
@@ -1421,7 +1421,7 @@
     lines.push('- Respect prefers-reduced-motion; reserve min-height so messages never shift layout.');
     lines.push('- Sound is optional: Web Audio tones only, one per 80ms at most, a mute switch that persists, every cue also in text.');
     lines.push('');
-    lines.push('## Components to use (A11yKit)');
+    lines.push('## Components to use (마음한올 A11y Kit)');
     all.forEach(function (id, i) {
       var info = compInfo(id, 'en');
       var note = info.summary ? ' — ' + firstSentence(info.summary, 150) : '';
@@ -1438,7 +1438,7 @@
     lines.push('- The whole flow completes with Tab, Shift+Tab, arrows, Space, Enter and Escape only.');
     lines.push('- A screen reader reports names, roles, states and announcements.');
     lines.push('- 200% zoom and 320px width with no horizontal scroll or clipping, measured contrast, zero console errors, zero failed requests.');
-    lines.push('- Finish by listing the A11yKit component ids you reused.');
+    lines.push('- Finish by listing the 마음한올 A11y Kit component ids you reused.');
     lines.push('');
     lines.push('## Reference');
     lines.push('- Free source and live demos: https://doggonug-cpu.github.io/a11y-ui-kit/#components');

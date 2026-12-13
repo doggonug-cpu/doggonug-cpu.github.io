@@ -1,4 +1,4 @@
-# QuickQuote (간편견적) — quotes, statements and receipts in 10 seconds
+# 마음한올 10초 견적서 (간편견적) — quotes, statements and receipts in 10 seconds
 
 > A free, installable web app (PWA) that writes a Korean quotation (견적서), statement
 > of transaction (거래명세서) or simple receipt (간이영수증) in about ten seconds, then

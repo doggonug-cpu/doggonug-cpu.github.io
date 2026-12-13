@@ -1,7 +1,7 @@
 {
   "id": "/quick-quote-pwa/",
-  "name": "QuickQuote — 간편견적",
-  "short_name": "QuickQuote",
+  "name": "마음한올 10초 견적서 — 간편견적",
+  "short_name": "마음한올 10초 견적서",
   "description": "회원가입 없이 10초 만에 견적서·거래명세서·간이영수증을 만들고 PDF로 저장하는 초경량 PWA.",
   "lang": "ko",
   "dir": "ltr",

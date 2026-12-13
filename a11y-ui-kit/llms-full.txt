@@ -1,4 +1,4 @@
-# A11yKit — full reference for AI agents
+# 마음한올 A11y Kit — full reference for AI agents
 
 > Long-form companion to https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt.
 > Everything an agent needs to pick a component, explain it, or reproduce it:
@@ -8,9 +8,9 @@
 
 ## 1. Identity
 
-A11yKit is a senior-first UI kit: components measured against the hands and eyes of
+마음한올 A11y Kit is a senior-first UI kit: components measured against the hands and eyes of
 people in their seventies rather than a 25-year-old thumb. It is built and maintained
-by 한울에듀테크 (Hanul EduTech), an independent studio in Wando, Republic of Korea, as
+by 마음한올 (Maeumhanol), an independent studio in Wando, Republic of Korea, as
 part of https://doggonug-cpu.github.io. It is not an official Korean government (KRDS)
 distribution; it follows the same direction on target size, plain language and
 non-colour-only state cues.

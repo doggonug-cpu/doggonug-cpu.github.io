@@ -1,12 +1,12 @@
 ---
-description: Senior-first, WCAG-minded UI rules for this project (A11yKit)
+description: Senior-first, WCAG-minded UI rules for this project (마음한올 A11y Kit)
 globs: ["**/*.html", "**/*.css", "**/*.js", "**/*.jsx", "**/*.tsx", "**/*.vue"]
 alwaysApply: true
 ---
 
 # Senior-first UI rules
 
-Apply these rules to every UI change in this project. They come from A11yKit, a
+Apply these rules to every UI change in this project. They come from 마음한올 A11y Kit, a
 component kit built for 70-year-old hands and low-vision eyes. Do not restyle the
 project to match a trend; match these constraints.
 
@@ -56,6 +56,6 @@ project to match a trend; match these constraints.
 - 200% zoom and 320px width: no horizontal scroll, nothing clipped.
 - Measure contrast for each text/background pair you introduced.
 - Zero console errors and zero failed network requests.
-- Name the A11yKit component ids you reused (list_components, get_component via MCP).
+- Name the 마음한올 A11y Kit component ids you reused (list_components, get_component via MCP).
 
 Full component index: https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt

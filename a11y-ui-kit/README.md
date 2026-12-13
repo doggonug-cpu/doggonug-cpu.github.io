@@ -1,4 +1,4 @@
-# A11yKit
+# 마음한올 A11y Kit
 
 **Senior-first, WCAG-minded UI components for AI builders — plus a local MCP server that hands your agent the source, the prompt and the checklist.**
 
@@ -20,9 +20,9 @@
 
 Design systems are tuned for a 25-year-old thumb. When the same library is put in front of
 a 74-year-old at a pharmacy kiosk, three things break: targets are too small, contrast is
-too low, and nothing tells you whether the press registered. A11yKit moves the baseline.
+too low, and nothing tells you whether the press registered. 마음한올 A11y Kit moves the baseline.
 
-| | Typical kit | A11yKit |
+| | Typical kit | 마음한올 A11y Kit |
 | --- | --- | --- |
 | Minimum target | 32–44px | **48px**, 56–64px for primary actions |
 | Body contrast | 4.5:1 (AA) | **18.4:1**, secondary 10.6:1 |

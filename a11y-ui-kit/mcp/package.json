@@ -1,7 +1,7 @@
 {
   "name": "a11y-ui-kit-mcp",
   "version": "1.0.0",
-  "description": "MCP server for A11yKit — senior-first, WCAG AAA-minded UI components. Local stdio, zero dependencies, read-only.",
+  "description": "MCP server for 마음한올 A11y Kit — senior-first, WCAG AAA-minded UI components. Local stdio, zero dependencies, read-only.",
   "type": "module",
   "main": "server.mjs",
   "bin": {

@@ -1,4 +1,4 @@
-# Copilot instructions - senior-first UI (A11yKit)
+# Copilot instructions - senior-first UI (마음한올 A11y Kit)
 
 This repository builds interfaces for older and low-vision users. Apply these rules to
 every suggestion you make for HTML, CSS, JS and component code.
@@ -20,10 +20,10 @@ every suggestion you make for HTML, CSS, JS and component code.
 - Colour-only success/error/selected states, animated transitions that ignore
   prefers-reduced-motion, layout shifts when a message appears.
 - Audio files, CDN scripts, trackers, external font or icon requests.
-- Inventing component markup: reuse the A11yKit ids instead.
+- Inventing component markup: reuse the 마음한올 A11y Kit ids instead.
 
 ## Done means
 Keyboard-only walkthrough, screen-reader pass, 200% zoom and 320px check, contrast
-measured, zero console errors, and the list of A11yKit component ids reused.
+measured, zero console errors, and the list of 마음한올 A11y Kit component ids reused.
 
 Component index: https://doggonug-cpu.github.io/a11y-ui-kit/llms.txt

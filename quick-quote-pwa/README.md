@@ -1,4 +1,4 @@
-# QuickQuote — 간편견적
+# 마음한올 10초 견적서 — 간편견적
 
 10초 만에 끝나는 **견적서 · 거래명세서 · 간이영수증**. 서버도, 회원가입도, 결제도 없이 브라우저에서 바로 작성하고 PDF로 저장하는 초경량 PWA입니다.
 
@@ -61,4 +61,4 @@ var CONFIG = {
 
 `doggonug-cpu/doggonug-cpu.github.io` 저장소의 `quick-quote-pwa/` 폴더로 배포됩니다(GitHub Pages, 서브 경로). 별도 빌드 단계 없음 — 파일을 그대로 푸시하면 반영됩니다.
 
-2026 · QuickQuote
+2026 · 마음한올 10초 견적서
