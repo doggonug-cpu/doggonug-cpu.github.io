@@ -95,6 +95,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .log .warn{color:#fdba74}
 .log .bad{color:#fda4af}
 .log .ok{color:#86efac}
+.tg-bubble{white-space:pre-wrap;background:#eaf6fd;border:1px solid #bfe3f7;border-radius:14px;border-top-left-radius:4px;
+  padding:12px 14px;font-size:.86rem;line-height:1.72;max-width:560px;color:#0f2b3d;margin:0 0 6px}
 .payload{margin-top:14px}
 .payload h4{margin:14px 0 6px;font-size:.86rem;color:var(--ink)}
 pre{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.8rem;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word}
@@ -572,6 +574,8 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     var box = document.getElementById("payload-box");
     box.innerHTML =
       '<p style="font-size:.92rem"><strong>주문 #' + o.id + '</strong> 기준으로 만든 문안입니다. 값은 모두 샘플입니다.</p>'
+      + '<h4 style="margin:14px 0 6px;font-size:.86rem;color:var(--ink)">텔레그램 미리보기</h4>'
+      + '<div class="tg-bubble" id="tg-preview"></div>'
       + '<div class="two" style="margin-top:12px">'
       + '<div><h4>텔레그램 (봇 sendMessage)</h4><pre id="pre-tg"></pre>'
       + '<div class="payload-actions"><button class="btn small ghost" type="button" data-copy="pre-tg">텔레그램 문안 복사</button><span class="copy-state" id="copy-tg"></span></div></div>'
@@ -580,6 +584,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
       + '</div>'
       + '<div class="payload-actions" style="margin-top:14px"><button class="btn" type="button" id="btn-send">전송 시뮬레이션</button><span class="copy-state" id="send-state"></span></div>';
     // textContent로 넣어 역슬래시·따옴표가 그대로 보이게 한다.
+    document.getElementById("tg-preview").textContent = p.tg.text;
     document.getElementById("pre-tg").textContent = JSON.stringify(p.tg, null, 2);
     document.getElementById("pre-mail").textContent = "제목: " + p.mail.subject + "\n\n" + p.mail.body;
   }
