@@ -172,10 +172,21 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 .faq details[open] summary::after{content:"\2013"}
 .faq .a{padding:0 16px 14px;font-size:.9rem;color:var(--body)}
 .faq .a p:first-child{margin-top:0}
+@media (max-width:720px){
+  header.site .wrap{flex-direction:column;align-items:stretch;gap:2px;padding-top:8px;padding-bottom:8px}
+  nav.top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.top::-webkit-scrollbar{display:none}
+  nav.top a{flex:0 0 auto;white-space:nowrap}
+  .brand small{display:none}
+}
 @media (max-width:520px){
   body{font-size:15.5px}
   article.panel{padding:16px}
   .hero{padding-top:26px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi .v{font-size:1.3rem}
+  .roi-out{grid-template-columns:repeat(2,1fr)}
+  .offer{padding:18px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -893,6 +904,12 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     }
     state.settle = null;
     document.getElementById("btn-csv").disabled = true;
+    var so = document.getElementById("settle-out");
+    if (so.querySelector("table")){
+      so.innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">주문이 바뀌었습니다. <strong>정산 마감</strong>을 다시 눌러 주세요.</p>';
+    } else if (state.orders.length){
+      so.innerHTML = '<p class="empty" style="text-align:left;padding:12px 0"><strong>정산 마감</strong>을 누르면 채널별 입금 예정액과 CSV가 나옵니다.</p>';
+    }
     if (state.filter !== "all"){ setFilter("all"); } else { renderOrders(); }
   }
 
