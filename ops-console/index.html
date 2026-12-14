@@ -456,7 +456,11 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     if (t === "mismatch"){ o.paid = o.total - 5000; }
     if (t === "addr"){ o.address = "?? 테스트"; }
   if (t === "stock"){ o.stock = 0; }
-  if (t === "card"){ o.pay = "카드"; }
+  if (t === "card"){
+    // 정상 처리 예시는 소액·단일 수량으로 고정해 고액 규칙과 섞이지 않게 한다.
+    var p2 = PRODUCTS[Math.floor(Math.random() * 4)];
+    o.pay = "카드"; o.product = p2.name; o.qty = 1; o.total = p2.price; o.paid = p2.price;
+  }
     if (t === "bank"){ o.pay = "무통장"; }
     if (t === "os"){ o.stock = 0; }
 
