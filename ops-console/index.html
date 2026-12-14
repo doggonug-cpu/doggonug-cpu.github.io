@@ -13,7 +13,16 @@
 <meta property="og:description" content="버튼을 누르면 주문이 자동 분류되고, 알림 문안과 정산 마감표, 월 절감 인건비가 나옵니다. 샘플 데이터로 도는 실동작 데모.">
 <meta property="og:url" content="https://doggonug-cpu.github.io/ops-console/">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://doggonug-cpu.github.io/ops-console/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마음한올 운영 콘솔 데모 — 주문 자동 분류·알림 문안·정산 마감 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="운영 콘솔 데모 — 주문·정산·이상징후 자동 분류">
+<meta name="twitter:description" content="버튼을 누르면 주문이 자동 분류되고, 알림 문안과 정산 마감표, 월 절감 인건비가 나옵니다. 샘플 데이터로 도는 실동작 데모.">
+<meta name="twitter:image" content="https://doggonug-cpu.github.io/ops-console/og.png">
+<meta name="theme-color" content="#0f766e">
 <style>
 :root{
   --ink:#0f1720;--body:#31404f;--muted:#5f7183;--line:#dde5ec;--bg:#f5f8fa;--card:#fff;
@@ -143,6 +152,26 @@ article.offer{border:2px solid var(--accent);background:linear-gradient(180deg,#
 footer.site{border-top:1px solid var(--line);background:#fff;padding:22px 0 40px;font-size:.84rem;color:var(--muted)}
 footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.filterbar button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--body);font-size:.86rem;font-weight:700;cursor:pointer}
+.filterbar button:hover{background:var(--bg)}
+.filterbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filterbar .n{font-weight:800;font-variant-numeric:tabular-nums;opacity:.75}
+.compare{min-width:560px}
+.compare th,.compare td{font-size:.88rem}
+.compare td.before{color:var(--muted)}
+.compare td.after{color:var(--ink);font-weight:700}
+.note-src{font-size:.8rem;color:var(--muted);margin-top:10px}
+.faq{margin-top:16px;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:800;color:var(--ink);font-size:.95rem;list-style:none;
+  display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.15rem;line-height:1.1}
+.faq details[open] summary::after{content:"\2013"}
+.faq .a{padding:0 16px 14px;font-size:.9rem;color:var(--body)}
+.faq .a p:first-child{margin-top:0}
 @media (max-width:520px){
   body{font-size:15.5px}
   article.panel{padding:16px}
@@ -166,6 +195,8 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
       <a href="#settle">정산 마감</a>
       <a href="#roi">절감 계산</a>
       <a href="#how">구축 방식</a>
+      <a href="#beforeafter">도입 전후</a>
+      <a href="#faq">자주 묻는 질문</a>
       <a href="#pilot">파일럿 신청</a>
     </nav>
   </div>
@@ -200,6 +231,13 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
         </div>
       </div>
 
+      <div class="filterbar" role="group" aria-label="주문 상태로 걸러 보기">
+        <button type="button" data-filter="all" aria-pressed="true">전체 <span class="n" id="f-all">0</span></button>
+        <button type="button" data-filter="ok" aria-pressed="false">정상 <span class="n" id="f-ok">0</span></button>
+        <button type="button" data-filter="check" aria-pressed="false">확인 필요 <span class="n" id="f-check">0</span></button>
+        <button type="button" data-filter="bad" aria-pressed="false">이상 <span class="n" id="f-bad">0</span></button>
+      </div>
+
       <div class="kpis" aria-live="polite" id="kpis">
         <div class="kpi"><span class="k">접수 주문</span><span class="v" id="kpi-total">0</span><span class="u">건</span></div>
         <div class="kpi"><span class="k">정상 자동 처리</span><span class="v" id="kpi-auto">0</span><span class="u">건</span></div>
@@ -210,7 +248,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 
       <div class="tbl-wrap">
         <table id="order-table">
-          <caption>샘플 주문 목록. 상태는 규칙 엔진이 붙인 결과이며, 사유는 그 아래 줄에 표시됩니다.</caption>
+          <caption id="orders-caption">샘플 주문 목록. 상태는 규칙 엔진이 붙인 결과이며, 사유는 그 아래 줄에 표시됩니다.</caption>
           <thead>
             <tr>
               <th scope="col">접수</th>
@@ -355,6 +393,34 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
       </div>
     </article>
 
+    <article class="panel" id="beforeafter" aria-labelledby="ba-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">도입 전 / 도입 후</p>
+          <h2 id="ba-h">손으로 하던 확인이 어디로 옮겨가는지</h2>
+          <p class="sub">이 화면이 바꾸는 것은 사람이 판단하는 지점입니다. 오른쪽 칸은 지금 위에서 누른 1~4단계가 실제로 하는 동작이고, 시간 수치는 4단계 계산기에 가정값을 넣은 예시입니다.</p>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="compare">
+          <caption>같은 샘플 주문 5건을 기준으로 정리한 비교. 실제 고객사 실측값이 아닙니다.</caption>
+          <thead>
+            <tr><th scope="col">하는 일</th><th scope="col">도입 전 (손으로 할 때)</th><th scope="col">도입 후 (이 데모가 하는 것)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>주문 확인</td><td class="before">5건을 모두 열어 금액·주소·중복을 눈으로 대조</td><td class="after">규칙에 걸린 2건만 확인, 정상 3건은 자동 처리</td></tr>
+            <tr><td>알림 문안</td><td class="before">채널마다 문장을 새로 쓰고 복사해서 보냄</td><td class="after">텔레그램·이메일 문안이 사유까지 붙어 생성됨</td></tr>
+            <tr><td>정산 마감</td><td class="before">밤에 채널별 표를 다시 만듦</td><td class="after">마감표와 CSV가 주문에서 바로 생성됨</td></tr>
+            <tr><td>같은 기준 적용</td><td class="before">사람마다 기준이 달라지고, 바쁘면 건너뛰게 됨</td><td class="after">중복·금액·주소·재고 4개 조건을 매번 같은 순서로 검사</td></tr>
+            <tr><td>월 소요 시간<br><span class="reason">월 1,200건 · 건당 2.5분 가정</span></td><td class="before">50.0시간</td><td class="after">15.0시간<br><span class="reason">자동화 70% 기준, 월 35.0시간 감소</span></td></tr>
+            <tr><td>인건비 환산<br><span class="reason">시급 12,000원 가정</span></td><td class="before">600,000원</td><td class="after">180,000원<br><span class="reason">월 42만 원 절감, 유지비 9만 원 차감 시 월 33만 원</span></td></tr>
+            <tr><td>놓친 건의 처리</td><td class="before">확인하지 않으면 그대로 출고됨</td><td class="after">이상으로 잡힌 건은 자동 처리를 멈추고 사람에게 알림</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-src">계산: 1,200건 × 2.5분 = 월 50시간. 자동화율 70%면 35시간이 줄어 15시간이 남고, 시급 12,000원이면 42만 원입니다. <strong>이 표의 숫자는 가정값</strong>이며, <a href="#roi">4단계 계산기</a>에 사장님의 실제 건수·시급을 넣으면 바로 다시 계산됩니다. 첫 파일럿 고객의 실측값은 동의를 받아 익명으로 이 표에 추가합니다 — 지금 표에 있는 값을 실제 고객 실적으로 읽지 마세요.</p>
+    </article>
+
     <article class="offer" id="pilot" aria-labelledby="pilot-h">
       <div class="panel-head">
         <div>
@@ -382,6 +448,54 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
           <li><strong>환불</strong> — 약속한 동작의 기준을 착수 전에 문서로 합의하고, 그에 못 미치면 전액 환불합니다.</li>
           <li><strong>맞지 않는 경우</strong> — 하루 주문 10건 이하이거나, 이미 ERP·CRM으로 정리되어 바꿀 이유가 없는 경우.</li>
         </ul>
+      </div>
+    </article>
+
+    <article class="panel" id="faq" aria-labelledby="faq-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">자주 묻는 질문</p>
+          <h2 id="faq-h">결제 전에 가장 많이 받는 질문</h2>
+          <p class="sub">아래에 없는 질문은 데모 결제 페이지의 문의로 남겨 주세요. 영업일 기준 24시간 안에 답합니다.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>코딩을 전혀 모르는데 쓸 수 있나요?</summary>
+          <div class="a"><p>됩니다. 완성된 흐름을 파일로 받아 설치하고, 정해진 버튼만 누르면 돌아가게 만듭니다. 운영 문서에 “무엇을 누르면 무엇이 되는지”를 그림으로 넣어 드리고, 직접 고쳐야 하는 부분은 3~4가지로 줄여서 알려 드립니다.</p></div>
+        </details>
+        <details>
+          <summary>n8n을 꼭 써야 하나요?</summary>
+          <div class="a"><p>아닙니다. 이미 Make, Zapier, 구글 앱스스크립트를 쓰고 계시면 그 도구에 맞춰 만듭니다. n8n을 기본으로 권하는 이유는 무료로 직접 운영할 수 있어 월 이용료가 들지 않기 때문입니다.</p></div>
+        </details>
+        <details>
+          <summary>자동화하면 잘못된 주문이 나가지 않나요?</summary>
+          <div class="a"><p>그래서 사람 확인 단계를 남깁니다. 금액이 큰 주문, 무통장 입금, 중복 결제, 주소가 깨진 주문, 재고가 없는 주문은 자동으로 처리하지 않고 담당자에게 알립니다. “어떤 조건이면 멈출지”를 설계서에 먼저 적고 시작하며, 이 데모의 1단계에서 그 동작을 직접 볼 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>지금 쓰는 스마트스토어·쿠팡·카톡 주문을 그대로 쓸 수 있나요?</summary>
+          <div class="a"><p>네. 주문을 가져오는 방식(엑셀 내려받기, API 연동, 메일 파싱) 중 현재 환경에서 가능한 방법을 골라 안내합니다. 플랫폼이 API를 막아 둔 경우에는 엑셀·메일 경로로 우회합니다. 쓰시는 쇼핑몰과 택배사는 그대로 두고, 그 위에 확인과 정산만 얹습니다.</p></div>
+        </details>
+        <details>
+          <summary>서버비나 월 이용료가 따로 드나요?</summary>
+          <div class="a"><p>n8n 셀프호스팅 기준으로는 무료로 운영할 수 있습니다. 24시간 돌아가야 하는 경우 저가 서버(월 1만 원 안팎)가 필요할 수 있고, 이 비용은 의뢰인 부담이며 결제 전에 알려 드립니다. 이 데모 페이지 자체는 정적 파일 하나라 운영비가 0원입니다.</p></div>
+        </details>
+        <details>
+          <summary>29만 원 파일럿에는 무엇이 들어가나요?</summary>
+          <div class="a"><p>1일 차 업무 흐름 정리(30~40분), 2~4일 차 구축과 시험, 5일 차 인수인계와 수정 2회입니다. 만들어 드리는 것은 주문 자동 분류, 확인 필요 건 알림(텔레그램·슬랙·문자·이메일 중 1곳), 정산 마감표와 CSV, 운영 대시보드 1장입니다. 작업일은 영업일 기준이고, 자료 전달이 늦으면 그만큼 밀립니다.</p></div>
+        </details>
+        <details>
+          <summary>약속한 대로 안 되면 환불되나요?</summary>
+          <div class="a"><p>됩니다. 착수 전에 “무엇이 되면 완료인지”를 문서로 합의하고, 그 기준에 못 미치면 전액 환불합니다. 착수 전(설계서 작성 전)에는 이유를 묻지 않고 전액 환불합니다. 설계서 확인 후 착수한 경우에는 진행률에 따라 부분 환불하며, 설계서와 초안까지 드린 경우 작업비의 30~50%를 공제합니다.</p></div>
+        </details>
+        <details>
+          <summary>세금계산서 발행이 되나요?</summary>
+          <div class="a"><p>현재 개인 판매자로 등록되어 있어 세금계산서 발행이 어렵습니다. 기관·법인 결제라면 사업자 등록 후 진행해야 하므로 결제 전에 먼저 문의해 주세요. 현금영수증·카드 결제는 가능합니다.</p></div>
+        </details>
+        <details>
+          <summary>이 데모에 나오는 숫자는 실제 데이터인가요?</summary>
+          <div class="a"><p>아닙니다. 주문·고객 이름·금액은 모두 샘플이고, 절감액과 도입 전후 표는 가정값으로 계산한 예시입니다. 입력한 값은 브라우저 메모리에만 있고 어디로도 전송·저장되지 않습니다. 실제 고객 사례가 생기면 동의를 받아 익명으로 추가합니다.</p></div>
+        </details>
       </div>
     </article>
 
@@ -422,7 +536,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     {name:"카톡 주문", fee:0.0, days:1}
   ];
   var PRODUCTS = [
-    {name:"완도 전복 선물세트 1kg", price:59000},
+    {name:"프리미엄 전복 선물세트 1kg", price:59000},
     {name:"건어물 모둠 500g", price:32000},
     {name:"김 20봉 세트", price:24000},
     {name:"미역·다시마 세트", price:28000},
@@ -431,14 +545,15 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     {name:"선물세트 5호 (대형)", price:340000}
   ];
   var CUSTOMERS = ["김○수","이○영","박○진","정○아","최○호","한○미","윤○석"];
-  var PLACES = ["전남 완도군 완도읍 ○○로 12-3, 2층","서울 송파구 ○○로 101, 3층 302호","경기 수원시 ○○구 ○○로 45번길 7","부산 해운대구 ○○로 88, 101동 1203호","광주 북구 ○○로 22, 1층"];
+  var PLACES = ["전남 ○○시 ○○로 12-3, 2층","서울 송파구 ○○로 101, 3층 302호","경기 수원시 ○○구 ○○로 45번길 7","부산 해운대구 ○○로 88, 101동 1203호","광주 북구 ○○로 22, 1층"];
   var PAY = ["카드","카드","카드","무통장","간편결제"];
   var seq = 0;
 
   var state = {
     orders: [],
     settle: null,
-    log: []
+    log: [],
+    filter: "all"
   };
 
   function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
@@ -559,10 +674,31 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
 
   function renderOrders(){
     var body = document.getElementById("order-body");
+    var counts = {
+      all: state.orders.length,
+      ok: state.orders.filter(function(o){ return o.status === "ok"; }).length,
+      check: state.orders.filter(function(o){ return o.status === "check"; }).length,
+      bad: state.orders.filter(function(o){ return o.status === "bad"; }).length
+    };
+    document.getElementById("f-all").textContent = num(counts.all);
+    document.getElementById("f-ok").textContent = num(counts.ok);
+    document.getElementById("f-check").textContent = num(counts.check);
+    document.getElementById("f-bad").textContent = num(counts.bad);
+
+    var shown = (state.filter === "all") ? state.orders : state.orders.filter(function(o){ return o.status === state.filter; });
+    var cap = document.getElementById("orders-caption");
+    if (cap){
+      cap.textContent = (state.filter === "all")
+        ? "샘플 주문 목록 " + num(counts.all) + "건. 상태는 규칙 엔진이 붙인 결과이며, 사유는 그 아래 줄에 표시됩니다."
+        : "샘플 주문 목록 " + num(counts.all) + "건 중 " + (state.filter === "ok" ? "정상" : state.filter === "check" ? "확인 필요" : "이상") + " " + num(shown.length) + "건만 표시. 사유는 상태 아래 줄에 있습니다.";
+    }
+
     if (!state.orders.length){
       body.innerHTML = '<tr><td colspan="6" class="empty">아직 주문이 없습니다. 위의 <strong>샘플 주문 5건</strong>을 눌러 보세요.</td></tr>';
+    } else if (!shown.length){
+      body.innerHTML = '<tr><td colspan="6" class="empty">이 상태의 주문이 없습니다. 위의 <strong>전체</strong>를 누르면 모두 보입니다.</td></tr>';
     } else {
-      var rows = state.orders.slice().reverse().map(function(o){
+      var rows = shown.slice().reverse().map(function(o){
         var act = (o.status === "ok")
           ? '<span class="reason">알림 없음</span>'
           : '<button class="btn small ghost" type="button" data-alert="' + o.id + '">' + (o.alerted ? "다시 만들기" : "알림 만들기") + '</button>';
@@ -578,15 +714,21 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
       body.innerHTML = rows;
     }
 
-    var total = state.orders.length;
-    var ok = state.orders.filter(function(o){ return o.status === "ok"; }).length;
-    var check = state.orders.filter(function(o){ return o.status === "check"; }).length;
-    var bad = state.orders.filter(function(o){ return o.status === "bad"; }).length;
-    document.getElementById("kpi-total").textContent = num(total);
-    document.getElementById("kpi-auto").textContent = num(ok);
-    document.getElementById("kpi-check").textContent = num(check);
-    document.getElementById("kpi-bad").textContent = num(bad);
-    document.getElementById("kpi-rate").textContent = total ? String(Math.round(ok / total * 100)) : "–";
+    document.getElementById("kpi-total").textContent = num(counts.all);
+    document.getElementById("kpi-auto").textContent = num(counts.ok);
+    document.getElementById("kpi-check").textContent = num(counts.check);
+    document.getElementById("kpi-bad").textContent = num(counts.bad);
+    document.getElementById("kpi-rate").textContent = counts.all ? String(Math.round(counts.ok / counts.all * 100)) : "–";
+  }
+
+  function setFilter(f){
+    state.filter = f;
+    var btns = document.querySelectorAll(".filterbar button[data-filter]");
+    var i;
+    for (i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-filter") === f ? "true" : "false");
+    }
+    renderOrders();
   }
 
   /* ---------- 알림 페이로드 ---------- */
@@ -751,7 +893,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     }
     state.settle = null;
     document.getElementById("btn-csv").disabled = true;
-    renderOrders();
+    if (state.filter !== "all"){ setFilter("all"); } else { renderOrders(); }
   }
 
   document.getElementById("btn-add").addEventListener("click", function(){
@@ -770,7 +912,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
   });
   document.getElementById("btn-reset").addEventListener("click", function(){
     state.orders = []; state.settle = null; state.log = []; seq = 0;
-    renderOrders();
+    setFilter("all");
     renderLog();
     document.getElementById("payload-box").innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">아직 만든 알림이 없습니다. 주문 목록의 <strong>알림 만들기</strong>를 누르세요.</p>';
     document.getElementById("settle-out").innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">주문을 먼저 넣고 <strong>정산 마감</strong>을 누르세요.</p>';
@@ -788,6 +930,12 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     logLine("알림 문안 생성 · 주문 #" + o.id + " (" + o.reasons[0] + ")", "warn");
     renderOrders();
     document.getElementById("alerts").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.querySelector(".filterbar").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-filter]");
+    if (!b) return;
+    setFilter(b.getAttribute("data-filter"));
   });
 
   document.getElementById("btn-settle").addEventListener("click", function(){
@@ -845,6 +993,23 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
   roi();
   logLine("데모 준비 완료 · 규칙 6개 로드", "ok");
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"코딩을 전혀 모르는데 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 완성된 흐름을 파일로 받아 설치하고, 정해진 버튼만 누르면 돌아가게 만듭니다. 운영 문서에 “무엇을 누르면 무엇이 되는지”를 그림으로 넣어 드리고, 직접 고쳐야 하는 부분은 3~4가지로 줄여서 알려 드립니다."}},
+    {"@type":"Question","name":"n8n을 꼭 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 이미 Make, Zapier, 구글 앱스크립트를 쓰고 계시면 그 도구에 맞춰 만듭니다. n8n을 기본으로 권하는 이유는 무료로 직접 운영할 수 있어 월 이용료가 들지 않기 때문입니다."}},
+    {"@type":"Question","name":"자동화하면 잘못된 주문이 나가지 않나요?","acceptedAnswer":{"@type":"Answer","text":"그래서 사람 확인 단계를 남깁니다. 금액이 큰 주문, 무통장 입금, 중복 결제, 주소가 깨진 주문, 재고가 없는 주문은 자동으로 처리하지 않고 담당자에게 알립니다. “어떤 조건이면 멈출지”를 설계서에 먼저 적고 시작하며, 이 데모의 1단계에서 그 동작을 직접 볼 수 있습니다."}},
+    {"@type":"Question","name":"지금 쓰는 스마트스토어·쿠팡·카톡 주문을 그대로 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 주문을 가져오는 방식(엑셀 내려받기, API 연동, 메일 파싱) 중 현재 환경에서 가능한 방법을 골라 안내합니다. 플랫폼이 API를 막아 둔 경우에는 엑셀·메일 경로로 우회합니다. 쓰시는 쇼핑몰과 택배사는 그대로 두고, 그 위에 확인과 정산만 얹습니다."}},
+    {"@type":"Question","name":"서버비나 월 이용료가 따로 드나요?","acceptedAnswer":{"@type":"Answer","text":"n8n 셀프호스팅 기준으로는 무료로 운영할 수 있습니다. 24시간 돌아가야 하는 경우 저가 서버(월 1만 원 안팎)가 필요할 수 있고, 이 비용은 의뢰인 부담이며 결제 전에 알려 드립니다. 이 데모 페이지 자체는 정적 파일 하나라 운영비가 0원입니다."}},
+    {"@type":"Question","name":"29만 원 파일럿에는 무엇이 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"1일 차 업무 흐름 정리(30~40분), 2~4일 차 구축과 시험, 5일 차 인수인계와 수정 2회입니다. 만들어 드리는 것은 주문 자동 분류, 확인 필요 건 알림(텔레그램·슬랙·문자·이메일 중 1곳), 정산 마감표와 CSV, 운영 대시보드 1장입니다. 작업일은 영업일 기준이고, 자료 전달이 늦으면 그만큼 밀립니다."}},
+    {"@type":"Question","name":"약속한 대로 안 되면 환불되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 착수 전에 “무엇이 되면 완료인지”를 문서로 합의하고, 그 기준에 못 미치면 전액 환불합니다. 착수 전(설계서 작성 전)에는 이유를 묻지 않고 전액 환불합니다. 설계서 확인 후 착수한 경우에는 진행률에 따라 부분 환불하며, 설계서와 초안까지 드린 경우 작업비의 30~50%를 공제합니다."}},
+    {"@type":"Question","name":"세금계산서 발행이 되나요?","acceptedAnswer":{"@type":"Answer","text":"현재 개인 판매자로 등록되어 있어 세금계산서 발행이 어렵습니다. 기관·법인 결제라면 사업자 등록 후 진행해야 하므로 결제 전에 먼저 문의해 주세요. 현금영수증·카드 결제는 가능합니다."}},
+    {"@type":"Question","name":"이 데모에 나오는 숫자는 실제 데이터인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 주문·고객 이름·금액은 모두 샘플이고, 절감액과 도입 전후 표는 가정값으로 계산한 예시입니다. 입력한 값은 브라우저 메모리에만 있고 어디로도 전송·저장되지 않습니다. 실제 고객 사례가 생기면 동의를 받아 익명으로 추가합니다."}}
+  ]
+}
 </script>
 </body>
 </html>
