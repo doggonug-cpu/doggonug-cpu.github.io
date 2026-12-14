@@ -573,16 +573,19 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
     box.innerHTML =
       '<p style="font-size:.92rem"><strong>주문 #' + o.id + '</strong> 기준으로 만든 문안입니다. 값은 모두 샘플입니다.</p>'
       + '<div class="two" style="margin-top:12px">'
-      + '<div><h4>텔레그램 (봇 sendMessage)</h4><pre id="pre-tg">' + escapeHtml(JSON.stringify(p.tg, null, 2)) + '</pre>'
+      + '<div><h4>텔레그램 (봇 sendMessage)</h4><pre id="pre-tg"></pre>'
       + '<div class="payload-actions"><button class="btn small ghost" type="button" data-copy="pre-tg">텔레그램 문안 복사</button><span class="copy-state" id="copy-tg"></span></div></div>'
-      + '<div><h4>이메일</h4><pre id="pre-mail">' + escapeHtml("제목: " + p.mail.subject + "\n\n" + p.mail.body) + '</pre>'
+      + '<div><h4>이메일</h4><pre id="pre-mail"></pre>'
       + '<div class="payload-actions"><button class="btn small ghost" type="button" data-copy="pre-mail">이메일 문안 복사</button><span class="copy-state" id="copy-mail"></span></div></div>'
       + '</div>'
       + '<div class="payload-actions" style="margin-top:14px"><button class="btn" type="button" id="btn-send">전송 시뮬레이션</button><span class="copy-state" id="send-state"></span></div>';
+    // textContent로 넣어 역슬래시·따옴표가 그대로 보이게 한다.
+    document.getElementById("pre-tg").textContent = JSON.stringify(p.tg, null, 2);
+    document.getElementById("pre-mail").textContent = "제목: " + p.mail.subject + "\n\n" + p.mail.body;
   }
 
   function escapeHtml(s){
-    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
 
   /* ---------- 정산 ---------- */
