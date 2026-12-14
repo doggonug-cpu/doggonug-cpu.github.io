@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영 콘솔 데모 — 주문·정산·이상징후 자동 분류 | 마음한올</title>
+<meta name="description" content="소상공인·온라인 셀러용 운영 콘솔 데모. 주문을 규칙으로 자동 분류하고, 이상 징후에 텔레그램·이메일 알림 문안을 만들고, 정산 마감과 월 절감 인건비를 계산합니다. 샘플 데이터, 서버 없음, 브라우저에서만 동작.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://doggonug-cpu.github.io/ops-console/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마음한올">
+<meta property="og:title" content="운영 콘솔 데모 — 주문·정산·이상징후 자동 분류">
+<meta property="og:description" content="버튼을 누르면 주문이 자동 분류되고, 알림 문안과 정산 마감표, 월 절감 인건비가 나옵니다. 샘플 데이터로 도는 실동작 데모.">
+<meta property="og:url" content="https://doggonug-cpu.github.io/ops-console/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --ink:#0f1720;--body:#31404f;--muted:#5f7183;--line:#dde5ec;--bg:#f5f8fa;--card:#fff;
+  --accent:#0f766e;--accent-d:#0b5f58;--warm:#b45309;--warm-bg:#fff7ed;--warm-line:#fed7aa;
+  --ok:#166534;--ok-bg:#f0fdf4;--ok-line:#bbf7d0;
+  --bad:#9f1239;--bad-bg:#fff1f2;--bad-line:#fecdd3;
+  --info:#1e40af;--info-bg:#eff6ff;--info-line:#bfdbfe;
+  --max:1120px;--r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px}
+h1,h2,h3{color:var(--ink);line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(1.55rem,3.6vw,2.25rem)}
+h2{font-size:clamp(1.2rem,2.3vw,1.5rem)}
+h3{font-size:1rem}
+p{margin:.45em 0}
+a{color:var(--accent);text-underline-offset:.18em}
+button{font:inherit}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 16px;z-index:20}
+.skip:focus{left:12px;top:12px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.site .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);text-decoration:none;font-size:.98rem}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.brand small{font-weight:600;color:var(--muted)}
+nav.top{display:flex;gap:2px;flex-wrap:wrap}
+nav.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.9rem}
+nav.top a:hover{background:var(--bg)}
+.hero{padding:38px 0 6px}
+.hero .lead{max-width:46em;font-size:1.06rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none;margin:16px 0 0}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.84rem;color:var(--muted)}
+.demo-note{background:var(--info-bg);border:1px solid var(--info-line);color:#1e3a8a;border-radius:12px;padding:11px 14px;font-size:.9rem;margin-top:18px}
+article.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:22px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h2{font-size:1.12rem}
+.panel-head .sub{color:var(--muted);font-size:.86rem;margin:2px 0 0}
+.kicker{margin:0 0 4px;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:46px;padding:0 16px;border-radius:11px;
+  border:1.5px solid transparent;background:var(--accent);color:#fff;font-weight:700;font-size:.94rem;cursor:pointer}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{min-height:38px;padding:0 12px;font-size:.86rem;border-radius:9px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fcfdfe}
+.kpi .k{font-size:.78rem;color:var(--muted);font-weight:700}
+.kpi .v{font-size:1.45rem;font-weight:800;color:var(--ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi .u{font-size:.8rem;color:var(--muted)}
+.kpi.warn{border-color:var(--warm-line);background:var(--warm-bg)}
+.kpi.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.tbl-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.9rem;background:#fff}
+caption{text-align:left;font-size:.82rem;color:var(--muted);padding:10px 12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8fafc;font-size:.78rem;color:var(--muted);font-weight:800;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font-size:.76rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+.badge.check{background:var(--warm-bg);color:var(--warm);border:1px solid var(--warm-line)}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.reason{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.empty{color:var(--muted);font-size:.9rem;padding:18px 12px;text-align:center}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.rulelist{margin:10px 0 0;padding-left:1.1em;font-size:.9rem}
+.rulelist li{margin:.35em 0}
+.rulelist code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:.85em}
+.log{background:#0f1720;color:#dbe7ef;border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem;line-height:1.7;max-height:240px;overflow:auto;margin-top:14px}
+.log .t{color:#7dd3fc}
+.log .warn{color:#fdba74}
+.log .bad{color:#fda4af}
+.log .ok{color:#86efac}
+.payload{margin-top:14px}
+.payload h4{margin:14px 0 6px;font-size:.86rem;color:var(--ink)}
+pre{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.8rem;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word}
+.payload-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.copy-state{font-size:.8rem;color:var(--ok);align-self:center}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:800;color:var(--ink);font-size:.95rem;padding:0;margin-bottom:8px}
+.roi-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+.field label{display:block;font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.field .hint{font-size:.78rem;color:var(--muted);font-weight:400;margin-left:4px}
+.field input[type=number],.field select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink)}
+.field input[type=range]{width:100%;height:32px;accent-color:var(--accent)}
+.roi-out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:18px}
+.roi-out .kpi .v{font-size:1.3rem}
+.formula{font-size:.82rem;color:var(--muted);margin-top:12px;border-left:3px solid var(--line);padding-left:10px}
+.settle{margin-top:14px}
+.flow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:14px;padding:0;list-style:none;counter-reset:s}
+.flow li{position:relative;background:#fcfdfe;border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 44px;font-size:.88rem}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:.76rem;font-weight:800;display:grid;place-items:center}
+.flow strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}
+.cta{background:#0f1720;color:#e2e8ee;border-radius:16px;padding:26px 22px;margin:26px 0 34px}
+.cta h2{color:#fff}
+.cta p{color:#c3cfda;max-width:52em}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:#3b4a58}
+.cta .btn.ghost:hover{background:#1b2734}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:22px 0 40px;font-size:.84rem;color:var(--muted)}
+footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  body{font-size:15.5px}
+  article.panel{padding:16px}
+  .hero{padding-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot" aria-hidden="true"></span>마음한올 <small>운영 콘솔 데모</small></a>
+    <nav class="top" aria-label="화면 바로가기">
+      <a href="#orders">주문 분류</a>
+      <a href="#alerts">알림 문안</a>
+      <a href="#settle">정산 마감</a>
+      <a href="#roi">절감 계산</a>
+      <a href="#how">구축 방식</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <p class="kicker">B2B 데모 · 실동작</p>
+      <h1 id="h1">주문은 자동으로 분류되고,<br>확인이 필요한 건만 사람에게 옵니다.</h1>
+      <p class="lead">온라인 판매·매장 운영에서 반복되는 세 가지를 한 화면에 모았습니다. 주문 분류, 이상 징후 알림, 정산 마감입니다. 아래 버튼을 누르면 지금 이 브라우저에서 실제 로직이 돌아갑니다.</p>
+      <ul class="chips">
+        <li>샘플 데이터 · 실제 고객 정보 아님</li>
+        <li>서버·계정·설치 없음</li>
+        <li>입력값은 어디로도 전송되지 않음</li>
+      </ul>
+      <p class="demo-note"><strong>확인 방법:</strong> ① <em>샘플 주문 5건</em>을 누르면 주문이 규칙에 따라 정상·확인 필요·이상으로 갈립니다. ② 이상 건의 <em>알림 만들기</em>를 누르면 텔레그램·이메일로 나갈 문안이 생성됩니다. ③ <em>정산 마감</em>을 누르면 채널별 입금 예정액과 마감표가 나옵니다. ④ <em>절감 계산</em>에서 숫자를 바꾸면 월 절감액과 회수 기간이 다시 계산됩니다.</p>
+    </section>
+
+    <article class="panel" id="orders" aria-labelledby="orders-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">1단계 · 주문 분류</p>
+          <h2 id="orders-h">접수된 주문을 규칙으로 나눕니다</h2>
+          <p class="sub">금액·중복·주소·결제·재고·시간대 여섯 가지 규칙을 순서대로 적용합니다.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" type="button" id="btn-add">샘플 주문 5건</button>
+          <button class="btn ghost" type="button" id="btn-add1">1건만 추가</button>
+          <button class="btn ghost" type="button" id="btn-reset">초기화</button>
+        </div>
+      </div>
+
+      <div class="kpis" aria-live="polite" id="kpis">
+        <div class="kpi"><span class="k">접수 주문</span><span class="v" id="kpi-total">0</span><span class="u">건</span></div>
+        <div class="kpi"><span class="k">정상 자동 처리</span><span class="v" id="kpi-auto">0</span><span class="u">건</span></div>
+        <div class="kpi warn"><span class="k">확인 필요</span><span class="v" id="kpi-check">0</span><span class="u">건</span></div>
+        <div class="kpi bad"><span class="k">이상 징후</span><span class="v" id="kpi-bad">0</span><span class="u">건</span></div>
+        <div class="kpi"><span class="k">자동 처리율</span><span class="v" id="kpi-rate">–</span><span class="u">%</span></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table id="order-table">
+          <caption>샘플 주문 목록. 상태는 규칙 엔진이 붙인 결과이며, 사유는 그 아래 줄에 표시됩니다.</caption>
+          <thead>
+            <tr>
+              <th scope="col">접수</th>
+              <th scope="col">채널</th>
+              <th scope="col">주문</th>
+              <th scope="col">금액</th>
+              <th scope="col">상태</th>
+              <th scope="col">알림</th>
+            </tr>
+          </thead>
+          <tbody id="order-body">
+            <tr><td colspan="6" class="empty">아직 주문이 없습니다. 위의 <strong>샘플 주문 5건</strong>을 눌러 보세요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:20px">적용되는 규칙</h3>
+      <ul class="rulelist">
+        <li><strong>이상</strong> — 같은 고객·같은 상품이 <code>5분 이내</code> 두 번 들어오면 중복 결제 의심. 자동 분류를 멈추고 사람이 확인합니다.</li>
+        <li><strong>이상</strong> — 결제 금액과 상품 합계가 <code>1,000원 이상</code> 다르면 금액 불일치로 표시합니다.</li>
+        <li><strong>이상</strong> — 배송지에 <code>??</code>·<code>테스트</code>가 들어 있거나 주소가 10자 미만이면 배송 불가로 봅니다.</li>
+        <li><strong>확인 필요</strong> — <code>300,000원</code> 초과 주문은 담당자 확인 후 출고 대기로 보냅니다.</li>
+        <li><strong>확인 필요</strong> — 결제 수단이 <code>무통장</code>이고 입금 확인 전이면 출고 보류로 둡니다.</li>
+        <li><strong>확인 필요</strong> — 재고가 <code>0</code>이면 대체 상품·부분 환불 안내를 붙입니다.</li>
+        <li><strong>정상</strong> — 위에 해당하지 않으면 자동으로 출고 대기열에 넣고, 주문 확인 문자를 보냅니다.</li>
+      </ul>
+      <p class="formula">규칙은 예시입니다. 실제 구축에서는 사장님이 쓰는 기준(금액대, 단골, 지역, 택배사 마감 시간)을 그대로 옮겨 넣습니다.</p>
+    </article>
+
+    <article class="panel" id="alerts" aria-labelledby="alerts-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">2단계 · 알림</p>
+          <h2 id="alerts-h">사람이 볼 것만, 필요한 형식으로</h2>
+          <p class="sub">위 목록에서 <em>알림 만들기</em>를 누르면 텔레그램과 이메일로 나갈 문안이 만들어집니다. 복사해서 그대로 붙여 넣을 수 있습니다.</p>
+        </div>
+      </div>
+      <div id="payload-box" class="payload">
+        <p class="empty" style="text-align:left;padding:12px 0">아직 만든 알림이 없습니다. 주문 목록의 <strong>알림 만들기</strong>를 누르세요.</p>
+      </div>
+    </article>
+
+    <article class="panel" id="settle" aria-labelledby="settle-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">3단계 · 정산</p>
+          <h2 id="settle-h">채널별로 얼마가 들어오는지 마감합니다</h2>
+          <p class="sub">주문의 채널·수수료·배송비를 모아 정산 예정액과 입금 예정일을 만듭니다. 마감표는 CSV로 내려받을 수 있습니다.</p>
+        </div>
+        <div class="controls">
+          <button class="btn" type="button" id="btn-settle">정산 마감</button>
+          <button class="btn ghost" type="button" id="btn-csv" disabled>CSV 내려받기</button>
+        </div>
+      </div>
+      <div id="settle-out" class="settle">
+        <p class="empty" style="text-align:left;padding:12px 0">주문을 먼저 넣고 <strong>정산 마감</strong>을 누르세요.</p>
+      </div>
+    </article>
+
+    <article class="panel" id="roi" aria-labelledby="roi-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">4단계 · 계산</p>
+          <h2 id="roi-h">이 일에 쓰는 시간을 돈으로 바꿔 봅니다</h2>
+          <p class="sub">사장님 숫자로 바꿔 보세요. 계산은 브라우저에서만 하고 아무 데도 보내지 않습니다.</p>
+        </div>
+      </div>
+      <fieldset>
+        <legend>입력값</legend>
+        <div class="roi-grid">
+          <div class="field">
+            <label for="in-orders">월 주문 건수 <span class="hint">건/월</span></label>
+            <input id="in-orders" type="number" min="0" step="10" value="1200" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="in-min">건당 처리 시간 <span class="hint">분</span></label>
+            <input id="in-min" type="number" min="0" step="0.5" value="2.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="in-wage">시급 <span class="hint">원</span></label>
+            <input id="in-wage" type="number" min="0" step="500" value="12000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="in-rate">자동화되는 비율 <span class="hint">%</span></label>
+            <input id="in-rate" type="range" min="0" max="95" step="5" value="70">
+            <output for="in-rate" id="out-rate" style="font-weight:800;color:var(--accent)">70%</output>
+          </div>
+          <div class="field">
+            <label for="in-build">구축비 <span class="hint">원, 1회</span></label>
+            <input id="in-build" type="number" min="0" step="10000" value="790000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="in-maint">월 유지비 <span class="hint">원/월</span></label>
+            <input id="in-maint" type="number" min="0" step="10000" value="90000" inputmode="numeric">
+          </div>
+        </div>
+      </fieldset>
+      <div class="roi-out" aria-live="polite">
+        <div class="kpi"><span class="k">월 절감 시간</span><span class="v" id="roi-hours">–</span><span class="u">시간</span></div>
+        <div class="kpi"><span class="k">월 절감 인건비</span><span class="v" id="roi-save">–</span><span class="u">원</span></div>
+        <div class="kpi"><span class="k">유지비 차감 후</span><span class="v" id="roi-net">–</span><span class="u">원/월</span></div>
+        <div class="kpi"><span class="k">구축비 회수</span><span class="v" id="roi-payback">–</span><span class="u">개월</span></div>
+      </div>
+      <p class="formula">
+        월 절감 시간 = 월 주문 건수 × 건당 처리 시간 × 자동화 비율 ÷ 60<br>
+        월 절감 인건비 = 월 절감 시간 × 시급 · 회수 기간 = 구축비 ÷ (월 절감 인건비 − 월 유지비)<br>
+        수수료·세금·인건비 인상은 넣지 않은 단순 계산입니다. 실제 판단에는 사장님의 실제 시급과 처리 시간을 넣어야 합니다.
+      </p>
+    </article>
+
+    <article class="panel" id="how" aria-labelledby="how-h">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">이 데모가 실제로 하는 일</p>
+          <h2 id="how-h">화면 뒤에서 도는 네 단계</h2>
+        </div>
+      </div>
+      <ul class="flow">
+        <li><strong>모으기</strong>스마트스토어·쿠팡·카톡 주문·엑셀을 한 목록으로 합칩니다. 지금 쓰는 채널을 그대로 둡니다.</li>
+        <li><strong>나누기</strong>정해 둔 규칙으로 정상·확인 필요·이상을 갈라, 사람이 볼 건만 남깁니다.</li>
+        <li><strong>알리기</strong>확인이 필요한 건을 텔레그램·슬랙·문자·이메일로 보냅니다. 문안에는 판단에 필요한 값만 넣습니다.</li>
+        <li><strong>마감하기</strong>채널별 수수료와 배송비를 계산해 정산표를 만들고, 입금 예정일을 표시합니다.</li>
+      </ul>
+      <div class="two" style="margin-top:18px">
+        <div>
+          <h3>만들 때 지키는 것</h3>
+          <ul class="rulelist">
+            <li>지금 쓰는 도구를 바꾸지 않습니다. 새 프로그램을 배우게 하지 않습니다.</li>
+            <li>자동 판단이 틀릴 수 있는 자리에는 반드시 사람 확인 단계를 둡니다.</li>
+            <li>고객 이름·연락처는 알림에 필요한 최소 항목만 넣습니다.</li>
+            <li>인수인계 문서와 수정 방법을 함께 드립니다. 특정 업체에 묶이지 않게 합니다.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>맞지 않는 경우</h3>
+          <ul class="rulelist">
+            <li>주문이 하루 10건 이하이고 손으로도 30분이면 끝나는 경우 — 구축비가 아깝습니다.</li>
+            <li>이미 ERP·CRM이 정리되어 있어 바꿀 이유가 없는 경우.</li>
+            <li>특정 플랫폼 약관이 자동화를 금지하는 기능(일부 매크로·자동 구매)은 만들지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <section class="cta" aria-labelledby="cta-h">
+      <p class="kicker" style="color:#5eead4">다음 단계</p>
+      <h2 id="cta-h">이 데모를 사장님 업무에 맞게 다시 만듭니다</h2>
+      <p>지금 쓰는 채널과 실제 규칙(금액대, 단골, 배송 마감, 정산 주기)을 알려 주시면, 이 화면을 그 기준으로 바꿔 드립니다. 첫 상담에서 업무 흐름을 정리하고, 견적과 작업 범위를 문서로 드립니다.</p>
+      <div class="row">
+        <a class="btn" href="#orders">데모 다시 보기</a>
+        <a class="btn ghost" href="#roi">절감액 계산하기</a>
+      </div>
+      <p style="margin-top:14px;font-size:.86rem">문의는 크몽 메시지로 받습니다. 이 페이지에는 연락처를 두지 않았습니다.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong style="color:var(--ink)">마음한올</strong> · 운영 콘솔 데모
+    <ul>
+      <li>이 화면의 주문·금액·이름은 모두 샘플입니다. 실제 고객 정보가 아닙니다.</li>
+      <li>입력한 값은 브라우저 메모리에만 있고, 서버로 보내거나 저장하지 않습니다. 새로 고치면 사라집니다.</li>
+      <li>외부 스크립트·분석 도구를 넣지 않았습니다. 화면은 정적 파일 하나로 동작합니다.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 데이터 ---------- */
+  var CHANNELS = [
+    {name:"스마트스토어", fee:0.055, days:3},
+    {name:"쿠팡", fee:0.108, days:2},
+    {name:"자사몰", fee:0.0, days:1},
+    {name:"카톡 주문", fee:0.0, days:1}
+  ];
+  var PRODUCTS = [
+    {name:"완도 전복 선물세트 1kg", price:59000},
+    {name:"건어물 모둠 500g", price:32000},
+    {name:"김 20봉 세트", price:24000},
+    {name:"미역·다시마 세트", price:28000},
+    {name:"굴비 10마리", price:45000},
+    {name:"전복 3kg (업소용)", price:198000},
+    {name:"선물세트 5호 (대형)", price:340000}
+  ];
+  var CUSTOMERS = ["김○수","이○영","박○진","정○아","최○호","한○미","윤○석"];
+  var PLACES = ["전남 완도군 완도읍 ○○로","서울 송파구 ○○로","경기 수원시 ○○구","부산 해운대구 ○○로","광주 북구 ○○로"];
+  var PAY = ["카드","카드","카드","무통장","간편결제"];
+  var seq = 0;
+
+  var state = {
+    orders: [],
+    settle: null,
+    log: []
+  };
+
+  function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function num(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function clock(d){ return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function stamp(d){ return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function randInt(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+
+  function logLine(text, kind){
+    var d = new Date();
+    state.log.unshift({t:stamp(d), text:text, kind:kind || ""});
+    if (state.log.length > 40) state.log.pop();
+    renderLog();
+  }
+
+  function renderLog(){
+    var el = document.getElementById("log");
+    if (!el) return;
+    el.innerHTML = state.log.map(function(l){
+      return '<div><span class="t">' + l.t + '</span> <span class="' + l.kind + '">' + l.text.replace(/</g,"&lt;") + '</span></div>';
+    }).join("");
+  }
+
+  /* ---------- 샘플 주문 생성 ---------- */
+  function makeOrder(forceType){
+    seq += 1;
+    var now = new Date();
+    var ch = pick(CHANNELS);
+    var p = pick(PRODUCTS);
+    var qty = randInt(1, 2);
+    var total = p.price * qty;
+    var o = {
+      id: seq,
+      time: now,
+      channel: ch,
+      product: p.name,
+      qty: qty,
+      total: total,
+      paid: total,
+      customer: pick(CUSTOMERS),
+      phone: "010-****-" + pad(randInt(10, 99)) + pad(randInt(10, 99)),
+      address: pick(PLACES),
+      pay: pick(PAY),
+      stock: randInt(1, 9),
+      key: null,
+      status: "ok",
+      reasons: [],
+      alerted: false
+    };
+    o.key = o.customer + "|" + o.product;
+
+    var t = forceType || "";
+    if (t === "big"){ o.total = 340000; o.paid = 340000; o.product = "선물세트 5호 (대형)"; o.qty = 1; }
+    if (t === "dupe" && state.orders.length){
+      var prev = state.orders[state.orders.length - 1];
+      o.customer = prev.customer; o.product = prev.product; o.channel = prev.channel;
+      o.total = prev.total; o.paid = prev.paid; o.qty = prev.qty;
+      o.key = o.customer + "|" + o.product;
+      o.time = new Date(prev.time.getTime() + 120000);
+    }
+    if (t === "mismatch"){ o.paid = o.total - 5000; }
+    if (t === "addr"){ o.address = "?? 테스트"; }
+    if (t === "bank"){ o.pay = "무통장"; }
+    if (t === "os"){ o.stock = 0; }
+
+    var r = classify(o);
+    o.status = r.status;
+    o.reasons = r.reasons;
+    return o;
+  }
+
+  /* ---------- 규칙 엔진 ---------- */
+  function classify(o){
+    var reasons = [];
+    var bad = false, check = false;
+
+    // 중복
+    var dupe = state.orders.some(function(p){
+      return p.key === o.key && Math.abs(o.time.getTime() - p.time.getTime()) <= 5 * 60 * 1000;
+    });
+    if (dupe){ bad = true; reasons.push("5분 내 같은 고객·같은 상품 주문이 있습니다(중복 결제 의심)"); }
+
+    // 금액 불일치
+    if (Math.abs(o.paid - o.total) >= 1000){
+      bad = true; reasons.push("결제 금액(" + won(o.paid) + ")과 상품 합계(" + won(o.total) + ")가 다릅니다");
+    }
+    // 주소
+    if (o.address.indexOf("??") >= 0 || o.address.indexOf("테스트") >= 0 || o.address.replace(/\s/g,"").length < 10){
+      bad = true; reasons.push("배송지를 그대로 쓸 수 없습니다");
+    }
+    // 고액
+    if (o.total > 300000){ check = true; reasons.push("30만 원 초과 — 담당자 확인 후 출고"); }
+    // 무통장
+    if (o.pay === "무통장"){ check = true; reasons.push("무통장 입금 확인 전 — 출고 보류"); }
+    // 재고
+    if (o.stock === 0){ check = true; reasons.push("재고 0 — 대체 상품·부분 환불 안내 필요"); }
+
+    var status = bad ? "bad" : (check ? "check" : "ok");
+    if (!reasons.length) reasons.push("규칙에 걸린 항목 없음 — 출고 대기열로 보냄");
+    return {status:status, reasons:reasons};
+  }
+
+  /* ---------- 렌더 ---------- */
+  function badge(status){
+    if (status === "bad") return '<span class="badge bad">이상</span>';
+    if (status === "check") return '<span class="badge check">확인 필요</span>';
+    return '<span class="badge ok">정상</span>';
+  }
+
+  function renderOrders(){
+    var body = document.getElementById("order-body");
+    if (!state.orders.length){
+      body.innerHTML = '<tr><td colspan="6" class="empty">아직 주문이 없습니다. 위의 <strong>샘플 주문 5건</strong>을 눌러 보세요.</td></tr>';
+    } else {
+      var rows = state.orders.slice().reverse().map(function(o){
+        var act = (o.status === "ok")
+          ? '<span class="reason">알림 없음</span>'
+          : '<button class="btn small ghost" type="button" data-alert="' + o.id + '">' + (o.alerted ? "다시 만들기" : "알림 만들기") + '</button>';
+        return '<tr>'
+          + '<td class="num">' + clock(o.time) + '</td>'
+          + '<td>' + o.channel.name + '</td>'
+          + '<td>#' + o.id + ' · ' + o.product + ' ×' + o.qty + '<span class="reason">' + o.customer + ' · ' + o.phone + ' · ' + o.pay + '</span></td>'
+          + '<td class="num">' + won(o.paid) + '</td>'
+          + '<td>' + badge(o.status) + o.reasons.map(function(r){ return '<span class="reason">' + r + '</span>'; }).join("") + '</td>'
+          + '<td>' + act + '</td>'
+          + '</tr>';
+      }).join("");
+      body.innerHTML = rows;
+    }
+
+    var total = state.orders.length;
+    var ok = state.orders.filter(function(o){ return o.status === "ok"; }).length;
+    var check = state.orders.filter(function(o){ return o.status === "check"; }).length;
+    var bad = state.orders.filter(function(o){ return o.status === "bad"; }).length;
+    document.getElementById("kpi-total").textContent = num(total);
+    document.getElementById("kpi-auto").textContent = num(ok);
+    document.getElementById("kpi-check").textContent = num(check);
+    document.getElementById("kpi-bad").textContent = num(bad);
+    document.getElementById("kpi-rate").textContent = total ? String(Math.round(ok / total * 100)) : "–";
+  }
+
+  /* ---------- 알림 페이로드 ---------- */
+  function buildPayload(o){
+    var head = (o.status === "bad" ? "🚨 확인 필요(이상)" : "⚠️ 확인 필요");
+    var lines = [
+      head + " · 주문 #" + o.id,
+      "채널: " + o.channel.name + " / 결제: " + o.pay,
+      "상품: " + o.product + " ×" + o.qty + " (" + won(o.paid) + ")",
+      "고객: " + o.customer + " " + o.phone,
+      "배송지: " + o.address,
+      "사유: " + o.reasons[0],
+      "접수: " + clock(o.time)
+    ];
+    var tg = {
+      chat_id: "<CHAT_ID>",
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+      text: lines.join("\n")
+    };
+    var mail = {
+      to: "<담당자 메일>",
+      subject: "[" + (o.status === "bad" ? "이상" : "확인") + "] 주문 #" + o.id + " · " + o.channel.name + " · " + won(o.paid),
+      body: "주문 #" + o.id + " 확인이 필요합니다.\n\n"
+        + "· 채널: " + o.channel.name + "\n"
+        + "· 상품: " + o.product + " ×" + o.qty + "\n"
+        + "· 결제: " + won(o.paid) + " (" + o.pay + ")\n"
+        + "· 고객: " + o.customer + " / " + o.phone + "\n"
+        + "· 배송지: " + o.address + "\n"
+        + "· 사유: " + o.reasons.join(" / ") + "\n\n"
+        + "확인 후 출고 여부를 정해 주세요. 이 메일은 자동 분류 결과이며, 판단은 사람이 합니다."
+    };
+    return {tg:tg, mail:mail};
+  }
+
+  function renderPayload(o){
+    var p = buildPayload(o);
+    var box = document.getElementById("payload-box");
+    box.innerHTML =
+      '<p style="font-size:.92rem"><strong>주문 #' + o.id + '</strong> 기준으로 만든 문안입니다. 값은 모두 샘플입니다.</p>'
+      + '<div class="two" style="margin-top:12px">'
+      + '<div><h4>텔레그램 (봇 sendMessage)</h4><pre id="pre-tg">' + escapeHtml(JSON.stringify(p.tg, null, 2)) + '</pre>'
+      + '<div class="payload-actions"><button class="btn small ghost" type="button" data-copy="pre-tg">텔레그램 문안 복사</button><span class="copy-state" id="copy-tg"></span></div></div>'
+      + '<div><h4>이메일</h4><pre id="pre-mail">' + escapeHtml("제목: " + p.mail.subject + "\n\n" + p.mail.body) + '</pre>'
+      + '<div class="payload-actions"><button class="btn small ghost" type="button" data-copy="pre-mail">이메일 문안 복사</button><span class="copy-state" id="copy-mail"></span></div></div>'
+      + '</div>'
+      + '<div class="payload-actions" style="margin-top:14px"><button class="btn" type="button" id="btn-send">전송 시뮬레이션</button><span class="copy-state" id="send-state"></span></div>';
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  /* ---------- 정산 ---------- */
+  function settle(){
+    var byCh = {};
+    state.orders.forEach(function(o){
+      if (!byCh[o.channel.name]) byCh[o.channel.name] = {name:o.channel.name, n:0, gross:0, fee:0, feeRate:o.channel.fee, days:o.channel.days};
+      var b = byCh[o.channel.name];
+      b.n += 1;
+      b.gross += o.paid;
+      b.fee += Math.round(o.paid * o.channel.fee);
+    });
+    var rows = Object.keys(byCh).map(function(k){ return byCh[k]; });
+    var today = new Date();
+    rows.forEach(function(r){
+      r.net = r.gross - r.fee;
+      var d = new Date(today.getTime());
+      d.setDate(d.getDate() + r.days);
+      r.date = (d.getMonth() + 1) + "/" + d.getDate();
+    });
+    var totalGross = rows.reduce(function(s, r){ return s + r.gross; }, 0);
+    var totalFee = rows.reduce(function(s, r){ return s + r.fee; }, 0);
+    return {rows:rows, gross:totalGross, fee:totalFee, net:totalGross - totalFee};
+  }
+
+  function renderSettle(){
+    var out = document.getElementById("settle-out");
+    if (!state.orders.length){
+      out.innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">주문을 먼저 넣고 <strong>정산 마감</strong>을 누르세요.</p>';
+      return;
+    }
+    var s = state.settle || settle();
+    state.settle = s;
+    var rows = s.rows.map(function(r){
+      return '<tr><td>' + r.name + '</td><td class="num">' + num(r.n) + '건</td><td class="num">' + num(r.gross) + '원</td>'
+        + '<td class="num">' + num(r.fee) + '원<span class="reason">' + Math.round(r.feeRate * 1000) / 10 + '%</span></td>'
+        + '<td class="num"><strong>' + num(r.net) + '원</strong></td><td class="num">' + r.date + ' 입금 예정</td></tr>';
+    }).join("");
+    out.innerHTML =
+      '<div class="tbl-wrap" style="margin-top:8px"><table><caption>정산 마감표. 수수료율과 입금 주기는 예시이며, 실제 계약 조건으로 바꿔 넣습니다.</caption>'
+      + '<thead><tr><th scope="col">채널</th><th scope="col">건수</th><th scope="col">결제 금액</th><th scope="col">수수료</th><th scope="col">입금 예정액</th><th scope="col">입금일</th></tr></thead>'
+      + '<tbody>' + rows + '</tbody></table></div>'
+      + '<div class="kpis" style="margin-top:14px">'
+      + '<div class="kpi"><span class="k">결제 합계</span><span class="v">' + num(s.gross) + '</span><span class="u">원</span></div>'
+      + '<div class="kpi"><span class="k">수수료 합계</span><span class="v">' + num(s.fee) + '</span><span class="u">원</span></div>'
+      + '<div class="kpi"><span class="k">입금 예정 합계</span><span class="v">' + num(s.net) + '</span><span class="u">원</span></div>'
+      + '</div>'
+      + '<p class="formula">마감 시각 ' + stamp(new Date()) + ' · 주문 ' + state.orders.length + '건 기준. 취소·반품·교환은 반영하기 전 상태입니다.</p>';
+    document.getElementById("btn-csv").disabled = false;
+  }
+
+  function toCsv(){
+    var s = state.settle || settle();
+    var lines = ["채널,건수,결제금액,수수료,입금예정액,입금예정일"];
+    s.rows.forEach(function(r){
+      lines.push([r.name, r.n, r.gross, r.fee, r.net, r.date].join(","));
+    });
+    lines.push(["합계", state.orders.length, s.gross, s.fee, s.net, ""].join(","));
+    return "\ufeff" + lines.join("\r\n");
+  }
+
+  function download(name, text){
+    var blob = new Blob([text], {type:"text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---------- ROI ---------- */
+  function roi(){
+    var orders = Math.max(0, parseFloat(document.getElementById("in-orders").value) || 0);
+    var mins = Math.max(0, parseFloat(document.getElementById("in-min").value) || 0);
+    var wage = Math.max(0, parseFloat(document.getElementById("in-wage").value) || 0);
+    var rate = parseFloat(document.getElementById("in-rate").value) / 100;
+    var build = Math.max(0, parseFloat(document.getElementById("in-build").value) || 0);
+    var maint = Math.max(0, parseFloat(document.getElementById("in-maint").value) || 0);
+
+    var hours = orders * mins * rate / 60;
+    var save = hours * wage;
+    var net = save - maint;
+    document.getElementById("roi-hours").textContent = hours.toFixed(1);
+    document.getElementById("roi-save").textContent = num(save);
+    document.getElementById("roi-net").textContent = num(net);
+    var payback = document.getElementById("roi-payback");
+    if (net <= 0){
+      payback.textContent = "–";
+      payback.parentElement.classList.add("bad");
+    } else {
+      payback.textContent = (build / net).toFixed(1);
+      payback.parentElement.classList.remove("bad");
+    }
+    document.getElementById("out-rate").textContent = Math.round(rate * 100) + "%";
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function addOrders(n, type){
+    var i;
+    for (i = 0; i < n; i++){
+      var o = makeOrder(type);
+      state.orders.push(o);
+      logLine("주문 #" + o.id + " · " + o.channel.name + " · " + won(o.paid) + " → " + (o.status === "bad" ? "이상" : o.status === "check" ? "확인 필요" : "정상 자동 처리"), o.status === "bad" ? "bad" : o.status === "check" ? "warn" : "ok");
+    }
+    state.settle = null;
+    document.getElementById("btn-csv").disabled = true;
+    renderOrders();
+  }
+
+  document.getElementById("btn-add").addEventListener("click", function(){
+    addOrders(5);
+  });
+  document.getElementById("btn-add1").addEventListener("click", function(){
+    // 매번 다른 유형이 걸리도록 순환
+    var types = ["", "dupe", "big", "mismatch", "bank", "addr", "os", ""];
+    var t = types[seq % types.length];
+    addOrders(1, t);
+  });
+  document.getElementById("btn-reset").addEventListener("click", function(){
+    state.orders = []; state.settle = null; state.log = []; seq = 0;
+    renderOrders();
+    renderLog();
+    document.getElementById("payload-box").innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">아직 만든 알림이 없습니다. 주문 목록의 <strong>알림 만들기</strong>를 누르세요.</p>';
+    document.getElementById("settle-out").innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">주문을 먼저 넣고 <strong>정산 마감</strong>을 누르세요.</p>';
+    document.getElementById("btn-csv").disabled = true;
+  });
+
+  document.getElementById("order-body").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-alert]");
+    if (!btn) return;
+    var id = parseInt(btn.getAttribute("data-alert"), 10);
+    var o = state.orders.filter(function(x){ return x.id === id; })[0];
+    if (!o) return;
+    o.alerted = true;
+    renderPayload(o);
+    logLine("알림 문안 생성 · 주문 #" + o.id + " (" + o.reasons[0] + ")", "warn");
+    renderOrders();
+    document.getElementById("alerts").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btn-settle").addEventListener("click", function(){
+    if (!state.orders.length){
+      document.getElementById("settle-out").innerHTML = '<p class="empty" style="text-align:left;padding:12px 0">정산할 주문이 없습니다. 먼저 주문을 넣어 주세요.</p>';
+      return;
+    }
+    state.settle = settle();
+    renderSettle();
+    logLine("정산 마감 · " + state.orders.length + "건 · 입금 예정 " + won(state.settle.net), "ok");
+  });
+
+  document.getElementById("btn-csv").addEventListener("click", function(){
+    download("정산마감_샘플.csv", toCsv());
+    logLine("정산 마감표 CSV 내려받기", "ok");
+  });
+
+  document.getElementById("roi").addEventListener("input", roi);
+
+  document.addEventListener("click", function(e){
+    var copyBtn = e.target.closest("button[data-copy]");
+    if (copyBtn){
+      var id = copyBtn.getAttribute("data-copy");
+      var text = document.getElementById(id).textContent;
+      var stateEl = document.getElementById(id === "pre-tg" ? "copy-tg" : "copy-mail");
+      copy(text, stateEl);
+      return;
+    }
+    if (e.target.id === "btn-send"){
+      var s = document.getElementById("send-state");
+      s.textContent = "POST https://hooks.example/… → 200 OK (시뮬레이션)";
+      logLine("알림 전송 시뮬레이션 · 200 OK (실제 전송 없음)", "ok");
+    }
+  });
+
+  function copy(text, stateEl){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        if (stateEl){ stateEl.textContent = "복사했습니다"; }
+      }, function(){
+        if (stateEl){ stateEl.textContent = "복사가 막혔습니다. 문안을 직접 선택해 주세요."; }
+      });
+    } else if (stateEl){
+      stateEl.textContent = "이 브라우저에서는 자동 복사가 막혀 있습니다. 문안을 직접 선택해 주세요.";
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  // 로그 영역을 알림 패널 아래에 조용히 붙인다
+  var logWrap = document.createElement("div");
+  logWrap.innerHTML = '<h3 style="margin-top:18px">자동화 로그</h3><div class="log" id="log" role="log" aria-live="polite" aria-label="자동화 처리 기록"></div>';
+  document.getElementById("alerts").appendChild(logWrap);
+
+  renderOrders();
+  roi();
+  logLine("데모 준비 완료 · 규칙 6개 로드", "ok");
+})();
+</script>
+</body>
+</html>
