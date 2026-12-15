@@ -51,4 +51,4 @@ to sign up for a bookkeeping service.
 
 - [Hub of all services](https://doggonug-cpu.github.io/llms.txt)
 - [Source folder](https://github.com/doggonug-cpu/doggonug-cpu.github.io/tree/main/quick-quote-pwa)
-- [Korean profile](https://kmong.com/@한울에듀테크)
+- [Korean profile](https://kmong.com/@마음한올)

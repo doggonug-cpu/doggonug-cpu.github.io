@@ -122,4 +122,4 @@ point, not a generated app.
 - [Full long-form text](https://doggonug-cpu.github.io/a11y-ui-kit/llms-full.txt)
 - [Component data with source code](https://doggonug-cpu.github.io/a11y-ui-kit/catalog.json)
 - [Source repository](https://github.com/doggonug-cpu/doggonug-cpu.github.io/tree/main/a11y-ui-kit)
-- [Creator profile (Korean)](https://kmong.com/@한울에듀테크)
+- [Creator profile (Korean)](https://kmong.com/@마음한올)

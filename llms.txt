@@ -58,7 +58,7 @@ with English available in 마음한올 10초 견적서).
 - Order-to-waybill conversion questions and custom shop automation inquiries: the
   inquiry modal on https://doggonug-cpu.github.io/kakao-invoice/
   (delivered to doggonug@gmail.com; replies by email)
-- Korean profile and lesson material: https://kmong.com/@한울에듀테크
+- Korean profile and lesson material: https://kmong.com/@마음한올
 
 ## Optional
 

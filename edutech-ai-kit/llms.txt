@@ -58,4 +58,4 @@
 - [초등 3~4학년 캔바·엔트리 올인원 패키지(크몽)](https://kmong.com/gig/865764)
 - [어르신 스마트폰·키오스크 6차시 강사용 교안(크몽)](https://kmong.com/gig/868626)
 - [전체 서비스 허브](https://doggonug-cpu.github.io/llms.txt)
-- [크몽 프로필](https://kmong.com/@한울에듀테크)
+- [크몽 프로필](https://kmong.com/@마음한올)
