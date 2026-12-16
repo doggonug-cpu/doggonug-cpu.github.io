@@ -361,9 +361,40 @@
   }
 
   async function sha256Hex(str) {
+    if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined') {
+      throw new Error('crypto_unavailable');
+    }
     const buf = new TextEncoder().encode(str);
-    const hash = await crypto.subtle.digest('SHA-256', buf);
+    const hash = await window.crypto.subtle.digest('SHA-256', buf);
     return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // 인증키 입력 정규화: 전각/유니코드 하이픈, 공백, 제로폭 문자를 정리한다.
+  function normalizeLicenseKey(raw) {
+    return String(raw || '')
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/[\u2010-\u2015\u2212\uFF0D]/g, '-')
+      .replace(/\s+/g, '')
+      .toUpperCase();
+  }
+
+  // 사생활 보호 모드·학교 PC 정책으로 저장소가 막혀도 앱이 멈추지 않게 한다.
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   function setUnlockedUI(unlocked) {
@@ -382,22 +413,35 @@
   }
 
   async function verifyLicenseKey(rawKey) {
-    const key = String(rawKey || '').trim().toUpperCase();
+    const key = normalizeLicenseKey(rawKey);
+    const msg = $('keyErrorMsg');
     if (!key) {
-      $('keyErrorMsg').textContent = '인증키를 입력해 주세요.';
+      msg.textContent = '인증키를 입력해 주세요.';
       return;
     }
     const auth = window.ZIPWAROOM_AUTH || { SALT: '', HASHES: [] };
-    const digest = await sha256Hex(`${auth.SALT}:${key}`);
-    const valid = auth.HASHES.includes(digest);
-    if (valid) {
-      localStorage.setItem(CONFIG.STORAGE_KEY, '1');
-      setUnlockedUI(true);
-      $('unlockModal').classList.remove('open');
-      $('keyErrorMsg').textContent = '';
-      track('license_unlock_success');
-    } else {
-      $('keyErrorMsg').textContent = '유효하지 않은 인증키입니다. 대소문자 및 하이픈(-)을 확인해 주세요.';
+    const hashes = Array.isArray(auth.HASHES) ? auth.HASHES : [];
+    if (!auth.SALT || !hashes.length) {
+      msg.textContent = '인증키 설정을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.';
+      return;
+    }
+    const btn = $('verifyKeyBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    try {
+      const digest = await sha256Hex(`${auth.SALT}:${key}`);
+      if (hashes.includes(digest)) {
+        const saved = safeStorageSet(CONFIG.STORAGE_KEY, '1');
+        setUnlockedUI(true);
+        $('unlockModal').classList.remove('open');
+        msg.textContent = saved ? '' : '이 브라우저에서는 저장이 막혀 있어 화면을 닫으면 인증이 풀립니다.';
+        track('license_unlock_success');
+      } else {
+        msg.textContent = '유효하지 않은 인증키입니다. 대소문자 및 하이픈(-)을 확인해 주세요.';
+      }
+    } catch (err) {
+      msg.textContent = '이 브라우저에서는 인증을 확인할 수 없습니다. HTTPS 주소로 접속해 다시 시도해 주세요.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '인증'; }
     }
   }
 
@@ -459,13 +503,19 @@
     $('verifyKeyBtn').addEventListener('click', () => {
       verifyLicenseKey($('licenseKeyInput').value);
     });
+    $('licenseKeyInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        verifyLicenseKey($('licenseKeyInput').value);
+      }
+    });
     $('printPdfBtn').addEventListener('click', () => {
       track('pdf_print_click', {});
       window.print();
     });
 
-    // 저장된 해제 상태 복원
-    if (localStorage.getItem(CONFIG.STORAGE_KEY) === '1') {
+    // 저장된 해제 상태 복원 (저장소가 막힌 환경에서도 초기화가 중단되지 않게)
+    if (safeStorageGet(CONFIG.STORAGE_KEY) === '1') {
       setUnlockedUI(true);
     }
 
