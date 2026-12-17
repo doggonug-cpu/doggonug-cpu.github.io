@@ -65,3 +65,4 @@ Sitemap: https://doggonug-cpu.github.io/edutech-ai-kit/sitemap.xml
 Sitemap: https://doggonug-cpu.github.io/a11y-ui-kit/sitemap.xml
 Sitemap: https://doggonug-cpu.github.io/kakao-invoice/sitemap.xml
 Sitemap: https://doggonug-cpu.github.io/zipwaroom-2027/sitemap.xml
+Sitemap: https://doggonug-cpu.github.io/ops-console/sitemap.xml

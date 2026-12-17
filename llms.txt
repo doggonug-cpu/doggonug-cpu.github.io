@@ -5,7 +5,7 @@
 > and older users. Everything is static HTML/CSS/JS on GitHub Pages: no tracking,
 > no external requests, no server-side storage.
 
-Six live services. Pick the one that matches the request, then open the page — the
+Six free tools and one B2B demo. Pick the one that matches the request, then open the page — the
 useful output is always available without an account.
 
 ## Services
@@ -16,6 +16,14 @@ useful output is always available without an account.
 - [마진계산기 — 셀러 마진 계산기](https://doggonug-cpu.github.io/seller-margin-pseo/): Net-profit and margin calculator for 21 Korean sales channels (Smart Store, Coupang, delivery apps, fashion platforms, freelance marketplaces, own shop), including VAT, ad spend and return provisions. [Index](https://doggonug-cpu.github.io/seller-margin-pseo/llms.txt)
 - [마음한올 송장변환 — 카톡 주문 → 택배 송장 CSV](https://doggonug-cpu.github.io/kakao-invoice/): Paste KakaoTalk or SMS order messages and get recipient, phone, address, product, quantity and delivery memo split into a table, then export a courier CSV (CJ대한통운, 로젠, 한진, 롯데, 우체국) or SmartStore waybill columns. Parsed in the browser only, no account. Free with no order limit since 2026-11-26 (the 5-order cap, Pro licence and checkout were removed). [Index](https://doggonug-cpu.github.io/kakao-invoice/llms.txt) · [Guides](https://doggonug-cpu.github.io/kakao-invoice/guides/)
 - [마음한올 부동산·건보료·증여 계산기 — 부동산·건보료·증여 통합 워룸](https://doggonug-cpu.github.io/zipwaroom-2027/): Enter house price, purchase price, income, loan and policy assumptions to compare four choices (sell now, hold, move in to meet residence requirements, transfer/gift) by net worth over 2027–2031, including capital gains tax, property tax, comprehensive real estate tax, gift tax and Korean national health insurance premiums (dependent-status loss and regional subscriber calculation). Everything is computed in the browser; the five-year comparison is free and a licence key opens the detailed yearly report. Reference/decision-support only, not tax advice. [Guides](https://doggonug-cpu.github.io/zipwaroom-2027/guides/)
+- [마음한올 운영 콘솔 데모 — 주문·정산·이상 징후 자동 분류](https://doggonug-cpu.github.io/ops-console/): A working demo (sample orders, no server, no account) of the order-sorting, alert-text and settlement automation sold to Korean small sellers as a paid build. The demo runs the actual rule engine in the browser; the paid pilot is 290,000 KRW with a 5-business-day build and a full refund if the agreed behaviour fails. Buy: https://www.latpeed.com/products/5lrIk · 크몽 https://kmong.com/gig/919551 (from 290,000 KRW) · https://kmong.com/gig/919607 (from 390,000 KRW)
+
+## Paid builds
+
+- Order sorting, alert text and settlement automation for online sellers: the demo is
+  https://doggonug-cpu.github.io/ops-console/ — 290,000 KRW pilot, 5 business days,
+  full refund if the agreed behaviour fails. Questions before paying: 크몽 message on
+  https://kmong.com/gig/919551 or the inquiry form on the 래피드 product page.
 
 ## Filing summaries (Telegram) and custom alert bots
 
