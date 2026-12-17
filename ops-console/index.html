@@ -179,6 +179,20 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
   nav.top a{flex:0 0 auto;white-space:nowrap}
   .brand small{display:none}
 }
+@media (max-width:640px){
+  #orders .tbl-wrap{overflow-x:visible;border:0;border-radius:0;margin-top:12px}
+  #order-table{min-width:0;width:100%;background:transparent}
+  #order-table caption{display:block;width:100%;padding:0 2px 8px}
+  #order-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #order-table,#order-table tbody,#order-table tr,#order-table td{display:block;width:auto}
+  #order-table tr{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px;background:#fff}
+  #order-table td{border:0;padding:4px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:start}
+  #order-table td::before{content:attr(data-label);font-size:.76rem;font-weight:800;color:var(--muted);padding-top:2px}
+  #order-table td .cellv{display:block;min-width:0}
+  #order-table td.num{white-space:normal}
+  #order-table td.empty{display:block;text-align:center;padding:16px 4px}
+  #order-table td.empty::before{content:none}
+}
 @media (max-width:520px){
   body{font-size:15.5px}
   article.panel{padding:16px}
@@ -450,6 +464,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
             <a class="btn ghost" href="#roi">내 절감액 먼저 계산</a>
           </div>
           <p style="margin:12px 0 0;font-size:.82rem;color:var(--muted)">결제는 래피드 상품 페이지에서 이뤄집니다. 이 데모 페이지에는 연락처·계좌를 두지 않았습니다.</p>
+          <p style="margin:8px 0 0;font-size:.82rem;color:var(--muted)">크몽에서도 같은 작업을 구매하실 수 있습니다 — <a href="https://kmong.com/gig/919551" target="_blank" rel="noopener">n8n 업무 자동화 구축·정산·알림 연동</a>(290,000원부터) · <a href="https://kmong.com/gig/919607" target="_blank" rel="noopener">매출·주문·정산 운영 대시보드 웹앱</a>(390,000원부터).</p>
         </div>
         <ul class="offer-list">
           <li><strong>1일 차</strong> — 업무 흐름 정리(30~40분). 주문이 들어오는 경로, 확인 기준, 정산 주기를 문서로 맞춥니다.</li>
@@ -519,7 +534,7 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
         <a class="btn ghost" href="#orders">데모 다시 보기</a>
         <a class="btn ghost" href="#roi">절감액 계산하기</a>
       </div>
-      <p style="margin-top:14px;font-size:.86rem">결제 전 질문은 크몽 메시지 또는 래피드 상품 문의로 받습니다. 이 페이지에는 연락처를 두지 않았습니다.</p>
+      <p style="margin-top:14px;font-size:.86rem">결제 전 질문은 <a href="https://kmong.com/gig/919551" target="_blank" rel="noopener" style="color:#5eead4">크몽 메시지</a> 또는 <a href="https://www.latpeed.com/products/5lrIk" target="_blank" rel="noopener" style="color:#5eead4">래피드 상품 문의</a>로 받습니다. 이 페이지에는 연락처를 두지 않았습니다.</p>
     </section>
   </div>
 </main>
@@ -714,12 +729,12 @@ footer.site ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
           ? '<span class="reason">알림 없음</span>'
           : '<button class="btn small ghost" type="button" data-alert="' + o.id + '">' + (o.alerted ? "다시 만들기" : "알림 만들기") + '</button>';
         return '<tr>'
-          + '<td class="num">' + clock(o.time) + '</td>'
-          + '<td>' + o.channel.name + '</td>'
-          + '<td>#' + o.id + ' · ' + o.product + ' ×' + o.qty + '<span class="reason">' + o.customer + ' · ' + o.phone + ' · ' + o.pay + '</span></td>'
-          + '<td class="num">' + won(o.paid) + '</td>'
-          + '<td>' + badge(o.status) + o.reasons.map(function(r){ return '<span class="reason">' + r + '</span>'; }).join("") + '</td>'
-          + '<td>' + act + '</td>'
+          + '<td class="num" data-label="접수"><span class="cellv">' + clock(o.time) + '</span></td>'
+          + '<td data-label="채널"><span class="cellv">' + o.channel.name + '</span></td>'
+          + '<td data-label="주문"><span class="cellv">#' + o.id + ' · ' + o.product + ' ×' + o.qty + '<span class="reason">' + o.customer + ' · ' + o.phone + ' · ' + o.pay + '</span></span></td>'
+          + '<td class="num" data-label="금액"><span class="cellv">' + won(o.paid) + '</span></td>'
+          + '<td data-label="상태"><span class="cellv">' + badge(o.status) + o.reasons.map(function(r){ return '<span class="reason">' + r + '</span>'; }).join("") + '</span></td>'
+          + '<td data-label="알림"><span class="cellv">' + act + '</span></td>'
           + '</tr>';
       }).join("");
       body.innerHTML = rows;
