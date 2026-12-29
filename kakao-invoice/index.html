@@ -116,6 +116,19 @@
   ]
 }
 </script>
+<style>
+/* 3회차 추가: 상단 1줄 설 카탈로그 연결 배너 (톡송장 본체 스타일 무수정) */
+.seol-top-banner {
+  display: block; width: 100%; padding: 10px 16px;
+  background: #fff7d6; border-bottom: 1px solid #efd98a;
+  color: #43350a; font-size: .9rem; font-weight: 700; line-height: 1.45; letter-spacing: -.01em;
+  text-align: center; text-decoration: none; word-break: keep-all;
+}
+.seol-top-banner:hover { background: #fff1b8; text-decoration: underline; text-underline-offset: 3px; }
+.seol-top-banner:focus-visible { outline: 3px solid #7aa2ff; outline-offset: -3px; }
+@media (max-width: 400px) { .seol-top-banner { padding: 9px 12px; font-size: .84rem; } }
+@media print { .seol-top-banner { display: none !important; } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#app">변환기로 바로 가기</a>
@@ -152,6 +165,9 @@
     </nav>
   </div>
 </header>
+
+<!-- 3회차 추가: 2027 설 카탈로그·견적서 생성기 연결 배너 (본체 무수정). 클릭 시 seol_banner_click 이벤트만 전송 -->
+<a class="seol-top-banner" href="seol-catalog.html" onclick="if (typeof gtag === 'function') { gtag('event', 'seol_banner_click', { placement: 'top_banner' }); }">[2027 설] 카톡 선물세트 주문표·견적서 30초 무료 제작 →</a>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
