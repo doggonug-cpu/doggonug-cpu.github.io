@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お歳暮・ギフト カタログ＆見積書メーカー | Hanol</title>
+<meta name="description" content="商品3点と価格を入れるだけで、LINE送信用のお歳暮・年賀ギフトカタログ画像、A4の取引先向け参考見積書、LINEの注文文面が30秒で完成します。ログイン不要・ブラウザ内だけで処理。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#9c2b23">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hanol">
+<meta property="og:title" content="お歳暮・ギフト カタログ＆見積書メーカー">
+<meta property="og:description" content="商品3点と価格だけで、LINE用ギフトカタログPNGとA4の参考見積書が30秒で完成。無料・ログイン不要。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c2b23'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E2%86%92%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6f3ee;color:#1c1a17;font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic Medium','Yu Gothic','Meiryo','Noto Sans JP',system-ui,sans-serif;line-height:1.55;word-break:normal;overflow-wrap:anywhere;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1160px;margin:0 auto;padding:14px 16px 6px;font-size:14px}
+.top a{text-decoration:none;color:#5f5a52}
+.top a:hover{color:#1c1a17}
+.inapp{display:none;background:#fff4d6;border:1px solid #e6c26a;color:#5a4310;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin:10px 0 0}
+.inapp.on{display:block}
+.hero{padding:18px 0 8px}
+.badge{display:inline-block;background:#fbeceb;color:#9c2b23;border:1px solid #f0cfcc;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}
+.sub{color:#5f5a52;font-size:15px;margin:0 0 14px;max-width:760px}
+.hero-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid #d8cfc0;background:#fff;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:600;color:#1c1a17}
+.btn:hover{border-color:#9c2b23}
+.btn.primary{background:#9c2b23;border-color:#9c2b23;color:#fff}
+.btn.primary:hover{background:#7d211b}
+.btn.ghost{border:none;background:transparent;color:#9c2b23;text-decoration:underline;padding:8px 4px}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:12.5px;color:#7a746a;margin:8px 0 0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:18px}
+.card+.card{margin-top:14px}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+.card h2 .num{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;background:#9c2b23;color:#fff;font-size:12.5px;margin-right:6px;vertical-align:2px}
+.card .lead{font-size:13px;color:#7a746a;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.5px;color:#6a6459;font-weight:600}
+.field input,.field textarea{border:1px solid #d8cfc0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;color:#1c1a17;width:100%}
+.field input:focus,.field textarea:focus{outline:2px solid #e4a29c;outline-offset:1px;border-color:#9c2b23}
+.field .help{font-size:12px;color:#8a8378;line-height:1.4}
+.item-card{border:1px dashed #d8cfc0;border-radius:12px;padding:12px;margin-top:10px;background:#fdfcf9}
+.item-card.locked{border-style:solid;border-color:#e8ded0;background:#faf7f1}
+.item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700;color:#5f5a52}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fbeceb;color:#9c2b23;border:1px solid #f0cfcc;vertical-align:1px;margin-left:6px}
+.chip.pro{background:#2a2a2a;color:#fff;border-color:#2a2a2a}
+.file-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#6a6459}
+.file-row input[type=file]{font-size:12.5px;max-width:220px}
+.tabbar{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{border:1px solid #d8cfc0;background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:#5f5a52}
+.tab[aria-selected=true]{background:#1c1a17;border-color:#1c1a17;color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+#cv{width:100%;height:auto;border-radius:10px;border:1px solid #e3dccf;display:block;background:#fff}
+.preview h2{font-size:17px;margin:0 0 10px}
+.preview .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ptext{width:100%;min-height:300px;border:1px solid #d8cfc0;border-radius:10px;padding:12px;font:inherit;font-size:13.5px;line-height:1.6;white-space:pre-wrap;background:#fdfcf9;color:#1c1a17}
+.unlockbar{border:1px solid #e3dccf;border-radius:14px;padding:14px;background:#fff;margin-top:14px}
+.unlockbar h3{font-size:15px;margin:0 0 6px}
+.unlockbar .inrow{display:flex;gap:8px;flex-wrap:wrap}
+.unlockbar input{flex:1 1 180px;border:1px solid #d8cfc0;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.unlockbar .msg{font-size:13px;margin:8px 0 0;min-height:18px}
+.msg.err{color:#a3291e}.msg.ok{color:#0f6e78}
+.offerline{border:1px solid #f0cfcc;background:#fbeceb;border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;display:none}
+.offerline.on{display:block}
+.offerline p{margin:0 0 8px}
+.pro-badge{display:none;border:1px solid #b9dcd8;background:#e7f3f1;color:#0f6e78;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:10px}
+.pro-badge.on{display:block}
+footer.foot{margin-top:28px;font-size:12.5px;color:#7a746a;line-height:1.6}
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important;font-size:11pt;color:#000}
+  #printArea .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #9c2b23;padding-bottom:6px}
+  #printArea .ph h1{font-size:20pt;margin:0;letter-spacing:-.02em}
+  #printArea .ph .meta{font-size:9.5pt;color:#444;text-align:right;line-height:1.5}
+  #printArea table{width:100%;border-collapse:collapse;margin-top:12px;font-size:9.6pt}
+  #printArea th,#printArea td{border:1px solid #999;padding:6px 5px;vertical-align:top;text-align:left}
+  #printArea th{background:#f0ece4;font-weight:700}
+  #printArea td.num{text-align:right;white-space:nowrap}
+  #printArea .wm{font-size:8.5pt;color:#777;margin-top:10px}
+  #printArea .wm-strong{border:1px dashed #999;padding:5px 8px;font-weight:700;color:#555;margin-top:10px;text-align:center}
+  #printArea .note{margin-top:10px;font-size:9.3pt;line-height:1.55}
+  #printArea .bank{margin-top:10px;border:1px solid #999;padding:7px 9px;font-size:9.6pt}
+  #printArea .sig{display:flex;justify-content:space-between;margin-top:18px;font-size:9pt;color:#333}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./">← Hanol ツール一覧</a>
+  <span style="color:#7a746a">Hanol</span>
+</header>
+<div class="wrap">
+  <div class="inapp" id="inAppWarn" role="note"><strong>LINE・メールアプリのアプリ内ブラウザで開くと、画像保存やPDF印刷ができない場合があります。</strong>右上の ⋯ メニューから「別のブラウザで開く（Chrome・Safari）」を選んでください。</div>
+  <section class="hero">
+    <span class="badge">デザイン外注 0円 · ログイン不要 · LINEの常連客と取引先にそのまま送れるギフト注文表</span>
+    <h1>お歳暮・ギフト カタログ＆見積書メーカー</h1>
+    <p class="sub">商品3点と価格を入れるだけで、LINE送信用のお歳暮・年賀ギフトカタログ画像、A4の取引先向け参考見積書、LINEの注文文面が30秒で完成します。入力内容と写真はブラウザの中だけで処理され、外部に送信されません。</p>
+    <div class="hero-row">
+      <button class="btn primary" id="btnDemo" type="button">和菓子・地域特産品の歳暮セット例を1秒で入力</button>
+      <a class="btn ghost" href="#unlockBar">Pro認証キーを入力 →</a>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="col-form">
+      <section class="card">
+        <h2><span class="num">1</span>店名・締切情報</h2>
+        <p class="lead">カタログ画像と見積書のいちばん上に入ります。</p>
+        <div class="grid2">
+          <div class="field"><label for="storeName">店名・屋号</label><input id="storeName" type="text" maxlength="24" placeholder="例：白樺堂 菓子舗"></div>
+          <div class="field"><label for="contact">ご注文・お問い合わせ先（LINE ID／電話）</label><input id="contact" type="text" maxlength="40" placeholder="例：LINE @shirakabado／090-XXXX-XXXX"></div>
+          <div class="field"><label for="cutoff">ご注文締切</label><input id="cutoff" type="text" maxlength="36" placeholder="例：2027年12月17日（金）15時"><div class="help">※2027年のお歳暮シーズン（12月中旬締切）を想定した記入例です。配送業者や商品（生鮮／常温）に合わせて必ず書き換えてください。</div></div>
+          <div class="field"><label for="shipping">送料条件</label><input id="shipping" type="text" maxlength="40" placeholder="例：5,000円以上で送料無料（未満500円）"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="notice">お知らせ1行</label><input id="notice" type="text" maxlength="60" placeholder="例：ご入金確認後、順次発送・のし包装無料"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span>お歳暮・ギフト商品</h2>
+        <p class="lead">1〜3番目の商品は無料でそのまま出力されます。4〜8番目はPro認証キーを入力すると出力に含まれます。</p>
+        <div id="itemsFree"></div>
+        <div id="itemsPro"></div>
+        <p class="hint" id="proLockHint">商品4〜8の拡張・お振込先・ロゴの出力は、Pro認証キーを入力するとすぐに解除されます。</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span>Pro専用情報（認証キー解除後に出力へ反映）</h2>
+        <p class="lead">ここに書いた内容は無料状態では出力物に出ません。</p>
+        <div class="grid2">
+          <div class="field"><label for="bank">お振込先 銀行・信用金庫</label><input id="bank" type="text" maxlength="20" placeholder="例：〇〇信用金庫"></div>
+          <div class="field"><label for="account">口座番号</label><input id="account" type="text" maxlength="30" placeholder="例：XXXX-XXXX-XXXX"></div>
+          <div class="field"><label for="holder">口座名義</label><input id="holder" type="text" maxlength="20" placeholder="例：シラカバドウ"></div>
+          <div class="field"><label for="logoText">ロゴの代わりに表示する一言</label><input id="logoText" type="text" maxlength="24" placeholder="例：産地直送・旬を届ける"></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="bizInfo">事業者情報（任意）</label><input id="bizInfo" type="text" maxlength="70" placeholder="例：屋号・代表者・適格請求書発行事業者登録番号・住所"></div>
+        <div class="field" style="margin-top:10px"><label for="logoFile">ロゴ画像ファイル（任意）</label><input id="logoFile" type="file" accept="image/*"><div class="help">ファイルはブラウザの中だけで使われ、サーバーには送信されません。</div></div>
+      </section>
+
+      <section class="unlockbar" id="unlockBar">
+        <h3>Pro認証キーの入力</h3>
+        <div class="inrow">
+          <input id="keyInput" type="text" placeholder="SEOL-XXXX-XXXX" autocomplete="off" spellcheck="false" aria-label="Pro認証キー">
+          <button class="btn primary small" id="btnUnlock" type="button">認証キーを適用</button>
+          <button class="btn small" id="btnReset" type="button" hidden>解除状態を消す</button>
+        </div>
+        <p class="msg" id="keyMsg" role="status"></p>
+        <div class="offerline" id="offerLine">
+          <p>取引先に送る正式なカタログから下部の出典バッジと「無料作成版」表記を外し、商品8点・まとめ買い価格・お振込先まで一度に載せますか？<strong>Pro認証キー</strong>を入力すると、このブラウザですぐに解除されます。</p>
+          <a class="btn primary small" id="ctaBuy" href="#unlockBar" rel="noopener">Pro認証キーを受け取る →</a>
+        </div>
+        <div class="pro-badge" id="proBadge">Pro有効 · 透かしと出典表記を削除しました</div>
+      </section>
+    </div>
+
+    <div class="preview">
+      <h2>リアルタイム出力</h2>
+      <div class="tabbar" role="tablist">
+        <button class="tab" role="tab" id="tabBtn1" aria-selected="true" data-tab="png" type="button">① LINE カタログ画像</button>
+        <button class="tab" role="tab" id="tabBtn2" aria-selected="false" data-tab="a4" type="button">② A4 参考見積書</button>
+        <button class="tab" role="tab" id="tabBtn3" aria-selected="false" data-tab="txt" type="button">③ LINE 注文文面</button>
+      </div>
+
+      <div class="panel on" id="panelPng">
+        <canvas id="cv" width="1080" height="600"></canvas>
+        <div class="row">
+          <button class="btn primary small" id="btnPng" type="button">LINE用PNGを保存</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panelA4">
+        <p class="hint" style="margin:0 0 8px">印刷ダイアログで「PDFに保存」を選ぶと、取引先に提出できるA4の参考見積書になります。</p>
+        <div class="row">
+          <button class="btn primary small" id="btnPrint" type="button">A4 見積書を印刷／PDF保存</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panelTxt">
+        <textarea class="ptext" id="txtOut" readonly aria-label="LINE 注文文面"></textarea>
+        <div class="row">
+          <button class="btn primary small" id="btnCopy" type="button">注文文面をワンクリックコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>本ツールはブラウザ内だけで動作し、入力情報・写真は外部サーバーへ送信・保存されません。表示価格・取引条件・原産地表示および添付画像の著作権責任は作成者ご自身にあります。本見積書は参考見積書であり、適格請求書（インボイス）ではありません。登録番号・適用税率・税込／税別は貴社の条件に合わせてご確認・ご記入ください。</p>
+  </footer>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== Pro key hashes (SHA-256, lowercase hex). Plain keys are kept only in a CSV outside the repo ===== */
+var VALID_KEY_HASHES = new Set([
+
+"ca64751a34916eceda4489bdefa74c7880f40184b851ec18a3b72f96191509c8",
+"b0078533f3a0f0f3b04c7d27e02460883a58f33bdb54074955f5e03459c4673c",
+"323a048be89393652d74435cf8e658dcdc661e732ee6d91f88fbfd74727eefe8",
+"e26068b62a3ff23c2e9003641e38342dc9f41b829e816ca410c5df4ca07c05af",
+"86da90d6f3066fb2e9783af751952f3bee512f20c1e4e3ca3c0f1190fcf8c08e",
+"f85343a8e8196a2abfc795bc5734666a0cf5590921e1056de78d7b4701336d86",
+"005400888ed6e5da3d45f467f4eee25a4987cc9c788cdd900dfb99ecc4479dd9",
+"c386d7b16496b71812994c113c598b3204a10eb074f58ed6a564d7f9139bd0e3",
+"b659bbd1433de7afe546f1a876e555858536224cd7c6cc745571121f6cfed083",
+"8f50836b669780c19cec835c88c098a5f86480cfae8003627d35953381ccb95d",
+"66be780592d2adbdc4deea8eb285559b89bc95661f0736c2f3e030bfd6249484",
+"6691c246198be42447ed65391d17a25e6d5da639ffec3b88139c5d5c93e7c3c5",
+"def0124b47017865e6e65083ef13f61cda779b0b29896460c8b1f05911c9b848",
+"64a9275534b1dcbdad5c7e1b375a04f59a84ec5a172a1636ed2736cd4653ad05",
+"b177fdadf99058f6912dc36abf7e072dbba676017815c9848c598f2de40de208",
+"c3a0b08023e56df794812b51182fc37f3853fa8c81d5b8193038497849c87d4a",
+"8bb8dbe31567f6e2bbc27dc0bee4cd543cfa3879d4df83863e5ea984d65598f4",
+"ac0daa91899ae6160f0817b697dd88f58a714ff8aef00fc31f3b8bc362465412",
+"751ae9db2f1eeec78eb6f91ac002b04c4a28900495f6df70968289b285b5a8e3",
+"abf955c4a204d4deb0301c8010cd7b340e4ff601b0c01fe2cf5410a526d76718",
+"8083a022596ee4ea7f4f939ebe9fff16ee866ebf69a9e77e34f6d9f3adca6f02",
+"c297b334bde200ae1cf95fc543f26ee0bfdb31e67401bd4ef44e64541e6344fe",
+"42ea0ed0d04172033ae97933cc3fdbcd6de646eaa54bdc3235e91eb17ce68408",
+"08f7cede4e2b3852619b6a3a1ffe969433f2c1cf517a5c736cafb24a8be0e6c7",
+"bf5e0bb71819d620256df81401cf52435e6ba6d2f8974189afacc8a0a6741f25",
+"27132566f9cec648af729ad5e60c1d66d6bac627bf908b2f5a65a38f288a99b9",
+"ed5c8078e91b633f97ee16c99296967910b37c39109be4881f56b2ee92530d9a",
+"9d22bbf6572904f22ce75724784d10bf7d0d38e14566b81c5f6f078c9df91d51",
+"0c08cbddc10fc17e210bc9f4b6e418dcca54c1370758ea64d7a78b757e8ad07b",
+"d640ec91fc446cb57bdae6c848f9d0b5507681ad0feea9c9f13f98ee5bfdd29c",
+"3c3328d013e5c19876d34c2ca417fc3823634e895b61650e1fbfd983625e1e41",
+"3f65d169f0a9b681ec261a2550e8d9662dc0367c0046c62fc788d8f04b6ada8e",
+"8347fd26ecef1b7eb037ad5908fc03a9d7641664b4643722aa2de9741000aa5d",
+"117ee185947558a9b2f9a566361a8ca4c0d6987629f8172e51b2dd5f210ee4c0",
+"abb2b5e21c9be7fdabfeae83cdb5ea16250d3945c372da98aeb981e0c6ccbcf5",
+"7b0c0c9c5c7ec5c7c8b343e33c2feaa725d9f7c0bd980b64f18925f70d0bcbe1",
+"263c991cd5040a1e76bf3ad09736283d1f1b7813cf29c474a685b5b35026b525",
+"6379328e75da753279288d7f953168d76bd975bc93a5bcc258ac080e2d21a507",
+"236518de767e132301281e94f148704bb78af30f129e370d0090e2fefc480dfa",
+"e11d19944bd13926be38686326093e6b49cbd184f8023940581ce4e82452b6fd",
+"98dac8832f7c2d1701158f78dc22cf21a6687b6487492afc3536553cc98254d6",
+"edf044bc3948d9014bb56d755376a8d21e0bc333bf1a89d286ffeaee3a81eba8",
+"f75addd959eda206978c54114862be16468fe65d074ab3542bcd391e0bad9687",
+"50298e54e962b09d43a7ff765a28a4c9e42be6807064be02dade5a51b0d05965",
+"a219446f8d66daf07df61eb7d1946de1cd67c45cad60fb8e8f786e081bcf6802",
+"aa9cd89f559ca186c2643d1ab4285932f4ce1f5d51810d624b7fa5e56374d29a",
+"ded914fbb5c02313967781d3c4f21932fe8a5e499618e8b0f4356347156ef8c3",
+"f62be6dda944e9ef42c1df93d35b6f86fa7b5fe18f244b38ff5a4e425e664ca4",
+"82cbe0f5a8ba68b945b084900714b1e90801c12960b38224ab3e537e615becdd",
+"fbb85b4f0a01005e98cc5572aa70af5cf27ab64b1144a828724fd08c20ef0539",
+"58cca38a048f4c97b5819813517869cda76fb6dec5ceff3dbc09415602ce7379",
+"6740107b4f751303077d223d0003957454a0cb5409b65065863a73f478dc049b",
+"308da59eb5062eb0fa505e0be5cbed13975c83b7e6ccf638e497c264687b5e4d",
+"e313ce1f308da8f8ca3cc0a3512af02d90117aa069d22f1a8155eb045bb22f70",
+"ad2a0346d53bbcddf4d03ab95d1e82c5984d4937a7da44618218d2d4d6157aac",
+"f92f35d8bb1610cde6d24577053a1a573e515433d86dd04d2f7ff4756cc08d16",
+"74b2b1ad8a017cb41b5484bc87c542df80003fc74edee8fdac12e930fcb93c4c",
+"02c52ba7e2fd34fe3ccf7043059b8e6c3bc81dca86ced1861b2c0639c5846215",
+"87df682fd8bac8b147fd3d1fb405f6304b8694bef851a242e7b0e81468bd0403",
+"8168c6f126ee709a042fec299bd379b17922d449bb5af10271e9112b60a87121",
+"3b5747a001a1ae6747cebfc21783554c0020bab2d057a28a30c4795df7a9ddb0",
+"a6c1a0ac76496e4ea2b83d1739eeee382efb564200f2feb68b4df04e5184293f",
+"250f07dd7a107dcc5fed895dbaae2c6ce57637bf11668effdea5cc895f186c02",
+"0c7b90cb3821053c4c5a6cf041b83520e542b5bc7c5bdbe4bb80e02bcde98075",
+"56725a85bd70e4495f0973467cfe6f9aaaf492f6c5e9c3f82bbc8ff76d0bbf5c",
+"3ff107501a4f82fe093e33aab017f6af4a6e83ba727bf1b416a4dda5def42f30",
+"5ed6e40a092acc4a93540d40d88683e4df0ce74163792cd0cc1ecf9b7121bda4",
+"ba278c95a5e22e998c8698994d47ed559a1462552ab5ef9efc75d01fddd9a9ef",
+"f28be01ffb2238c15dffc494cb2348df0d20845dfbd76ea33ac21014b7601f59",
+"9e02bb55ff06d18dbff369530dfae6dbb915f75e07319098a32dfbb70d52146c",
+"d77d929f37fb0d3ce787f80abfc10bfc9ea1edfbe2ebf497b86a18d5a2decb1e",
+"069ccd5f7c91101d38018e57691892892c190d1fffe874fa2ad788b0197f22fd",
+"82d00d4baeaabe2cf02c080f6532b6138e330ca24251bcdbbabc5473dbce3abb",
+"ff157a949e9655324f150735572fca11bcb42b255244840e45cefb969e4a1e54",
+"7ab1cba921cc7d1f38b8dc0cb9a5d93300d1fc225ccbcf3346d5a4688d5ec199",
+"58f093766e084d828d7c1ae1098f64be6b8d56f51d43a6f1d12df32981be7f4b",
+"c5319fd021b74aaf8a0304473d4c02030ec64d6e71235dc4590bcd54d1b923cc",
+"019fe165b4f45b6b661d45d1101fc33d9caf480f9aba3078fcc07fb92c81a09b",
+"08e05e0afc91fb5e352763f8a6acebd87c9cba6af82724c6a01b95b33abb3e24",
+"bb7108e239d42403964133d97ccebb76ebf784aaaefb0cb8dc0ed7b80f12b799",
+"9396621352cb42e56afca815bed9daeb8010bfc293b9b2b989aeb377eac5f2ef",
+"632f05b50831c015426d03da47b761c2eda1c5a21ac5f24c31680c79ad355105",
+"229fb41f60add0f338b4fe18fb6c8bf044eb5e97915aa87952a7f6eb5f7f0af3",
+"84821724598a2e3cc4359ab2718ec04439acddedd2d44f4ed15462518ab4b57b",
+"bf387ca3c197539c7a5c35e8bce92015a6bf26f2a85b0ba3f7270dbd830f9dd2",
+"158c331c3ecf935a92a47c2cb5a6d6183c2d7e19a6937f77fdf35fca656add36",
+"ce3d2ff554384b89fc64040bfb30d0a78d0e5a3781839a6661ef6814d7105e86",
+"9765bfcf2e412e25e6f909c42a70f96577c538e674047ece7c960eab27eca418",
+"a2e9c0ea430b780d60b8e75811cb162a34beab48e149dff945dc4681d31d7f2c",
+"7bc0c7832ac3287badd4e4c2aa569c207e8c1dbec18353670fd02498d400c418",
+"52ea75ea947b268320b9b79535894849f49a814120484166993ad464fce116bc",
+"1e51532fda7a81ac4da4e665623f4b13d778e3a5c438e33211aa246084276e2c",
+"629f7d7768dde8f307ca6f759335dd3aac719862676d8a6b9bf7714f78a503a1",
+"90a3b12d66cf753a18abf99ba02bb4f849b3de23aba07a0a6615b2bd2c04af85",
+"10aa3fd96c8b50c6001a812f8d7a81530d6071d72500c32636854f6a18f9d6bb",
+"3997996075a41381976b47fd8f13a9aa869d75732b9c250d10188c8e69fd441b",
+"15c8bdb188db5a02041aefe2f24d1c73b7d8a65da9b4f59535ab5bbcffa3ae11",
+"6c0b8bdb61bad07cce39f12d430b837b18204283ef943e47a746f821a3cb63a2",
+"45b05e4b52b2bf2b62b382886d4f31c52aa0516870e83660b119aa4495e69647",
+"83d25634818f64d93ace3406caf3d3d7260384ddf214f9da713b96767cc5fea9"
+]);
+var LS_KEY = 'seol_pro_hash_ja';
+
+/* ===== Ship settings: fill in buyUrl once the product page exists ===== */
+var CFG = {
+  buyUrl: 'https://payhip.com/b/A8bTE'   /* 購入ページURL。空の間はCTAが #unlockBar のままになります。 */
+};
+
+function track(name, params){
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+
+/* ===== SHA-256 (crypto.subtle first, pure-JS fallback) ===== */
+function sha256Hex(str){
+  if (window.crypto && window.crypto.subtle) {
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+      var arr = new Uint8Array(buf), out = '';
+      for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+      return out;
+    }).catch(function(){ return sha256Simple(str); });
+  }
+  return Promise.resolve(sha256Simple(str));
+}
+function sha256Simple(ascii){
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var bytes = [];
+  for (var i = 0; i < ascii.length; i++) bytes.push(ascii.charCodeAt(i) & 255);
+  var bitLen = ascii.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  for (var sh = 56; sh >= 0; sh -= 8) bytes.push((bitLen / Math.pow(2, sh)) & 255);
+  function rrot(v, a){ return (v >>> a) | (v << (32 - a)); }
+  for (var off = 0; off < bytes.length; off += 64) {
+    var w = new Array(64);
+    for (i = 0; i < 16; i++) w[i] = (bytes[off+i*4]<<24) | (bytes[off+i*4+1]<<16) | (bytes[off+i*4+2]<<8) | bytes[off+i*4+3];
+    for (i = 16; i < 64; i++) {
+      var s0 = rrot(w[i-15],7) ^ rrot(w[i-15],18) ^ (w[i-15]>>>3);
+      var s1 = rrot(w[i-2],17) ^ rrot(w[i-2],19) ^ (w[i-2]>>>10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for (i = 0; i < 64; i++) {
+      var S1 = rrot(e,6) ^ rrot(e,11) ^ rrot(e,25);
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      var S0 = rrot(a,2) ^ rrot(a,13) ^ rrot(a,22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  var out = '';
+  for (i = 0; i < 8; i++) out += ('00000000' + (H[i] >>> 0).toString(16)).slice(-8);
+  return out;
+}
+
+/* ===== State ===== */
+var ITEM_COUNT = 8, FREE_ITEMS = 3;
+var photos = [];   /* index -> Image object */
+var logoImg = null;
+var isPro = false;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function num(v){ var n = String(v || '').replace(/[^0-9]/g, ''); return n ? parseInt(n, 10) : 0; }
+function fmt(n){ return n ? '¥' + n.toLocaleString('ja-JP') : ''; }
+
+/* ===== Build item cards ===== */
+function buildItemCards(){
+  var freeBox = $('itemsFree'), proBox = $('itemsPro');
+  for (var i = 0; i < ITEM_COUNT; i++) {
+    var div = document.createElement('div');
+    div.className = 'item-card' + (i < FREE_ITEMS ? '' : ' locked');
+    div.dataset.idx = String(i);
+    div.innerHTML =
+      '<div class="item-head"><span>' + (i + 1) + '番目の商品' + (i < FREE_ITEMS ? '' : '<span class="chip pro">Pro</span>') + '</span>' +
+      (i < FREE_ITEMS ? '' : '<span class="chip">認証キー解除後に出力</span>') + '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="it_name_' + i + '">商品名</label><input id="it_name_' + i + '" type="text" maxlength="40" data-f="name" placeholder="例：特選 和菓子 歳暮詰合せ「花水木」"></div>' +
+        '<div class="field"><label for="it_spec_' + i + '">内容／規格</label><input id="it_spec_' + i + '" type="text" maxlength="50" data-f="spec" placeholder="例：8種16個入・化粧箱・のし対応"></div>' +
+        '<div class="field"><label for="it_reg_' + i + '">通常価格（円）</label><input id="it_reg_' + i + '" type="text" inputmode="numeric" maxlength="12" data-f="regular" placeholder="例：4800"></div>' +
+        '<div class="field"><label for="it_sale_' + i + '">お歳暮価格（円）</label><input id="it_sale_' + i + '" type="text" inputmode="numeric" maxlength="12" data-f="sale" placeholder="例：3980"></div>' +
+      '</div>' +
+      '<div class="field" style="margin-top:8px"><label for="it_bulk_' + i + '">まとめ買い条件</label><input id="it_bulk_' + i + '" type="text" maxlength="50" data-f="bulk" placeholder="例：10箱以上 5%OFF・30箱以上 10%OFF"></div>' +
+      '<div class="file-row" style="margin-top:8px"><label for="it_photo_' + i + '">写真（任意）</label><input id="it_photo_' + i + '" type="file" accept="image/*" data-idx="' + i + '"><span class="photo-name" id="it_pname_' + i + '"></span></div>';
+    (i < FREE_ITEMS ? freeBox : proBox).appendChild(div);
+  }
+  /* Photo upload */
+  Array.prototype.forEach.call(document.querySelectorAll('input[type=file][data-idx]'), function(inp){
+    inp.addEventListener('change', function(){
+      var idx = parseInt(inp.dataset.idx, 10);
+      var f = inp.files && inp.files[0];
+      if (!f) { photos[idx] = null; $('it_pname_' + idx).textContent = ''; renderAll(); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img = new Image();
+        img.onload = function(){ photos[idx] = img; $('it_pname_' + idx).textContent = f.name; renderAll(); };
+        img.onerror = function(){ photos[idx] = null; $('it_pname_' + idx).textContent = '対応していない画像形式です（JPG・PNG推奨）'; renderAll(); };
+        img.src = reader.result;
+      };
+      reader.onerror = function(){ photos[idx] = null; $('it_pname_' + idx).textContent = '写真ファイルを読み込めませんでした（JPG・PNG推奨）'; renderAll(); };
+      reader.readAsDataURL(f);
+    });
+  });
+}
+
+/* ===== Read state ===== */
+function readState(){
+  var items = [];
+  for (var i = 0; i < ITEM_COUNT; i++) {
+    items.push({
+      name: ($('it_name_' + i).value || '').trim(),
+      spec: ($('it_spec_' + i).value || '').trim(),
+      regular: num($('it_reg_' + i).value),
+      sale: num($('it_sale_' + i).value),
+      bulk: ($('it_bulk_' + i).value || '').trim(),
+      photo: photos[i] || null
+    });
+  }
+  return {
+    storeName: ($('storeName').value || '').trim(),
+    contact: ($('contact').value || '').trim(),
+    cutoff: ($('cutoff').value || '').trim(),
+    shipping: ($('shipping').value || '').trim(),
+    notice: ($('notice').value || '').trim(),
+    bank: ($('bank').value || '').trim(),
+    account: ($('account').value || '').trim(),
+    holder: ($('holder').value || '').trim(),
+    logoText: ($('logoText').value || '').trim(),
+    bizInfo: ($('bizInfo').value || '').trim(),
+    logo: logoImg,
+    items: items
+  };
+}
+
+function activeItems(s){
+  var list = [];
+  for (var i = 0; i < s.items.length; i++) {
+    if (i >= FREE_ITEMS && !isPro) continue;
+    var it = s.items[i];
+    if (it.name || it.spec || it.sale || it.regular) list.push({ idx: i, it: it });
+  }
+  return list;
+}
+
+/* ===== Canvas render ===== */
+var OFF_W = 1080, PAD = 56;
+var FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif';
+var C_BG = '#f8f3ea', C_INK = '#1c1a17', C_MUTE = '#5e5a53', C_ACCENT = '#9c2b23', C_LINE = '#e2d8c8', C_CARD = '#ffffff';
+
+function wrapText(ctx, text, maxWidth){
+  text = String(text || '').trim();
+  if (!text) return [];
+  var out = [], line = '';
+  var parts = text.split(/\s+/);
+  for (var i = 0; i < parts.length; i++) {
+    var w = parts[i];
+    var test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width <= maxWidth) { line = test; continue; }
+    if (line) { out.push(line); line = ''; }
+    if (ctx.measureText(w).width > maxWidth) {
+      var cur = '';
+      for (var j = 0; j < w.length; j++) {
+        if (ctx.measureText(cur + w[j]).width > maxWidth && cur) { out.push(cur); cur = w[j]; }
+        else cur += w[j];
+      }
+      line = cur;
+    } else line = w;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+function rrect(ctx, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawCover(ctx, img, x, y, w, h, r){
+  var ir = img.width / img.height, dr = w / h, sw, sh, sx, sy;
+  if (ir > dr) { sh = img.height; sw = sh * dr; sx = (img.width - sw) / 2; sy = 0; }
+  else { sw = img.width; sh = sw / dr; sx = 0; sy = (img.height - sh) / 2; }
+  ctx.save(); rrect(ctx, x, y, w, h, r); ctx.clip();
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+
+function renderCanvas(){
+  var s = readState();
+  var list = activeItems(s);
+  var off = document.createElement('canvas');
+  off.width = OFF_W; off.height = 6000;
+  var ctx = off.getContext('2d');
+  ctx.fillStyle = C_BG; ctx.fillRect(0, 0, OFF_W, off.height);
+  ctx.textBaseline = 'alphabetic';
+  var x0 = PAD, y = 0, cw = OFF_W - PAD * 2;
+
+  /* Top bar */
+  ctx.fillStyle = C_ACCENT; ctx.fillRect(0, 0, OFF_W, 16);
+  y = 16 + 64;
+
+  /* Store name */
+  ctx.fillStyle = C_INK; ctx.font = '800 60px ' + FONT;
+  var storeLines = wrapText(ctx, s.storeName || '店名を入力してください', cw - (isPro && s.logoText ? 300 : 0));
+  for (var st = 0; st < storeLines.length && st < 2; st++) { ctx.fillText(storeLines[st], x0, y + 48); if (st < storeLines.length - 1) y += 62; }
+  if (isPro && s.logoText) {
+    ctx.font = '600 30px ' + FONT; ctx.fillStyle = C_ACCENT;
+    var lw = ctx.measureText(s.logoText).width;
+    ctx.fillText(s.logoText, OFF_W - PAD - lw, y + 44);
+  }
+  y += 48 + 66;
+
+  /* Subtitle */
+  ctx.fillStyle = C_ACCENT; ctx.font = '800 40px ' + FONT;
+  ctx.fillText('2027 お歳暮・年賀ギフト ご注文のご案内', x0, y);
+  y += 30;
+
+  /* Cutoff pill */
+  if (s.cutoff) {
+    ctx.font = '700 31px ' + FONT;
+    var tw = ctx.measureText('ご注文締切  ' + s.cutoff).width;
+    var pw = Math.min(cw, tw + 48), ph = 62;
+    rrect(ctx, x0, y, pw, ph, 14); ctx.fillStyle = C_ACCENT; ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillText('ご注文締切  ' + s.cutoff, x0 + 24, y + 42);
+    y += ph + 14;
+  }
+  /* Contact */
+  if (s.contact) {
+    ctx.fillStyle = C_MUTE; ctx.font = '500 29px ' + FONT;
+    var cl = wrapText(ctx, 'お問い合わせ · ' + s.contact, cw);
+    for (var c = 0; c < cl.length; c++) { ctx.fillText(cl[c], x0, y + 30); y += 40; }
+  }
+  y += 22;
+  ctx.strokeStyle = C_LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(OFF_W - PAD, y); ctx.stroke();
+  y += 30;
+
+  /* Item cards */
+  if (!list.length) {
+    ctx.fillStyle = C_MUTE; ctx.font = '500 32px ' + FONT;
+    ctx.fillText('左のフォームに商品を入力するか、［サンプルを1秒で入力］を押してください。', x0, y + 40);
+    y += 90;
+  }
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i].it;
+    var pad = 26, imgSize = it.photo ? 220 : 0, gap = it.photo ? 26 : 0;
+    var lead = it.photo ? imgSize + gap : 74;
+    var tx = x0 + pad + lead;
+    var twid = cw - pad * 2 - lead;
+    var cy = y;
+
+    /* 1) Measure height before drawing */
+    ctx.font = '800 39px ' + FONT;
+    var tl = wrapText(ctx, it.name || '（商品名なし）', twid).slice(0, 2);
+    var hText = tl.length * 50;
+    var hasPrice = it.sale || it.regular;
+    if (hasPrice) hText += 56;
+    var sl = [];
+    if (it.spec) { ctx.font = '500 29px ' + FONT; sl = wrapText(ctx, it.spec, twid); hText += sl.length * 40; }
+    var bl = [];
+    if (it.bulk) { ctx.font = '700 28px ' + FONT; bl = wrapText(ctx, 'まとめ買い ' + it.bulk, twid); hText += bl.length * 39; }
+    var cardH = Math.max(hText - 8 + pad * 2, it.photo ? imgSize + pad * 2 : 0, 150);
+
+    /* 2) Card background */
+    rrect(ctx, x0, cy, cw, cardH, 22); ctx.fillStyle = C_CARD; ctx.fill();
+    ctx.strokeStyle = C_LINE; ctx.lineWidth = 2; ctx.stroke();
+
+    /* 3) Photo or number badge */
+    if (it.photo) {
+      drawCover(ctx, it.photo, x0 + pad, cy + (cardH - imgSize) / 2, imgSize, imgSize, 16);
+    } else {
+      rrect(ctx, x0 + pad, cy + pad, 54, 54, 14); ctx.fillStyle = '#f2e7d8'; ctx.fill();
+      ctx.fillStyle = C_ACCENT; ctx.font = '800 30px ' + FONT; ctx.fillText(String(i + 1), x0 + pad + 17, cy + pad + 39);
+    }
+
+    /* 4) Text */
+    var ty = cy + pad;
+    ctx.textAlign = 'left'; ctx.fillStyle = C_INK; ctx.font = '800 39px ' + FONT;
+    for (var t = 0; t < tl.length; t++) { ctx.fillText(tl[t], tx, ty + 34); ty += 50; }
+    ty += 6;
+    if (hasPrice) {
+      var px = tx;
+      if (it.sale) {
+        ctx.font = '800 46px ' + FONT; ctx.fillStyle = C_ACCENT;
+        var saleTxt = fmt(it.sale);
+        ctx.fillText(saleTxt, px, ty + 42); px += ctx.measureText(saleTxt).width + 18;
+      }
+      if (it.regular && (!it.sale || it.regular > it.sale)) {
+        ctx.font = '500 29px ' + FONT; ctx.fillStyle = '#8c8579';
+        var regTxt = fmt(it.regular);
+        var rw = ctx.measureText(regTxt).width;
+        ctx.fillText(regTxt, px, ty + 38);
+        ctx.strokeStyle = '#8c8579'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, ty + 29); ctx.lineTo(px + rw, ty + 29); ctx.stroke();
+        px += rw + 16;
+      }
+      if (it.sale && it.regular && it.regular > it.sale) {
+        var pct = Math.round((1 - it.sale / it.regular) * 100);
+        ctx.font = '800 29px ' + FONT; ctx.fillStyle = '#186a5b';
+        ctx.fillText(pct + '%OFF', px, ty + 38);
+      }
+      ty += 56;
+    }
+    if (it.spec) {
+      ctx.font = '500 29px ' + FONT; ctx.fillStyle = C_MUTE;
+      for (var q = 0; q < sl.length; q++) { ctx.fillText(sl[q], tx, ty + 30); ty += 40; }
+    }
+    if (it.bulk) {
+      ctx.font = '700 28px ' + FONT; ctx.fillStyle = '#7a3b14';
+      for (var bb = 0; bb < bl.length; bb++) { ctx.fillText(bl[bb], tx, ty + 30); ty += 39; }
+    }
+    y = cy + cardH + 22;
+  }
+
+  /* Free plan with 3 items: Pro lock note */
+  if (!isPro && (s.items[3].name || s.items[4].name || s.items[5].name || s.items[6].name || s.items[7].name)) {
+    ctx.font = '600 27px ' + FONT; ctx.fillStyle = '#8c8579';
+    ctx.fillText('+ 4〜8番目の商品はPro認証キーの入力後に表示されます', x0, y + 8);
+    y += 44;
+  }
+
+  /* Bank account (Pro) */
+  if (isPro && (s.bank || s.account)) {
+    rrect(ctx, x0, y, cw, 108, 18); ctx.fillStyle = '#fdf0ec'; ctx.fill();
+    ctx.strokeStyle = '#e7bdb6'; ctx.stroke();
+    ctx.fillStyle = C_INK; ctx.font = '800 32px ' + FONT;
+    ctx.fillText('お振込先', x0 + 26, y + 44);
+    ctx.font = '600 32px ' + FONT;
+    var acct = [s.bank, s.account, s.holder ? '名義 ' + s.holder : ''].filter(Boolean).join(' ');
+    ctx.fillText(acct, x0 + 26, y + 86);
+    y += 128;
+  }
+
+  /* Shipping, notice, contact */
+  var footLines = [];
+  if (s.shipping) footLines.push('送料  ' + s.shipping);
+  if (s.notice) footLines.push('ご案内  ' + s.notice);
+  if (s.contact) footLines.push('ご注文  ' + s.contact);
+  if (isPro && s.bizInfo) footLines.push(s.bizInfo);
+  if (footLines.length) {
+    ctx.fillStyle = C_MUTE; ctx.font = '500 28px ' + FONT;
+    for (var f = 0; f < footLines.length; f++) {
+      var fl = wrapText(ctx, footLines[f], cw);
+      for (var g = 0; g < fl.length; g++) { ctx.fillText(fl[g], x0, y + 28); y += 39; }
+    }
+    y += 10;
+  }
+
+  /* Watermark */
+  if (!isPro) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, OFF_W, y); ctx.clip();
+    ctx.translate(OFF_W / 2, y / 2);
+    ctx.rotate(-Math.PI / 8);
+    ctx.font = '700 66px ' + FONT; ctx.fillStyle = 'rgba(0,0,0,0.032)';
+    ctx.textAlign = 'center';
+    for (var wx = -1400; wx <= 1400; wx += 920) {
+      for (var wy = -1400; wy <= 1400; wy += 430) ctx.fillText('FREE DRAFT · 無料作成版', wx, wy);
+    }
+    ctx.restore();
+    /* Top-right chip */
+    ctx.textAlign = 'left';
+    ctx.font = '700 24px ' + FONT;
+    var chip = '無料作成版';
+    var chw = ctx.measureText(chip).width + 28;
+    rrect(ctx, OFF_W - PAD - chw, 30, chw, 44, 22); ctx.fillStyle = 'rgba(28,26,23,0.72)'; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(chip, OFF_W - PAD - chw + 14, 60);
+    /* Bottom badge */
+    var bh = 64;
+    ctx.fillStyle = '#f1f1f1'; ctx.fillRect(0, y, OFF_W, bh);
+    ctx.fillStyle = '#4b5563';
+    var badgeTxt = 'Hanol 無料カタログ作成ツールで作成（お歳暮・ギフト カタログ）';
+    var bfs = 25;
+    ctx.font = '600 ' + bfs + 'px ' + FONT;
+    while (ctx.measureText(badgeTxt).width > cw && bfs > 15) { bfs -= 1; ctx.font = '600 ' + bfs + 'px ' + FONT; }
+    ctx.fillText(badgeTxt, x0, y + 40);
+    y += bh;
+  }
+  y += 26;
+
+  var cv = $('cv');
+  cv.width = OFF_W; cv.height = y;
+  var c2 = cv.getContext('2d');
+  c2.fillStyle = C_BG; c2.fillRect(0, 0, OFF_W, y);
+  c2.drawImage(off, 0, 0, OFF_W, y, 0, 0, OFF_W, y);
+  return y;
+}
+
+/* ===== LINE order text ===== */
+function buildText(){
+  var s = readState();
+  var list = activeItems(s);
+  var L = [];
+  L.push('【' + (s.storeName || '店名') + '】2027 お歳暮・年賀ギフト ご注文のご案内');
+  if (s.cutoff) L.push('ご注文締切：' + s.cutoff);
+  L.push('');
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i].it;
+    L.push((i + 1) + '. ' + (it.name || '商品'));
+    if (it.spec) L.push('   ' + it.spec);
+    if (it.sale) L.push('   お歳暮価格 ' + fmt(it.sale) + (it.regular && it.regular > it.sale ? '（通常価格 ' + fmt(it.regular) + '）' : ''));
+    else if (it.regular) L.push('   ' + fmt(it.regular));
+    if (it.bulk) L.push('   まとめ買い：' + it.bulk);
+    L.push('');
+  }
+  if (s.shipping) L.push('送料：' + s.shipping);
+  if (s.notice) L.push('ご案内：' + s.notice);
+  if (s.contact) L.push('お問い合わせ：' + s.contact);
+  if (isPro) {
+    if (s.bank || s.account) L.push('お振込先：' + [s.bank, s.account, s.holder ? '名義 ' + s.holder : ''].filter(Boolean).join(' '));
+    if (s.bizInfo) L.push(s.bizInfo);
+  }
+  L.push('');
+  L.push('ご注文フォーマット：【お名前／お届け先住所／電話番号／商品・数量／お届け希望日・のし有無】');
+  if (!isPro) {
+    L.push('');
+    L.push('— 無料カタログ作成ツール：Hanol');
+  }
+  return L.join('\n');
+}
+
+/* ===== A4 print area ===== */
+function buildPrintHTML(){
+  var s = readState();
+  var list = activeItems(s);
+  var today = new Date();
+  var dateTxt = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+  var rows = '';
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i].it;
+    rows += '<tr><td>' + (i + 1) + '</td><td>' + esc(it.name || '') + (it.spec ? '<br><span style="color:#555">' + esc(it.spec) + '</span>' : '') + '</td>' +
+      '<td class="num">' + (it.regular ? esc(fmt(it.regular)) : '-') + '</td>' +
+      '<td class="num"><strong>' + (it.sale ? esc(fmt(it.sale)) : '-') + '</strong></td>' +
+      '<td>' + esc(it.bulk || '-') + '</td></tr>';
+  }
+  var h = '<div class="ph"><div><h1>' + esc(s.storeName || '店名') + '</h1><div style="font-size:11pt;color:#9c2b23;font-weight:700">2027 お歳暮・年賀ギフト 参考見積書' + (isPro && s.logoText ? ' · ' + esc(s.logoText) : '') + '</div></div>' +
+    '<div class="meta">見積日 ' + dateTxt + '<br>' + (s.contact ? 'お問い合わせ ' + esc(s.contact) : '') + '</div></div>';
+  if (s.cutoff) h += '<p style="margin:8px 0 0;font-weight:700">ご注文締切：' + esc(s.cutoff) + '</p>';
+  h += '<table><thead><tr><th style="width:28px">No</th><th>商品・規格</th><th style="width:76px">通常価格</th><th style="width:76px">お歳暮価格</th><th style="width:150px">まとめ買い条件</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">商品を入力してください。</td></tr>') + '</tbody></table>';
+  if (isPro && (s.bank || s.account)) h += '<div class="bank"><strong>お振込先</strong> ' + esc([s.bank, s.account, s.holder ? '名義 ' + s.holder : ''].filter(Boolean).join(' ')) + '</div>';
+  var notes = [];
+  if (s.shipping) notes.push('送料：' + s.shipping);
+  if (s.notice) notes.push(s.notice);
+  if (s.bizInfo && isPro) notes.push(s.bizInfo);
+  if (notes.length) h += '<div class="note">' + notes.map(esc).join('<br>') + '</div>';
+  if (!isPro) h += '<div class="wm-strong">無料体験版 — 取引先に提出する正式版はPro認証キーを解除してから印刷してください</div>';
+  h += '<div class="note" style="font-size:8.8pt;color:#555">※本書は参考見積書です。適格請求書（インボイス）が必要な場合は、登録番号・適用税率・税込／税別を明記のうえ別途発行してください。</div>' +
+    '<div class="sig"><span>' + esc(s.storeName || '') + (s.contact ? ' · ' + esc(s.contact) : '') + '</span><span>上記の商品・金額にてお見積りいたします。</span></div>';
+  if (!isPro) h += '<div class="wm">Hanol 無料カタログ作成ツール（お歳暮・ギフト）</div>';
+  $('printArea').innerHTML = h;
+}
+
+/* ===== Refresh UI state ===== */
+function refreshProUI(){
+  $('proBadge').classList.toggle('on', isPro);
+  $('offerLine').classList.toggle('on', !isPro);
+  $('btnReset').hidden = !isPro;
+  var hint = $('proLockHint');
+  if (hint) {
+    if (isPro) { hint.style.display = 'none'; }
+    else { hint.style.display = 'block'; hint.textContent = '商品4〜8の拡張・お振込先・ロゴの出力は、Pro認証キーを入力するとすぐに解除されます。'; }
+  }
+  var cta = $('ctaBuy');
+  if (cta) {
+    if (CFG.buyUrl) { cta.href = CFG.buyUrl; cta.target = '_blank'; cta.rel = 'noopener'; }
+    else { cta.href = '#unlockBar'; cta.removeAttribute('target'); }
+  }
+}
+
+var rafPending = false;
+function renderAll(){
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(function(){
+    rafPending = false;
+    renderCanvas();
+    $('txtOut').value = buildText();
+    buildPrintHTML();
+  });
+}
+
+/* ===== Download / copy / print ===== */
+function downloadPng(){
+  var cv = $('cv');
+  var name = ($('storeName').value || 'カタログ').replace(/[\\/:*?"<>|]/g, '').trim() || 'カタログ';
+  var list = activeItems(readState());
+  track('seol_png_download', { plan: isPro ? 'pro' : 'free', item_count: list.length });
+  try {
+    cv.toBlob(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gift-catalog-ja-' + name + '.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }, 'image/png');
+  } catch (e) {
+    var a2 = document.createElement('a');
+    a2.href = cv.toDataURL('image/png');
+    a2.download = 'gift-catalog-ja-' + name + '.png';
+    a2.click();
+  }
+  if (!isPro) $('offerLine').classList.add('on');
+}
+
+function copyText(){
+  var ta = $('txtOut');
+  ta.select(); ta.setSelectionRange(0, ta.value.length);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(function(){ flashBtn('btnCopy', 'コピーしました ✓'); }, function(){ document.execCommand('copy'); flashBtn('btnCopy', 'コピーしました ✓'); });
+  } else { document.execCommand('copy'); flashBtn('btnCopy', 'コピーしました ✓'); }
+}
+function flashBtn(id, txt){
+  var b = $(id), orig = b.dataset.orig || b.textContent;
+  b.dataset.orig = orig; b.textContent = txt;
+  setTimeout(function(){ b.textContent = orig; }, 1500);
+}
+
+/* ===== License key ===== */
+function normalizeKey(raw){
+  var s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (s.length !== 12 || s.indexOf('SEOL') !== 0) return null;
+  return 'SEOL-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+
+function applyKey(){
+  var msg = $('keyMsg');
+  var norm = normalizeKey($('keyInput').value);
+  if (!norm) { msg.className = 'msg err'; msg.textContent = '形式が正しくありません。SEOL-XXXX-XXXX（12文字）の形式で入力してください。'; track('seol_unlock_action', { action: 'key_fail' }); return; }
+  sha256Hex(norm).then(function(h){
+    if (VALID_KEY_HASHES.has(h)) {
+      localStorage.setItem(LS_KEY, h);
+      isPro = true;
+      msg.className = 'msg ok'; msg.textContent = '認証キーを確認しました。Pro機能が使えるようになり、このブラウザに保存されます。';
+      track('seol_unlock_action', { action: 'key_success' });
+      refreshProUI(); renderAll();
+    } else {
+      msg.className = 'msg err'; msg.textContent = '登録されていない認証キーです。キーをもう一度ご確認ください。';
+      track('seol_unlock_action', { action: 'key_fail' });
+    }
+  });
+}
+
+function initProState(){
+  try {
+    var h = localStorage.getItem(LS_KEY);
+    if (h && VALID_KEY_HASHES.has(h)) isPro = true;
+  } catch (e) {}
+}
+
+/* ===== Fill sample in 1 second ===== */
+function fillDemo(){
+  $('storeName').value = '白樺堂 菓子舗（サンプル）';
+  $('contact').value = 'LINE @shirakabado／090-XXXX-XXXX';
+  $('cutoff').value = '2027年12月17日（金）15時';
+  $('shipping').value = '5,000円以上で送料無料（未満500円）';
+  $('notice').value = 'ご入金確認後、順次発送・のし包装無料';
+  var demo = [
+    ['特選 和菓子 歳暮詰合せ「花水木」', '8種16個入・化粧箱・のし対応', '4800', '3980', '10箱以上 5%OFF・30箱以上 10%OFF'],
+    ['北海道 バターサブレ 詰合せ', '24枚入（4種×6）・手提げ袋付', '3600', '2980', '20箱以上で1箱あたり200円引き'],
+    ['信州 りんご ギフト箱（訳あり含む）', '3kg（10〜14玉）・産地直送', '4500', '3480', '15箱以上で化粧箱無料・7%OFF']
+  ];
+  for (var i = 0; i < demo.length; i++) {
+    $('it_name_' + i).value = demo[i][0]; $('it_spec_' + i).value = demo[i][1];
+    $('it_reg_' + i).value = demo[i][2]; $('it_sale_' + i).value = demo[i][3];
+    $('it_bulk_' + i).value = demo[i][4];
+  }
+  $('bank').value = '〇〇信用金庫'; $('account').value = 'XXXX-XXXX-XXXX'; $('holder').value = 'シラカバドウ'; $('logoText').value = '産地直送・旬を届ける';
+  $('bizInfo').value = '白樺堂 菓子舗（サンプル）・代表 佐藤 健・適格請求書発行事業者登録番号 T0000000000000';
+  track('seol_demo_fill');
+  renderAll();
+}
+
+/* ===== Tabs ===== */
+function showTab(name){
+  var map = { png: ['tabBtn1', 'panelPng'], a4: ['tabBtn2', 'panelA4'], txt: ['tabBtn3', 'panelTxt'] };
+  Object.keys(map).forEach(function(k){
+    var on = k === name;
+    $(map[k][0]).setAttribute('aria-selected', on ? 'true' : 'false');
+    $(map[k][1]).classList.toggle('on', on);
+  });
+}
+
+/* ===== Init ===== */
+function init(){
+  buildItemCards();
+  initProState();
+  /* Default cutoff */
+  $('cutoff').value = '2027年12月17日（金）15時';
+  /* Input listeners */
+  Array.prototype.forEach.call(document.querySelectorAll('.col-form input[type=text]'), function(inp){
+    inp.addEventListener('input', renderAll);
+  });
+  $('btnDemo').addEventListener('click', fillDemo);
+  $('btnPng').addEventListener('click', downloadPng);
+  $('btnCopy').addEventListener('click', copyText);
+  $('btnPrint').addEventListener('click', function(){ track('seol_a4_print', { plan: isPro ? 'pro' : 'free' }); buildPrintHTML(); window.print(); });
+  $('btnUnlock').addEventListener('click', applyKey);
+  $('keyInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); applyKey(); } });
+  $('btnReset').addEventListener('click', function(){
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    isPro = false; $('keyMsg').textContent = ''; $('keyMsg').className = 'msg';
+    refreshProUI(); renderAll();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(tb){
+    tb.addEventListener('click', function(){ showTab(tb.dataset.tab); });
+  });
+  $('ctaBuy').addEventListener('click', function(){ track('seol_unlock_action', { action: CFG.buyUrl ? 'cta_buy' : 'cta_anchor' }); });
+  if (/LINE|KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(navigator.userAgent)) $('inAppWarn').classList.add('on');
+  refreshProUI();
+  renderAll();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+/* Test/debug hooks (read-only) */
+window.__SEOL__ = {
+  buyUrl: function(){ return CFG.buyUrl; },
+  isPro: function(){ return isPro; },
+  normalizeKey: normalizeKey,
+  sha256Hex: sha256Hex,
+  countHashes: function(){ return VALID_KEY_HASHES.size; },
+  readState: readState
+};
+})();
+</script>
+</body>
+</html>
